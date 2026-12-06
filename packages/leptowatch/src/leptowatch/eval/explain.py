@@ -24,6 +24,7 @@ TEMPLATES = {
     'scale': 'this district has a high usual case load',
     'district': 'this district has a high usual case load',
 }
+ENV_KEYS = {'pflood', 'lflood', 'rain', 'soil', 'river', 'rain_fcst', 'nb_'}
 VALUE_FMT = {'pflood_max4w_ratio': '{:.1f} times the usual level', 'pflood_max2w_ratio': '{:.1f} times the usual level',
              'rain_4w_anom': '{:+.0f} mm over 4 weeks', 'rain_12w_anom': '{:+.0f} mm over 12 weeks',
              'soil_4w_anom': '{:+.2f} m3/m3', 'c_last4': '{:.0f} cases in the last 4 published weeks',
@@ -63,6 +64,10 @@ def reasons(contrib: pd.DataFrame, values: pd.DataFrame, top=3) -> list[list[str
                 continue
             seen.add(k)
             raw = values.loc[i, f] if f in values.columns else np.nan
+            # never state a fact that has no data behind it this week (a missing input can still move
+            # a tree model through its default branch, which must not be reported as evidence)
+            if k not in ('season', 'district') and not (isinstance(raw, (int, float, np.integer, np.floating)) and pd.notna(raw)):
+                continue
             vtxt = _fmt(f, float(raw)) if pd.notna(raw) and isinstance(raw, (int, float, np.integer, np.floating)) else ''
             lines.append(TEMPLATES[k].format(v=vtxt).replace(' ()', ''))
         out.append(lines or ['no single driver stands out; risk follows the usual seasonal pattern'])
