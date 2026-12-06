@@ -1,0 +1,85 @@
+{
+ "coverage": {
+  "leptospirosis": {
+   "label": "Leptospirosis",
+   "first_week": "2006-12-30",
+   "last_week": "2026-08-10",
+   "rows": 23573,
+   "sources": [
+    "LeptoWatch WER parser v0.3"
+   ]
+  },
+  "dengue": {
+   "label": "Dengue",
+   "first_week": "2006-12-30",
+   "last_week": "2026-09-07",
+   "rows": 26727,
+   "sources": [
+    "denguedatahub (GPL-3)"
+   ]
+  },
+  "enteric_fever": {
+   "label": "Enteric fever",
+   "first_week": "2006-12-30",
+   "last_week": "2020-10-17",
+   "rows": 18746,
+   "sources": [
+    "DISC (GPL-3)"
+   ]
+  },
+  "typhus": {
+   "label": "Typhus fever",
+   "first_week": "2006-12-30",
+   "last_week": "2020-10-17",
+   "rows": 18746,
+   "sources": [
+    "DISC (GPL-3)"
+   ]
+  },
+  "viral_hepatitis": {
+   "label": "Viral hepatitis",
+   "first_week": "2006-12-30",
+   "last_week": "2020-10-17",
+   "rows": 18746,
+   "sources": [
+    "DISC (GPL-3)"
+   ]
+  },
+  "dysentery": {
+   "label": "Dysentery",
+   "first_week": "2006-12-30",
+   "last_week": "2020-10-17",
+   "rows": 18746,
+   "sources": [
+    "DISC (GPL-3)"
+   ]
+  },
+  "encephalitis": {
+   "label": "Encephalitis",
+   "first_week": "2006-12-30",
+   "last_week": "2020-10-17",
+   "rows": 18746,
+   "sources": [
+    "DISC (GPL-3)"
+   ]
+  },
+  "food_poisoning": {
+   "label": "Food poisoning",
+   "first_week": "2006-12-30",
+   "last_week": "2020-10-17",
+   "rows": 18746,
+   "sources": [
+    "DISC (GPL-3)"
+   ]
+  }
+ },
+ "leptospirosis_cross_check_vs_DISC": {
+  "rows_compared": 16085,
+  "exact_agreement": 0.9585,
+  "within_1_case": 0.9782,
+  "period": [
+   "2006-12-30",
+   "2020-10-17"
+  ]
+ }
+}
