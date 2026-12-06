@@ -162,3 +162,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+# Finals refresh: pipeline working folder and automatic backups
+data/pipeline/
+data/processed/*.previous.*
+data/interim/

@@ -21,6 +21,7 @@ from app.routers import (
     historical_validation_router,
     simulator_router,
 )
+from app.routers.finals import router as finals_router
 
 
 @asynccontextmanager
@@ -86,6 +87,7 @@ app.include_router(model_router, prefix=api_prefix)
 app.include_router(data_quality_router, prefix=api_prefix)
 app.include_router(geo_router, prefix=api_prefix)
 app.include_router(simulator_router, prefix=api_prefix)
+app.include_router(finals_router, prefix=api_prefix)
 
 
 if __name__ == "__main__":
