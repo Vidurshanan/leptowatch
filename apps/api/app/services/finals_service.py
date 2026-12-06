@@ -328,6 +328,7 @@ class FinalsService:
                                    "actual": _f(r.y35, 0), "mu": _f(r.mu, 1), "lo": _f(r.lo, 1), "hi": _f(r.hi, 1),
                                    "thrE35": _f(r.thrE35, 1)} for r in g.itertuples()},
                 "n_alert": int((g.tier != "None").sum()), "n_surge": int((g.surgeE == 1).sum()),
+                "n_known": int(g.surgeE.notna().sum()),
             })
         return {"year": year, "weeks": weeks, "thresholds": THRESHOLDS,
                 "note": "Every forecast here was made out-of-fold, using only data available at its issue date."}
@@ -406,8 +407,16 @@ class FinalsService:
                 "last_refresh_attempt": meta.get("last_attempt")}
 
     def refresh_env(self) -> dict:
+        """Fetch new rainfall/soil/forecast, then rebuild the feature table so forecasts use them."""
         st = om.refresh_live(log=lambda *_: None)
+        if st.get("ok"):
+            try:
+                from app.live.refresh import step_features
+                st["features"] = step_features()
+            except Exception as e:  # noqa: BLE001
+                st["errors"] = [*st.get("errors", []), f"features: {e}"]
         self._now_cache.clear()
+        self._features = None
         return st
 
 

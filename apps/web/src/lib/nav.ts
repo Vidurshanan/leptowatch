@@ -20,7 +20,7 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   {
-    href: "/",
+    href: "/overview",
     label: "Overview",
     description: "National staging status and reporting period",
     icon: LayoutDashboard,

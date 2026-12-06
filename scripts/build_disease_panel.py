@@ -62,6 +62,39 @@ def _r_date(s: pd.Series) -> pd.Series:
     return out.fillna(pd.to_datetime(s.astype(str), format="%Y-%m-%d", errors="coerce"))
 
 
+def quality_checks(panel: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Watchdog for third-party series. Suspect values are set to missing (never guessed) and listed.
+
+    1. Repeated week: every district's count identical to the previous week (a copy, not new data).
+    2. Isolated spike: a count >= 30 that is over 8x the median of the 4 weeks either side, with both
+       neighbouring weeks under a quarter of it (typically a year-to-date figure in the weekly column).
+       Not applied to food poisoning, whose genuine outbreaks look exactly like this.
+    """
+    panel = panel.copy()
+    flagged = []
+    for dis, g in panel.groupby("disease"):
+        if dis == "leptospirosis":          # our own series is already audited report by report
+            continue
+        wide = g.pivot_table(index="week_start", columns="rdhs", values="cases").sort_index().astype(float)
+        same = (wide.diff().abs().sum(axis=1) == 0) & (wide.sum(axis=1) > 0) & wide.notna().all(axis=1)
+        for w in wide.index[same]:
+            flagged.append({"disease": dis, "week_start": str(w.date()), "rdhs": "all", "reason": "identical to previous week"})
+            panel.loc[(panel.disease == dis) & (panel.week_start == w), "cases"] = np.nan
+        wide.loc[same] = np.nan
+        if dis == "food_poisoning":         # single-week spikes are how real food-poisoning outbreaks look
+            continue
+        med = wide.rolling(9, center=True, min_periods=5).median()
+        prev, nxt = wide.shift(1), wide.shift(-1)
+        spike = ((wide >= 30) & (wide > 8 * med.clip(lower=1)) & (prev < wide / 4) & (nxt < wide / 4)).fillna(False).astype(bool)
+        for w, a in zip(*np.where(spike.values)):
+            wk, area = wide.index[w], wide.columns[a]
+            flagged.append({"disease": dis, "week_start": str(wk.date()), "rdhs": area,
+                            "value": float(wide.iat[w, a]), "reason": "isolated spike"})
+            panel.loc[(panel.disease == dis) & (panel.week_start == wk) & (panel.rdhs == area), "cases"] = np.nan
+    summary = pd.DataFrame(flagged).groupby(["disease", "reason"]).size().to_dict() if flagged else {}
+    return panel, {"summary": {f"{k[0]}: {k[1]}": int(v) for k, v in summary.items()}, "flagged": flagged[:500]}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     lw = pd.read_csv(ROOT / "data" / "processed" / "cases_weekly.csv", parse_dates=["week_start"])
@@ -118,6 +151,7 @@ def main() -> None:
     panel = (panel.assign(_r=rank).sort_values("_r")
              .drop_duplicates(["disease", "rdhs", "week_start"]).drop(columns="_r")
              .sort_values(["disease", "week_start", "rdhs"]))
+    panel, qc = quality_checks(panel)
     panel.to_csv(OUT / "disease_weekly.csv.gz", index=False)
 
     for key, label, _ in DISEASES:
@@ -136,8 +170,9 @@ def main() -> None:
              "exact_agreement": round(float((m.cases == m.disc).mean()), 4) if len(m) else None,
              "within_1_case": round(float(((m.cases - m.disc).abs() <= 1).mean()), 4) if len(m) else None,
              "period": [str(m.week_start.min().date()), str(m.week_start.max().date())] if len(m) else None}
-    (OUT / "sources.json").write_text(json.dumps({"coverage": coverage, "leptospirosis_cross_check_vs_DISC": check}, indent=1))
-    print(json.dumps({"coverage": coverage, "cross_check": check}, indent=1))
+    (OUT / "sources.json").write_text(json.dumps({"coverage": coverage, "leptospirosis_cross_check_vs_DISC": check,
+                                                  "quality_checks": qc}, indent=1, default=str))
+    print(json.dumps({"coverage": coverage, "cross_check": check, "quality_checks": qc["summary"]}, indent=1))
 
 
 if __name__ == "__main__":

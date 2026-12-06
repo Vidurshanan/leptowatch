@@ -5,6 +5,8 @@ The top three drivers that push risk UP are turned into sentences.
 """
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -35,6 +37,13 @@ VALUE_FMT = {'pflood_max4w_ratio': '{:.1f} times the usual level', 'pflood_max2w
 def _fmt(feature, raw):
     if feature in VALUE_FMT:
         return VALUE_FMT[feature].format(raw)
+    m = re.fullmatch(r"rain_(\d+)w", feature)
+    if m:
+        return f"{raw:.0f} mm over the last {m.group(1)} weeks"
+    if re.fullmatch(r"rain_l\d+", feature):          # stored as log(1 + mm)
+        return f"{np.expm1(raw):.0f} mm in one recent week"
+    if feature.startswith("soil"):
+        return f"{raw:.2f} m3/m3"
     if feature.startswith(('nowcast', 'c_', 'b0', 'b1', 'scale')):
         return f'about {raw:.0f} cases'
     return f'{raw:.0f}' if abs(raw) >= 10 else f'{raw:.2f}'

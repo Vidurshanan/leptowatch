@@ -206,11 +206,14 @@ class DiseaseEngine:
             if np.isnan(E["thrE"][t][i]):
                 pe = ph = None
             ab = bool(X[t][i] >= 3 and c2[i] > 3)
+            prev8 = X[max(0, t - 8):t, i]
+            med8 = float(np.nanmedian(prev8)) if np.isfinite(prev8).any() else np.nan
+            provisional = bool(X[t][i] >= 30 and np.isfinite(med8) and X[t][i] > 8 * max(med8, 1.0))
             areas.append({"rdhs": a, "tier": self._tier(pe, ph, ab), "pE": pe, "pH": ph,
                           "mu": _f(E["mu"][t][i], 1), "lo": _f(lo[i], 0), "hi": _f(hi[i], 0),
                           "thrE": _f(E["thrE"][t][i], 1), "thrH": _f(E["thrH"][t][i], 1),
                           "last_week_cases": _f(X[t][i], 0), "last_4w": _f(E["W4b"][t][i], 0),
-                          "aberration": ab})
+                          "aberration": ab, "provisional_spike": provisional})
         order = {"Warning": 0, "Advisory": 1, "Watch": 2, "None": 3}
         areas.sort(key=lambda r: (order[r["tier"]], -(r["pE"] or 0)))
         cfg = DISEASES[key]
@@ -222,7 +225,18 @@ class DiseaseEngine:
                 "data_age_days": int((pd.Timestamp.today().normalize() - weeks[last_idx]).days),
                 "tier_counts": pd.Series([r["tier"] for r in areas]).value_counts().to_dict(),
                 "areas": areas, "skill": self.skill(key), "rain_link": self.rain_link(key),
+                "quality_flags": self.quality_flags(key),
                 "method": "Generic LeptoWatch engine: seasonal endemic channel + scaled seasonal forecast + NB range + EARS-C2"}
+
+    def quality_flags(self, key: str) -> dict:
+        p = settings.leptowatch_root / "data" / "diseases" / "sources.json"
+        if not p.exists():
+            return {}
+        q = json.loads(p.read_text()).get("quality_checks", {}).get("flagged", [])
+        mine = [f for f in q if f["disease"] == key]
+        return {"repeated_weeks": sum(f["reason"].startswith("identical") for f in mine),
+                "isolated_spikes": sum(f["reason"] == "isolated spike" for f in mine),
+                "examples": mine[-3:]}
 
     @lru_cache(maxsize=16)
     def skill(self, key: str) -> dict:

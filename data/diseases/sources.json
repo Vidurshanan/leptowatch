@@ -81,5 +81,337 @@
    "2006-12-30",
    "2020-10-17"
   ]
+ },
+ "quality_checks": {
+  "summary": {
+   "dengue: identical to previous week": 5,
+   "dengue: isolated spike": 13,
+   "dysentery: identical to previous week": 2,
+   "dysentery: isolated spike": 3,
+   "encephalitis: identical to previous week": 5,
+   "enteric_fever: identical to previous week": 2,
+   "enteric_fever: isolated spike": 2,
+   "food_poisoning: identical to previous week": 2,
+   "typhus: identical to previous week": 3,
+   "typhus: isolated spike": 3,
+   "viral_hepatitis: identical to previous week": 3,
+   "viral_hepatitis: isolated spike": 5
+  },
+  "flagged": [
+   {
+    "disease": "dengue",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2021-12-18",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2025-02-08",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-06-22",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2021-10-23",
+    "rdhs": "Colombo",
+    "value": 190.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2021-11-27",
+    "rdhs": "Colombo",
+    "value": 309.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2021-11-27",
+    "rdhs": "Gampaha",
+    "value": 218.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2022-06-25",
+    "rdhs": "Kegalle",
+    "value": 97.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-03-30",
+    "rdhs": "Kilinochchi",
+    "value": 117.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-03-30",
+    "rdhs": "Mannar",
+    "value": 47.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-03-30",
+    "rdhs": "Matale",
+    "value": 256.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-03-30",
+    "rdhs": "Nuwara Eliya",
+    "value": 113.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-03-30",
+    "rdhs": "Vavuniya",
+    "value": 39.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-06-08",
+    "rdhs": "Kilinochchi",
+    "value": 419.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-06-08",
+    "rdhs": "Mannar",
+    "value": 387.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-06-08",
+    "rdhs": "Matale",
+    "value": 889.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-06-08",
+    "rdhs": "Vavuniya",
+    "value": 114.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2009-09-19",
+    "rdhs": "Vavuniya",
+    "value": 32.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2010-02-13",
+    "rdhs": "Matale",
+    "value": 102.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2012-11-24",
+    "rdhs": "Kalutara",
+    "value": 119.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2010-11-20",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2014-05-10",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2014-06-28",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2009-06-13",
+    "rdhs": "Vavuniya",
+    "value": 52.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2010-07-31",
+    "rdhs": "Colombo",
+    "value": 38.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "food_poisoning",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "food_poisoning",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2012-05-05",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2011-10-15",
+    "rdhs": "Galle",
+    "value": 39.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2011-11-05",
+    "rdhs": "Hambantota",
+    "value": 61.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2011-12-24",
+    "rdhs": "Monaragala",
+    "value": 79.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2006-12-30",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2020-05-09",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2009-07-25",
+    "rdhs": "Anuradhapura",
+    "value": 100.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2009-11-07",
+    "rdhs": "Ampara",
+    "value": 51.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2011-08-06",
+    "rdhs": "Gampaha",
+    "value": 180.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2011-12-24",
+    "rdhs": "Monaragala",
+    "value": 99.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2013-03-16",
+    "rdhs": "Kandy",
+    "value": 33.0,
+    "reason": "isolated spike"
+   }
+  ]
  }
 }

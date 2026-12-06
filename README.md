@@ -1,5 +1,21 @@
 # LeptoWatch — Sri Lanka Leptospirosis Surveillance and Early Warning Platform
 
+> **Finals edition (December 2026).** The website now opens on four focused pages:
+> **This week** (map, ranked districts, forecast, reasons and input ages), **Proof** (backtest and alert replay),
+> **Data** (every source, how it is gathered, how old it is, with a live refresh button) and **Other diseases**
+> (the same engine for dengue, typhus, enteric fever and more). The original nine modules remain under
+> *Technical appendix* (`/overview`).
+>
+> ```bash
+> cd apps/api && pip install -r requirements.txt
+> python -m app.live.refresh env-backfill   # one-off rainfall + soil moisture history (Open-Meteo, no key)
+> python -m app.live.refresh all            # latest rain, newest WER reports, rebuilt feature table
+> python -m uvicorn app.main:app --port 8000
+> cd ../web && npm ci && npm run build && npm start   # http://localhost:3000
+> ```
+> Offline fallback: `scripts/start_local.bat` (Windows) or `scripts/start_local.sh`.
+> Demo script, judge Q&A and numbers: [docs/FINALS_PLAYBOOK.md](docs/FINALS_PLAYBOOK.md).
+
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black.svg)](https://nextjs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-teal.svg)](https://fastapi.tiangolo.com/)
@@ -78,6 +94,11 @@ The read-only FastAPI backend serves staging records under `/api`:
 | `GET` | `/api/history/{id}` | Historical case records strictly preserving nonreporting nulls |
 | `GET` | `/api/model/performance` | Pre-2025 out-of-fold reliability scorecard and calibration stats |
 | `GET` | `/api/data-quality` | National reporting completeness and RDHS weekly breakdown |
+| `GET` | `/api/v2/now?issue=` | Live forecast, tier, reasons and input ages for all 26 areas (finals dashboard) |
+| `GET` | `/api/v2/district/{rdhs}` | One area: case history, seasonal levels, forecast window, rainfall vs normal |
+| `GET` | `/api/v2/proof` · `/api/v2/replay/{year}` | Out-of-fold backtest metrics and week-by-week alert replay (pre-2025 only) |
+| `GET` | `/api/v2/sources` · `POST /api/v2/refresh/env` | Provenance and freshness of every input; live rainfall refresh |
+| `GET` | `/api/v2/diseases` · `/api/v2/diseases/{key}` | Generic engine for any WER disease |
 
 ---
 
