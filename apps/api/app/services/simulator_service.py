@@ -28,9 +28,12 @@ from fastapi import HTTPException
 
 # Ensure leptowatch package is importable
 repo_root = Path(__file__).resolve().parents[4]
-code_pkg = repo_root / "code" / "leptowatch" / "src"
-if str(code_pkg) not in sys.path:
-    sys.path.insert(0, str(code_pkg))
+for code_pkg in (
+    repo_root / "packages" / "leptowatch" / "src",  # monorepo layout (this repository)
+    repo_root / "code" / "leptowatch" / "src",      # legacy Drive layout
+):
+    if code_pkg.exists() and str(code_pkg) not in sys.path:
+        sys.path.insert(0, str(code_pkg))
 
 from app.config import settings
 from app.schemas.common import PredictionInterval, QuantileForecast
