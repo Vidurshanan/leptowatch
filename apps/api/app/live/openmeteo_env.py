@@ -30,7 +30,7 @@ from app.config import settings
 
 ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 FORECAST = "https://api.open-meteo.com/v1/forecast"
-LICENCE = "Open-Meteo (CC BY 4.0); ERA5 / ERA5-Land reanalysis (Copernicus) and ECMWF IFS forecasts"
+LICENCE = "Open-Meteo (CC BY 4.0); ERA5 / ERA5-Land reanalysis (Copernicus); 7-day forecast from the Open-Meteo forecast API, best-match model blend (no single model pinned)"
 TZ = "Asia/Colombo"
 
 

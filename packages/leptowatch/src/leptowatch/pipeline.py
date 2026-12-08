@@ -53,6 +53,12 @@ def train_final():
     from leptowatch.models.blend import Stacker
     from leptowatch.models.common import qcol
     cfg = load_config()
+    import os
+    from pathlib import Path as _P
+    lock = _P(__file__).resolve().parents[4] / 'data' / 'staging' / 'locked_test' / 'LOCKED_TEST_DONE.json'
+    if lock.exists() and os.environ.get('LW_ALLOW_RETRAIN') != '1':
+        raise SystemExit('train_final refused: the locked test has been run and the live models are frozen. '
+                         'Retraining now would use 2025+ weeks. Set LW_ALLOW_RETRAIN=1 only after the finals.')
     df = io.load(path('processed', 'features.parquet'))
     tp = path('models', 'tuned_params.json')
     tuned = json.loads(tp.read_text()) if tp.exists() else {}

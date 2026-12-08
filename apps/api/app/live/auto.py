@@ -8,7 +8,8 @@ arrived, but only when the PDF tools (Poppler) are installed on
 the machine; hosts without them (for example Render's free tier) skip that step and say so, and the
 weekly case update is then run with `python -m app.live.refresh wer` (or a scheduled task).
 
-Switch it off with LW_AUTO_REFRESH=0. A failed step keeps the previous files and is logged; it never
+Switch it off with LW_AUTO_REFRESH=0. LW_AUTO_ENV=0 / LW_AUTO_WER=0 skip only the data refreshes (for example
+to test team-group acknowledgements without touching any data file). A failed step keeps the previous files and is logged; it never
 takes the API down. The Data tab shows the last and next run from status().
 """
 from __future__ import annotations
@@ -108,13 +109,13 @@ def _loop() -> None:
     next_wer = time.time() + _hours("LW_WER_FIRST_DELAY_HOURS", 1) * 3600
     while True:
         t = time.time()
-        if t >= next_env:
+        if t >= next_env and os.environ.get("LW_AUTO_ENV", "1") != "0":
             _run_env()
             next_env = t + _hours("LW_ENV_REFRESH_HOURS", 6) * 3600
         if t >= next_team:
             _run_team()
             next_team = t + 60
-        if t >= next_wer:
+        if t >= next_wer and os.environ.get("LW_AUTO_WER", "1") != "0":
             _run_wer()
             next_wer = t + _hours("LW_WER_CHECK_HOURS", 24) * 3600
         time.sleep(60)

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import pickle
 from pathlib import Path
 from functools import lru_cache
@@ -250,7 +251,7 @@ class FinalsService:
     def imminent(self, issue: pd.Timestamp) -> dict:
         """Safety-net forecast for weeks +1 to +2 (scripts/horizon12.py): same detectors on the two-week target."""
         b = self._h12_bundle()
-        if b is None:
+        if b is None or os.environ.get("LW_HIDE_H12") == "1":     # switch off if the laptop's soil scale differs from training
             return {}
         f = self.features()
         rows = f[f.issue_start == issue].copy()
