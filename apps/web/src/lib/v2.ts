@@ -258,8 +258,8 @@ export type RespondDesk = {
   log: RespondEvent[]; ledger: LedgerSummary; scope: string;
   sending?: { telegram: boolean; email: boolean; enabled: boolean; dry_run: boolean; audience: string };
 };
-export type MohArea = { moh: string; area_km2?: number | null; population?: number; cropland_ha?: number; pop_on_cropland?: number; soil_anom_z?: number | null; score?: number };
-export type MohRanking = { rdhs: string; status: "ranked" | "pending" | "missing"; n?: number; areas: MohArea[]; note?: string; computed_at?: string | null; wetness_window?: string | null };
+export type MohArea = { moh: string; area_km2?: number | null; population?: number; cropland_ha?: number; pop_on_cropland?: number; soil_anom_z?: number | null; soil_source?: string; score?: number };
+export type MohRanking = { rdhs: string; status: "ranked" | "pending" | "missing"; n?: number; areas: MohArea[]; note?: string; computed_at?: string | null; wetness_window?: string | null; soil_fallbacks?: number };
 type AlertStat = { recall: number; precision: number; false_alarms_per_area_year: number; alerts_per_area_year?: number; surge_weeks?: number; episodes?: number; caught_by_onset?: number | null; median_lead_weeks?: number | null };
 type Gain = { estimate: number; ci95: [number, number] };
 export type LockedResponse = {

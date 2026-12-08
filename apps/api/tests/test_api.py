@@ -220,6 +220,18 @@ def test_11_prediction_interval_ordering(client):
             assert q05 <= q50 <= q95, f"Quantile ordering violated for {r['rdhs']}: {q05}, {q50}, {q95}"
 
 
+def _expected_as_of_status(rdhs):
+    """The status follows the local feature table: all 25 selected lags empty at t=1035 -> UNAVAILABLE_AT_ISSUE_TIME;
+    any filled (after the environmental backfill) -> UNVERIFIED_ISSUE_TIME_PROVENANCE. Never 'available'."""
+    from app.services.data_loader import data_loader
+    f = data_loader.features
+    row = f[(f["rdhs"].astype(str).str.casefold() == rdhs.casefold()) & (f["t"] == 1035)]
+    if row.empty:
+        return "NO_RECORD_AT_ISSUE_DATE"
+    cols = [c for c in ([f"rain_l{i}" for i in range(12)] + [f"soil_l{i}" for i in range(8)] + [f"pflood_l{i}" for i in range(5)]) if c in row]
+    return "UNVERIFIED_ISSUE_TIME_PROVENANCE" if row.iloc[0][cols].notna().any() else "UNAVAILABLE_AT_ISSUE_TIME"
+
+
 def test_12_environment_as_of_safety_and_kalmunai_proxy(client):
     """12. Test environmental issue-time safety and Kalmunai district proxy labelling."""
     # Test Kalmunai
@@ -232,14 +244,15 @@ def test_12_environment_as_of_safety_and_kalmunai_proxy(client):
     assert "Ampara district data is a whole-district proxy" in kal_data["proxy_notes"]
     assert "not an area-specific observation for Kalmunai RDHS" in kal_data["proxy_notes"]
     assert kal_data["issue_time_availability_verified"] is False
-    assert kal_data["model_inputs_as_of_status"] == "UNAVAILABLE_AT_ISSUE_TIME"
+    assert kal_data["model_inputs_as_of_status"] == _expected_as_of_status("Kalmunai")
 
     # Test another RDHS (Colombo)
     res_col = client.get("/api/environment/Colombo")
     assert res_col.status_code == 200
     col_data = res_col.json()
     assert col_data["is_district_proxy"] is True
-    assert col_data["model_inputs_as_of_status"] == "UNAVAILABLE_AT_ISSUE_TIME"
+    assert col_data["model_inputs_as_of_status"] == _expected_as_of_status("Colombo")
+    assert col_data["issue_time_availability_verified"] is False
     assert "Experimental SAR flood proxy" in col_data["flood_proxy_notice"]
 
 

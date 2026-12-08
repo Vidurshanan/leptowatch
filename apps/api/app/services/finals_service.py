@@ -219,7 +219,9 @@ class FinalsService:
             cur = g[g.issue_start == issue]
             out[r] = {"fire": bool(len(hit)), "by": "rain" if len(hit) else None, "rain_z": _f(float(z[cur.index].iloc[0]), 2) if len(cur) and cur.rain_4w_anom.notna().iloc[0] else None,
                       "since": str(hit.issue_start.min().date()) if len(hit) else None}
-        if self.river_verdict().get("verdict") == "use_in_D":          # river arm only after it passed its own test
+        # River arm: only if its test said use_in_D AND the team switches it on (LW_RIVER_IN_D=1). Off by default:
+        # the 2013-24 result was borderline (recall +2.2 pts, combined precision 61.1% -> 60.4%, +0.5 false alarms).
+        if os.environ.get("LW_RIVER_IN_D") == "1" and self.river_verdict().get("verdict") == "use_in_D":
             for r, v in self.river(issue).items():
                 if v.get("high_now") and r in out and not out[r]["fire"]:
                     out[r].update(fire=True, by="river", since=str(issue.date()))
@@ -293,7 +295,23 @@ class FinalsService:
             fld = self.field_conditions(pd.Timestamp(self.issue_weeks()["latest_issue_week"])).get(rdhs)
         except Exception:                                   # noqa: BLE001
             pass
-        z = e.soil_anom_z if "soil_anom_z" in e and e.soil_anom_z.notna().any() else pd.Series((fld or {}).get("z", 0.0), index=e.index)
+        # Soil wetness per MOH area: its own ERA5-Land value; if none (no land cell of the ~11 km grid inside a small
+        # coastal or lagoon-side MOH area), a value from neighbouring cells (soil_anom_z_nearby, if the export has it);
+        # else the district's own reading from This week. Never silently zero: the source is shown per row.
+        own = e.soil_anom_z if "soil_anom_z" in e else pd.Series(np.nan, index=e.index)
+        near = e.soil_anom_z_nearby if "soil_anom_z_nearby" in e else pd.Series(np.nan, index=e.index)
+        dist_z = (fld or {}).get("z")
+        z = own.copy()
+        src = pd.Series(np.where(own.notna(), "MOH area", ""), index=e.index, dtype=object)
+        m = z.isna() & near.notna()
+        z[m], src[m] = near[m], "nearby cells"
+        m = z.isna()
+        if dist_z is not None:
+            z[m], src[m] = float(dist_z), "district value"
+        else:
+            src[m] = "not available (treated as usual)"
+        e["soil_source"] = src
+        e["soil_used_z"] = z
         e["wetness"] = np.exp(0.5 * z.fillna(0).clip(-2, 3))          # 1 = usual; about 2.7 at +2 SD
         tot = e.pop_on_cropland.sum() or 1.0
         e["exposure_share"] = e.pop_on_cropland / tot
@@ -302,8 +320,9 @@ class FinalsService:
         return {"rdhs": rdhs, "status": "ranked", "n": len(e), "computed_at": str(e.computed_at.iloc[0]) if len(e) else None,
                 "wetness_window": str(e.wetness_window.iloc[0]) if len(e) and "wetness_window" in e else None,
                 "areas": [{"moh": r.moh, "population": int(r.population), "cropland_ha": round(float(r.cropland_ha)),
-                           "pop_on_cropland": int(r.pop_on_cropland), "soil_anom_z": _f(r.soil_anom_z, 2) if "soil_anom_z" in e else None,
+                           "pop_on_cropland": int(r.pop_on_cropland), "soil_anom_z": _f(r.soil_used_z, 2), "soil_source": r.soil_source,
                            "score": round(float(r.score), 4)} for r in e.itertuples()],
+                "soil_fallbacks": int((e.soil_source != "MOH area").sum()),
                 "note": "Exposure ranking: people living on farmland x how wet the soil is now. Not a forecast of cases per MOH area."}
 
     def locked(self) -> dict:

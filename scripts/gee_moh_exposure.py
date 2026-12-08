@@ -2,7 +2,13 @@
 
     pip install earthengine-api
     earthengine authenticate            # once, with the team's registered Earth Engine project
-    python scripts/gee_moh_exposure.py --project YOUR_EE_PROJECT [--weeks 4]
+    python scripts/gee_moh_exposure.py --project YOUR_EE_PROJECT [--weeks 4] [--out PATH]
+    python scripts/gee_moh_exposure.py --project YOUR_EE_PROJECT --diagnose     # read-only: why soil is missing
+
+Small coastal or lagoon-side MOH areas can contain no land cell of ERA5-Land's ~11 km grid (water cells are
+masked), so soil_anom_z is empty there. The export also writes soil_anom_z_nearby (mean of the valid cells
+within --near-km of the area) and era5_land_cells (how many valid cells fall inside); the API uses the area's own
+value first, then the nearby value, then the district value, and shows which one per row.
 
 For each of the 344 official MOH areas (data/moh/moh_boundaries.geojson) it computes, on Google's servers:
   * cropland_ha            ESA WorldCover 10 m v200, class 40 (the cropland-based paddy proxy)
@@ -34,6 +40,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
     ap.add_argument("--weeks", type=int, default=4)
+    ap.add_argument("--out", default=str(OUT), help="output CSV (use a new name to keep an earlier export)")
+    ap.add_argument("--near-km", type=float, default=15.0)
+    ap.add_argument("--diagnose", action="store_true", help="print valid ERA5-Land cells per MOH area with no soil value; write nothing")
     a = ap.parse_args()
     ee.Initialize(project=a.project)
     gj = json.loads(GEO.read_text())
@@ -58,17 +67,35 @@ def main() -> None:
     cl = ee.ImageCollection(clim)
     z = now.subtract(cl.mean()).divide(cl.reduce(ee.Reducer.stdDev()).max(0.005)).rename("soil_anom_z")
     wet = z.reduceRegions(fc, ee.Reducer.mean(), scale=11132, tileScale=4).getInfo()
+    cells = z.reduceRegions(fc, ee.Reducer.count(), scale=11132, tileScale=4).getInfo()
+    ncell = {f["properties"]["id"]: f["properties"].get("count", 0) for f in cells["features"]}
+    zn = z.unmask(z.focalMean(a.near_km * 1000, "circle", "meters")).rename("soil_anom_z_nearby")
+    near = zn.reduceRegions(fc, ee.Reducer.mean(), scale=11132, tileScale=4).getInfo()
+    nearv = {f["properties"]["id"]: f["properties"].get("mean") for f in near["features"]}
+    if a.diagnose:
+        props = {f["properties"]["id"]: f["properties"] for f in gj["features"]}
+        miss = [f["properties"]["id"] for f in wet["features"] if f["properties"].get("mean") is None]
+        print(f"{len(miss)} MOH areas without an ERA5-Land soil value:")
+        for i in miss:
+            pr = props[i]
+            print(f"  {pr['moh']:<32} {pr['rdhs']:<12} area {pr['area_km2']:>7} km2  valid ERA5-Land cells inside: {ncell.get(i, 0)}  "
+                  f"nearby value: {nearv.get(i)}")
+        return
 
     rows = {f["properties"]["id"]: dict(f["properties"]) for f in static["features"]}
     for f in wet["features"]:
-        rows[f["properties"]["id"]]["soil_anom_z"] = f["properties"].get("mean")
+        i = f["properties"]["id"]
+        rows[i]["soil_anom_z"] = f["properties"].get("mean")
+        rows[i]["soil_anom_z_nearby"] = nearv.get(i)
+        rows[i]["era5_land_cells"] = ncell.get(i, 0)
     props = {f["properties"]["id"]: f["properties"] for f in gj["features"]}
     df = pd.DataFrame([{**{k: props[i][k] for k in ("id", "moh", "rdhs", "area_km2")}, **r} for i, r in rows.items()])
     df["wetness_window"] = f"{start} to {end}"
     df["computed_at"] = dt.datetime.now().isoformat(timespec="seconds")
-    df.to_csv(OUT, index=False)
+    out = Path(a.out)
+    df.to_csv(out, index=False)
     print(df.sort_values("pop_on_cropland", ascending=False).head(15).to_string(index=False))
-    print("saved", OUT)
+    print("saved", out)
 
 
 if __name__ == "__main__":

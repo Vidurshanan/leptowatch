@@ -548,8 +548,9 @@ class StagingService:
                             any_non_null = True
 
                 # Do not claim AVAILABLE_AT_ISSUE_TIME merely because a feature row exists.
-                # In staging, all lag features at t=1035 are NaN and issue-time delivery
-                # has not been operationally verified.
+                # Whether the lags at t=1035 are filled depends on the local data: they are NaN before the
+                # environmental backfill and filled after it. Either way issue-time delivery has not been
+                # operationally verified, so the best status is UNVERIFIED_ISSUE_TIME_PROVENANCE.
                 if any_non_null:
                     model_inputs_status = "UNVERIFIED_ISSUE_TIME_PROVENANCE"
                 else:

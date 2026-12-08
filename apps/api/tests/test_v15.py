@@ -50,6 +50,15 @@ def test_moh_ranking_pending_and_ranked(tmp_path, monkeypatch):
         monkeypatch.delattr(finals_service, "_moh_geo")
     out = finals_service.moh_ranking("Kurunegala")
     assert out["status"] == "ranked" and out["areas"][0]["moh"] == "B"
+    # a missing own value falls back (nearby cells, then district) and is labelled, never silently zero
+    pd.DataFrame({"moh": ["A", "B", "C"], "rdhs": ["Kurunegala"] * 3, "population": [1000, 5000, 800], "cropland_ha": [10, 200, 5],
+                  "pop_on_cropland": [100, 3000, 50], "soil_anom_z": [2.0, None, None], "soil_anom_z_nearby": [2.0, 1.5, None],
+                  "computed_at": "x", "wetness_window": "w"}).to_csv(base / "moh_exposure.csv", index=False)
+    out = finals_service.moh_ranking("Kurunegala")
+    src = {a["moh"]: a["soil_source"] for a in out["areas"]}
+    assert src["A"] == "MOH area" and src["B"] == "nearby cells"
+    assert src["C"] in ("district value", "not available (treated as usual)")
+    assert out["soil_fallbacks"] == 2
 
 
 def test_glofas_weekly_and_status(tmp_path, monkeypatch):

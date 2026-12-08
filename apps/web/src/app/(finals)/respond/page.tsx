@@ -271,7 +271,7 @@ function MohPanel({ rdhs }: { rdhs: string }) {
               <tr key={a.moh} className="border-t" style={{ borderColor: "#eee7da" }}>
                 <td className="py-1 tnum">{i + 1}</td><td>{a.moh}</td>
                 <td className="text-right tnum">{a.pop_on_cropland?.toLocaleString() ?? "–"}</td>
-                <td className="text-right tnum">{a.soil_anom_z == null ? "–" : `${a.soil_anom_z > 0 ? "+" : ""}${a.soil_anom_z.toFixed(1)} SD`}</td>
+                <td className="text-right tnum">{a.soil_anom_z == null ? "–" : `${a.soil_anom_z > 0 ? "+" : ""}${a.soil_anom_z.toFixed(1)} SD`}{a.soil_source && a.soil_source !== "MOH area" && <span className="ml-1 text-[10.5px] faint" title="No ERA5-Land land cell inside this small coastal area">({a.soil_source})</span>}</td>
                 <td className="text-right tnum">{a.score != null ? pct(a.score / (m.areas.reduce((s, x) => s + (x.score ?? 0), 0) || 1)) : "–"}</td>
               </tr>
             ))}
