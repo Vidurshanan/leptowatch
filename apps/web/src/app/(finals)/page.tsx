@@ -18,7 +18,8 @@ import { ErrorBox, Loading } from "@/components/finals/states";
 import { SriLankaMap, type MapCell } from "@/components/finals/sri-lanka-map";
 import { TierChip } from "@/components/finals/tier-chip";
 import { TIER_COLOR, TIER_MEANING } from "@/components/finals/tiers";
-import { fmtDate, fmtRange, num, pct, v2, type DistrictResponse, type NowResponse } from "@/lib/v2";
+import Link from "next/link";
+import { fmtDate, fmtRange, num, pct, v2, type DistrictResponse, type MatrixResponse, type NowResponse, type WhatIfResponse } from "@/lib/v2";
 
 const PRESETS = [
   { label: "This week", issue: undefined as string | undefined },
@@ -33,6 +34,10 @@ export default function ThisWeekPage() {
   const [detail, setDetail] = useState<DistrictResponse | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [refreshMsg, setRefreshMsg] = useState<string | null>(null);
+  const [matrix, setMatrix] = useState<MatrixResponse | null>(null);
+  useEffect(() => {
+    v2.matrix().then(setMatrix).catch(() => setMatrix(null));
+  }, []);
 
   const load = useCallback(() => {
     v2.now(issue)
@@ -172,9 +177,16 @@ export default function ThisWeekPage() {
 
           <div className="grid grid-cols-3 gap-3">
             <Stat label="Chance of a surge" value={pct(area.pE)} sub={`Large surge: ${pct(area.pH)}`} />
-            <Stat label={`Expected cases, ${fmtRange(now.target_window.start, now.target_window.end)}`} value={`${num(area.lo)}–${num(area.hi)}`} sub={`most likely ${num(area.mu)} (80% range)`} />
+            <Stat label={`Expected cases, ${fmtRange(now.target_window.start, now.target_window.end)}`} value={`${num(area.lo)}–${num(area.hi)}`} sub={`most likely ${num(area.mu)} (80% range)${area.plan_hi != null ? ` · plan for up to ${num(area.plan_hi)}` : ""}`} />
             <Stat label="Usual level (Elevated)" value={num(area.thrE35)} sub={`High: ${num(area.thrH35)} · 3-week total`} />
           </div>
+          {area.next2 && (
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl px-3.5 py-2.5 text-[13px]" style={{ background: "#f4efe4" }}>
+              <span className="kicker">Safety net · next 2 weeks</span>
+              <span><b className="tnum">{pct(area.next2.pE)}</b> chance above usual</span>
+              <span className="muted">expected {num(area.next2.lo)}–{num(area.next2.hi)} cases (usual {num(area.next2.thrE12)}), {fmtRange(area.next2.weeks[0], area.next2.weeks[1])}</span>
+            </div>
+          )}
 
           <div>
             <div className="kicker mb-1.5">Why</div>
@@ -183,6 +195,8 @@ export default function ThisWeekPage() {
                 <li key={r} className="flex gap-2"><span style={{ color: "var(--accent)" }}>●</span><span>{r.charAt(0).toUpperCase() + r.slice(1)}</span></li>
               ))}
               {area.rule_layer_fired && <li className="flex gap-2"><span style={{ color: "var(--t-advisory)" }}>●</span>Rule layer: latest published week is above its recent and seasonal limits</li>}
+              {area.post_flood_fired && <li className="flex gap-2"><span style={{ color: "var(--t-advisory)" }}>●</span><span>Post-flood trigger: very heavy rain during the paddy cultivation season{area.post_flood?.since ? ` since ${fmtDate(area.post_flood.since)}` : ""} (rain {area.post_flood?.rain_z != null ? `${area.post_flood.rain_z.toFixed(1)} SD` : "far"} above usual) holds this district at Watch for 3 weeks</span></li>}
+              {area.field && area.field.state !== "usual" && <li className="flex gap-2"><span style={{ color: "#a0673a" }}>●</span><span>Field conditions: soil {area.field.state === "dry" ? "drier" : area.field.state === "saturated" ? "saturated, much wetter" : "wetter"} than usual for this time of year{area.field.cultivation_window && area.field.state !== "dry" ? ", during the paddy cultivation season (more people working in wet fields)" : ""}. <span className="faint">Context only: it does not change the forecast.</span></span></li>}
             </ul>
           </div>
 
@@ -193,6 +207,10 @@ export default function ThisWeekPage() {
             </div>
             {detail ? <DistrictChart d={detail} /> : <div className="h-[200px]" />}
           </div>
+
+          <RainWhatIf issue={now.issue_week} rdhs={area.rdhs} />
+
+          {matrix && <OtherDiseasesHere m={matrix} rdhs={area.rdhs} />}
 
           <div>
             <div className="kicker mb-2">How fresh are the inputs?</div>
@@ -283,6 +301,87 @@ function DistrictChart({ d }: { d: DistrictResponse }) {
           />
         </ComposedChart>
       </ResponsiveContainer>
+    </div>
+  );
+}
+
+const SCENARIOS = [50, 150, 200];
+
+function RainWhatIf({ issue, rdhs }: { issue: string; rdhs: string }) {
+  const [k, setK] = useState<number | null>(null);
+  const [res, setRes] = useState<WhatIfResponse | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    if (k === null) return;
+    let live = true;
+    v2.whatif(k, issue)
+      .then((r) => live && (setRes(r), setErr(null)))
+      .catch((e) => live && setErr(String((e as Error).message)));
+    return () => {
+      live = false;
+    };
+  }, [k, issue]);
+  const row = res?.rain_pct === k ? res.areas.find((a) => a.rdhs === rdhs) : undefined;
+  return (
+    <div className="rounded-xl px-3.5 py-3" style={{ background: "#f4efe4" }}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="kicker">What if recent rain had been different?</span>
+        <div className="seg">
+          <button aria-pressed={k === null} onClick={() => (setK(null), setRes(null))}>As observed</button>
+          {SCENARIOS.map((x) => (
+            <button key={x} aria-pressed={k === x} onClick={() => setK(x)}>{x}%</button>
+          ))}
+        </div>
+      </div>
+      {k === null ? (
+        <p className="mt-1.5 text-[12.5px] muted">Re-runs the live model with the last 12 weeks of rain scaled up or down, everything else unchanged. It shows how much this outlook rests on rain.</p>
+      ) : err ? (
+        <p className="mt-1.5 text-[12.5px]" style={{ color: "var(--t-warning)" }}>{err}</p>
+      ) : !row ? (
+        <p className="mt-1.5 text-[12.5px] muted pulse">Re-running the model…</p>
+      ) : (
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px]">
+          <span>
+            Chance of a surge <b className="tnum">{pct(row.base_pE)}</b> → <b className="tnum">{pct(row.pE)}</b>
+          </span>
+          <span>
+            Most likely <b className="tnum">{num(row.base_mu)}</b> → <b className="tnum">{num(row.mu)}</b> cases
+          </span>
+          <span className="flex items-center gap-1.5">
+            <TierChip tier={row.base_tier} size="sm" /> → <TierChip tier={row.tier} size="sm" />
+          </span>
+          <span className="w-full text-[12px] faint">
+            Island-wide, {res!.changed} of 26 districts change tier at {k}% rain (model tiers, before the data-age check).
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function OtherDiseasesHere({ m, rdhs }: { m: MatrixResponse; rdhs: string }) {
+  const a = m.areas.find((x) => x.rdhs === rdhs);
+  if (!a) return null;
+  const others = m.diseases.filter((d) => d.key !== "leptospirosis");
+  const flagged = others.filter((d) => a.cells[d.key] && a.cells[d.key].tier !== "None");
+  const primed = others.filter((d) => a.cells[d.key]?.rain_primed);
+  return (
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between">
+        <span className="kicker">Same district, same data: other diseases</span>
+        <Link href={`/diseases?area=${encodeURIComponent(rdhs)}`} className="text-[12px] underline" style={{ color: "var(--accent)" }}>All diseases here</Link>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {flagged.length === 0 && <span className="text-[12.5px] muted">No other disease above its usual level here.</span>}
+        {flagged.map((d) => (
+          <span key={d.key} className="flex items-center gap-1 rounded-lg border px-2 py-1 text-[12px]" style={{ borderColor: "#e4ded1", background: "#fffdf8" }}>
+            {d.label} <TierChip tier={a.cells[d.key].tier} size="sm" />
+          </span>
+        ))}
+        {primed.length > 0 && (
+          <span className="w-full text-[12px] muted">Rain-primed: {primed.map((d) => d.label).join(", ")} (rain in their usual lag window is 25%+ above normal)</span>
+        )}
+      </div>
     </div>
   );
 }

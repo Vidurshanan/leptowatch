@@ -58,6 +58,8 @@ def _tokens(line, m, k):
 
 
 def _table(txt):
+    if not txt:
+        return None
     lines = txt.splitlines()
     hdr = next((i for i, l in enumerate(lines) if re.search(r"Lepto", l, re.I) and re.search(r"Dengue", l, re.I)), None)
     if hdr is None:
@@ -131,6 +133,8 @@ def parse_pdf_all(path):
 
 
 def main():
+    from leptowatch.data import poppler
+    poppler.require()
     ap = argparse.ArgumentParser()
     ap.add_argument("pdf_dir")
     ap.add_argument("out_csv")

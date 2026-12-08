@@ -19,7 +19,9 @@ python -m app.live.refresh env-backfill --since 2016-01-01
 
 # 2) Newest Weekly Epidemiological Reports (all diseases), then the feature table
 python -m app.live.refresh wer          # needs git + poppler (pdftotext); first run clones the PDF archive
-                                        # Windows: `conda install -c conda-forge poppler`, or run this step in WSL/Colab
+                                        # Windows: `winget install oschwartz10612.Poppler`, then open a NEW terminal.
+                                        # Check with `python -m leptowatch.data.poppler` (run from packages/leptowatch/src)
+                                        # or set LW_POPPLER_BIN to the folder holding pdftotext.exe
 python -m app.live.refresh features
 
 # 3) Answer H1 on the real data (a few minutes) -> shows on the Proof page
@@ -46,14 +48,16 @@ the failure and keeps the saved copy, which is itself a good thing to show.
 
 | Time | Who | Screen | What to say (short) |
 |---|---|---|---|
-| 0:00-1:30 | Presenter A | Slides | **Problem.** 13,328 cases in 2024, a record; ~200 deaths a year reported, ~730 estimated. The Ministry wrote in April 2025 that *no leptospirosis early-warning system exists* (WER Vol 52 No 15). Today a district learns of a surge ~8 weeks after it happens, because that is how long the weekly report takes. |
+| 0:00-1:30 | Presenter A | Slides | **Problem.** 13,328 cases in 2024, a record; ~200 deaths a year reported, ~730 estimated. The Ministry wrote in April 2025 that *no leptospirosis early-warning system exists* (WER Vol 52 No 15). Today a district learns of a surge about 9 weeks after it happens: that is the measured median delay before the weekly report goes online. |
 | 1:30-2:30 | A | Slides | **Gap.** Published Sri Lankan models are monthly, zone-level, weather-only, and none forecasts weekly by district with honest uncertainty or says when the data are too thin. That is our niche, and we say so narrowly. |
-| 2:30-5:00 | Presenter B | **This week** | Open on the map. "Every Monday, for each of 26 districts, the chance that weeks +3 to +5 exceed the district's usual level." Click the top district: chance of surge, expected range, *Why* (three reasons, each backed by data this week), and the chart: grey = published, beige = **not published yet**, green = our forecast. *"This beige gap is the problem. We fill it."* Point at the freshness bars. |
-| 5:00-5:45 | B | **This week → Fetch latest rainfall now** | Press it live. Rainfall updates in seconds from Open-Meteo. If the hall Wi-Fi is down, say: "It failed, kept the last good copy and told us. That is the design." |
-| 5:45-7:15 | Presenter C | **Proof** | KPIs: 19% lower error than the seasonal average, 6% lower than the rainfall-only approach in the literature, 80% ranges cover 78%. Press **Play** on the 2023 replay: the alert line rises with the surge bars. "Every forecast here was made with only the data available that week. 2025 onwards is locked." |
-| 7:15-8:15 | C | **Data** | The five steps, the source table with live ages, the **95.9%** agreement of our parser with an independent extraction, and "~8 weeks" (why forecasting matters). |
-| 8:15-9:30 | Presenter D | **Other diseases** | Click Dengue (data to Sep 2026): same map, same engine, 32% lower error than the seasonal average. Click Typhus, Enteric fever. "Leptospirosis is our hardest case: it needs exposure data. Any WER disease plugs into the same pipeline with a config line." |
-| 9:30-10:00 | A | Slides | Ask: pilot with one Regional Epidemiologist (Ratnapura or Kurunegala) for one Maha season, scored against the locked test. Thank you. |
+| 2:30-4:30 | Presenter B | **How it works** (first dock icon) | Press **Play walkthrough**: it runs itself in under 2 minutes, from "nothing" to the whole system, one stage at a time. Talk over it: public sources → collect → check (rows must add up, 95.9% agreement with DISC) → align (only what was public that week) → three detectors → blend + ordered rules → map. Press Space to pause if a judge asks something. |
+| 4:30-6:00 | B | **This week** | "Every Monday, for each of 26 districts, the chance that weeks +3 to +5 exceed the district's usual level." Click the top district: chance of surge, expected range, *Why*, and the chart: grey = published, beige = **not published yet**, green = our forecast. *"This beige gap is the problem. We fill it."* |
+| 6:00-6:30 | B | **Fetch latest rainfall now** | Press it live (about 8 s). If the hall Wi-Fi is down: "It failed, kept the last good copy and told us. That is the design." |
+| 6:30-7:45 | Presenter C | **Proof** | 19% lower error than the seasonal average, 6% lower than the rainfall-only approach in the literature, 80% ranges cover 78%, and rain measurably helps (H1). Press **Play** on the 2023 replay. "2025 onwards is locked." |
+| 7:45-9:15 | Presenter D | **Other diseases** | Click Dengue: same map, same engine, about 32% lower error than the seasonal average. Click Typhus, Enteric fever. "Any WER disease plugs into the same pipeline." |
+| 9:15-10:00 | A | Slides | Ask: pilot with one Regional Epidemiologist (Ratnapura or Kurunegala) for one Maha season, scored against the locked test. Thank you. |
+
+Navigation: the icons at the top magnify under the pointer; click one and it settles, then the page opens. Order: How it works, This week, Proof, Data, Other diseases. The Data page stays available for questions about sources.
 
 Rehearse against a visible 10-minute timer at least three times. Every member speaks to the part they built.
 
@@ -63,12 +67,14 @@ Rehearse against a visible 10-minute timer at least three times. Every member sp
 
 **"Is this running on real data right now?"**
 Yes. Case counts are parsed from the Ministry's weekly PDFs; rainfall and soil moisture are pulled live from
-Open-Meteo (ERA5 / ERA5-Land) and rescaled per district to CHIRPS. The Data page shows the age of each input.
+Open-Meteo (ERA5 / ERA5-Land), the same source and points the model was trained on; CHIRPS is only a cross-check. The Data page shows the age of each input.
 
 **"Your case data is months old. How can this be a live system?"**
-That lag *is* the problem we solve. The Ministry publishes roughly 8 weeks after a week ends. When the newest
-accepted report is older than 63 days, LeptoWatch refuses to pretend: every district goes *Unverified, treat as
-Elevated*. Missing data never reads as safe.
+That lag *is* the problem we solve. Our audit measures it from the upload stamps in the PDF names: the median is
+9.3 weeks (2025-26), e.g. the report for the week ending 27 Sep 2026 went online on 1 Dec. So the freshness limit
+is that measured lag plus two weeks of slack (about 80 days). If the newest accepted report is older than that,
+something is broken upstream and LeptoWatch refuses to pretend: every district goes *Unverified, treat as
+Elevated*. Missing data never reads as safe. The Data page shows each input's age against its limit.
 
 **"Does the satellite radar signal actually help (H1)?"**
 Pixel-level validation failed our own pre-set bar (F1 0.19 vs 0.70), so we stopped calling it a flood map. It is a
@@ -122,7 +128,7 @@ sessions so they land before field preparation peaks, and when to warn hospitals
 ## 5. Data and licences
 
 Weekly Epidemiological Report (Epidemiology Unit, public); Open-Meteo (CC BY 4.0) serving ERA5 / ERA5-Land
-(Copernicus) and ECMWF forecasts; CHIRPS (public domain, for rainfall scaling); Sentinel-1 (Copernicus open data);
+(Copernicus) and ECMWF forecasts; CHIRPS (public domain, rainfall cross-check); Sentinel-1 (Copernicus open data);
 HDX / NSDI boundaries; denguedatahub and DISC R packages by T. S. Talagala et al. (GPL-3) for dengue and the
 other diseases. AI assistance (Claude) was used for parts of the finals rebuild and is disclosed here, as the rules
 require.

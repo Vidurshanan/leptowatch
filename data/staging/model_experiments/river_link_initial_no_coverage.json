@@ -1,0 +1,9 @@
+{
+ "run_at": "2026-12-08T18:44:57",
+ "coverage": 0.0,
+ "rule": "river peak >= own 95th percentile (earlier weeks only), held 3 weeks",
+ "decision_rule": "join D if precision alone >= tiers' precision AND recall +1 pt AND <= 0.5 extra FA/area-yr (2013-2024)",
+ "source": "GloFAS v4 via Open-Meteo Flood API, one point per RDHS",
+ "trigger": {},
+ "verdict": "not_tested"
+}

@@ -1,0 +1,326 @@
+{
+ "run_at": "2026-12-08T11:21:56",
+ "rehearsal": null,
+ "design": "* Models: the live bundle exactly as deployed (A + B, stacker, CQR; trained through issue week 2024-12-28)\n    and the +1-2 week bundle (same cut-off). No refitting, no tuning, thresholds 0.40 / 0.60 / 0.70 unchanged.\n  * Weeks: issue weeks from 2025-01-18 (the first week whose target window starts after the last training\n    target window ends, so no reported case used in training is scored) to --end, the last issue week whose\n    3-5 week target is fully reported in the case table at the time of the freeze.\n  * Baselines on the same weeks: B0 (same weeks last year), B1 (seasonal average), B2 (rainfall-only NB, the\n    published approach), all fitted on pre-2025 rows only.\n  * Measures: MAE and weighted interval score vs baselines (95% interval by resampling districts), 80% range\n    coverage, Brier score vs climatology, Watch recall / precision / false alarms, tiers with C and D, surges\n    flagged by onset and lead time, by climate zone; the +1-2 week forecast the same way.\n  * It runs once. A lock file with SHA-256 hashes of this script, the model files, the feature table and the\n    predictions is written; a second run refuses. Results are reported whatever they show.",
+ "sha256": {
+  "script": "a995978eae6a7b97b65a55d49d1ca573f9c33275aa0840b91ecab8dc6cff56fa",
+  "bundle": "39058843aaf645844f852041ffc50095d503ce78a9dd3e0ec80b85f1ce6a739a",
+  "bundle_h12": "6a5cd40b7678a052acab144fae6704f19e1f8888f184818468c3ad13d20fb613",
+  "features": "f499220a69bc14e00dbaf7eddb958cd20fce604ed733b7e8d521df27b80fb005",
+  "predictions": "f6e49111237a337781a6d8f0a7a8f4e38fa836f5b9ed39ec57af758c14d045be"
+ },
+ "git_commit": "c58de0a29d506a616107f7e204ed44afb3075786",
+ "results": {
+  "period": {
+   "issue_from": "2025-01-18",
+   "issue_to": "2026-07-06",
+   "issue_weeks": 77,
+   "forecasts": 2002,
+   "surge_weeks": 1386,
+   "surge_rate": 0.692
+  },
+  "mae": {
+   "LeptoWatch": 11.39,
+   "B0": 12.698,
+   "B1": 11.581,
+   "B2": 12.371
+  },
+  "mae_gain_vs": {
+   "B0": {
+    "estimate": 1.308,
+    "ci95": [
+     -0.086,
+     2.827
+    ]
+   },
+   "B1": {
+    "estimate": 0.191,
+    "ci95": [
+     -1.95,
+     2.152
+    ]
+   },
+   "B2": {
+    "estimate": 0.981,
+    "ci95": [
+     -0.103,
+     2.265
+    ]
+   }
+  },
+  "wis": {
+   "LeptoWatch": 4.999,
+   "B2": 5.927
+  },
+  "wis_gain_vs_B2": {
+   "estimate": 0.928,
+   "ci95": [
+    0.516,
+    1.43
+   ]
+  },
+  "coverage_80": 0.874,
+  "brier": {
+   "LeptoWatch": 0.2327,
+   "climatology": 0.2793,
+   "B2": 0.2109
+  },
+  "watch": {
+   "recall": 0.996,
+   "precision": 0.692,
+   "false_alarms_per_area_year": 11.8,
+   "alerts_per_area_year": 38.4,
+   "surge_weeks": 1386,
+   "episodes": 164,
+   "caught_by_onset": 1.0
+  },
+  "tiers_in_use": {
+   "recall": 0.999,
+   "precision": 0.692,
+   "false_alarms_per_area_year": 11.8,
+   "alerts_per_area_year": 38.4,
+   "surge_weeks": 1386,
+   "episodes": 164,
+   "caught_by_onset": 1.0,
+   "median_lead_weeks": 11.0
+  },
+  "b2_as_alert": {
+   "recall": 0.918,
+   "precision": 0.709,
+   "false_alarms_per_area_year": 10.1,
+   "alerts_per_area_year": 34.5,
+   "surge_weeks": 1386
+  },
+  "tier_counts": {
+   "Advisory": 1680,
+   "Warning": 224,
+   "Watch": 95,
+   "None": 3
+  },
+  "by_zone": {
+   "dry": {
+    "mae": 7.31,
+    "mae_B2": 7.563,
+    "coverage_80": 0.845,
+    "recall": 0.998,
+    "precision": 0.761,
+    "false_alarms_per_area_year": 9.2
+   },
+   "intermediate": {
+    "mae": 11.803,
+    "mae_B2": 13.476,
+    "coverage_80": 0.873,
+    "recall": 1.0,
+    "precision": 0.657,
+    "false_alarms_per_area_year": 13.2
+   },
+   "wet": {
+    "mae": 19.253,
+    "mae_B2": 21.198,
+    "coverage_80": 0.931,
+    "recall": 1.0,
+    "precision": 0.581,
+    "false_alarms_per_area_year": 16.1
+   }
+  },
+  "by_district": {
+   "Ampara": {
+    "mae": 4.85,
+    "mae_B2": 5.83,
+    "coverage_80": 0.883,
+    "surge_weeks": 73,
+    "recall": 1.0
+   },
+   "Anuradhapura": {
+    "mae": 15.49,
+    "mae_B2": 13.26,
+    "coverage_80": 0.753,
+    "surge_weeks": 48,
+    "recall": 0.958
+   },
+   "Badulla": {
+    "mae": 13.75,
+    "mae_B2": 16.01,
+    "coverage_80": 0.935,
+    "surge_weeks": 32,
+    "recall": 1.0
+   },
+   "Batticaloa": {
+    "mae": 4.4,
+    "mae_B2": 4.98,
+    "coverage_80": 0.844,
+    "surge_weeks": 69,
+    "recall": 1.0
+   },
+   "Colombo": {
+    "mae": 20.23,
+    "mae_B2": 17.43,
+    "coverage_80": 0.74,
+    "surge_weeks": 28,
+    "recall": 1.0
+   },
+   "Galle": {
+    "mae": 14.28,
+    "mae_B2": 16.46,
+    "coverage_80": 0.987,
+    "surge_weeks": 60,
+    "recall": 1.0
+   },
+   "Gampaha": {
+    "mae": 20.95,
+    "mae_B2": 19.93,
+    "coverage_80": 0.974,
+    "surge_weeks": 65,
+    "recall": 1.0
+   },
+   "Hambantota": {
+    "mae": 14.09,
+    "mae_B2": 17.42,
+    "coverage_80": 0.909,
+    "surge_weeks": 39,
+    "recall": 1.0
+   },
+   "Jaffna": {
+    "mae": 6.52,
+    "mae_B2": 7.01,
+    "coverage_80": 0.701,
+    "surge_weeks": 60,
+    "recall": 1.0
+   },
+   "Kalmunai": {
+    "mae": 3.66,
+    "mae_B2": 3.36,
+    "coverage_80": 0.883,
+    "surge_weeks": 71,
+    "recall": 1.0
+   },
+   "Kalutara": {
+    "mae": 24.69,
+    "mae_B2": 28.3,
+    "coverage_80": 0.909,
+    "surge_weeks": 17,
+    "recall": 1.0
+   },
+   "Kandy": {
+    "mae": 8.36,
+    "mae_B2": 8.13,
+    "coverage_80": 0.857,
+    "surge_weeks": 42,
+    "recall": 1.0
+   },
+   "Kegalle": {
+    "mae": 15.8,
+    "mae_B2": 18.19,
+    "coverage_80": 0.948,
+    "surge_weeks": 58,
+    "recall": 1.0
+   },
+   "Kilinochchi": {
+    "mae": 4.46,
+    "mae_B2": 4.6,
+    "coverage_80": 0.74,
+    "surge_weeks": 56,
+    "recall": 1.0
+   },
+   "Kurunegala": {
+    "mae": 23.97,
+    "mae_B2": 27.98,
+    "coverage_80": 0.857,
+    "surge_weeks": 54,
+    "recall": 1.0
+   },
+   "Mannar": {
+    "mae": 2.44,
+    "mae_B2": 2.57,
+    "coverage_80": 0.779,
+    "surge_weeks": 48,
+    "recall": 1.0
+   },
+   "Matale": {
+    "mae": 6.29,
+    "mae_B2": 7.78,
+    "coverage_80": 0.857,
+    "surge_weeks": 58,
+    "recall": 1.0
+   },
+   "Matara": {
+    "mae": 13.35,
+    "mae_B2": 8.91,
+    "coverage_80": 0.974,
+    "surge_weeks": 35,
+    "recall": 1.0
+   },
+   "Monaragala": {
+    "mae": 17.31,
+    "mae_B2": 17.76,
+    "coverage_80": 0.922,
+    "surge_weeks": 45,
+    "recall": 1.0
+   },
+   "Mullaitivu": {
+    "mae": 1.78,
+    "mae_B2": 1.7,
+    "coverage_80": 0.922,
+    "surge_weeks": 45,
+    "recall": 1.0
+   },
+   "Nuwara Eliya": {
+    "mae": 6.65,
+    "mae_B2": 7.49,
+    "coverage_80": 0.857,
+    "surge_weeks": 67,
+    "recall": 1.0
+   },
+   "Polonnaruwa": {
+    "mae": 8.7,
+    "mae_B2": 9.86,
+    "coverage_80": 0.909,
+    "surge_weeks": 69,
+    "recall": 1.0
+   },
+   "Puttalam": {
+    "mae": 10.43,
+    "mae_B2": 9.36,
+    "coverage_80": 0.792,
+    "surge_weeks": 76,
+    "recall": 1.0
+   },
+   "Ratnapura": {
+    "mae": 25.47,
+    "mae_B2": 39.16,
+    "coverage_80": 0.987,
+    "surge_weeks": 50,
+    "recall": 1.0
+   },
+   "Trincomalee": {
+    "mae": 3.5,
+    "mae_B2": 3.41,
+    "coverage_80": 0.948,
+    "surge_weeks": 63,
+    "recall": 1.0
+   },
+   "Vavuniya": {
+    "mae": 4.72,
+    "mae_B2": 4.75,
+    "coverage_80": 0.844,
+    "surge_weeks": 58,
+    "recall": 1.0
+   }
+  },
+  "horizon12": {
+   "mae": 7.225,
+   "mae_B0": 9.711,
+   "mae_B1": 8.329,
+   "coverage_80": 0.872,
+   "brier": 0.2044,
+   "brier_climatology": 0.2962,
+   "watch": {
+    "recall": 0.977,
+    "precision": 0.693,
+    "false_alarms_per_area_year": 11.4,
+    "alerts_per_area_year": 37.0,
+    "surge_weeks": 1362
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "live_at": "2026-12-08T17:13:03",
+ "source": "GloFAS v4 (Copernicus Emergency Management Service) via Open-Meteo Flood API (CC BY 4.0)",
+ "rows": 190086,
+ "newest_observed": "2026-12-07",
+ "backfill_since": "2007-01-01",
+ "backfill_at": "2026-12-08T18:48:28"
+}

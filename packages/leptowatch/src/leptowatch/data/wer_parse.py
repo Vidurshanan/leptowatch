@@ -10,7 +10,7 @@ What is new in v0.3 (v0.2 was used for the proposal):
   * the printed end date of the week is checked against the epidemiological calendar;
   * PDFs are parsed in parallel and the raw text line of every row is kept for audit.
 
-Needs the `pdftotext` and `pdfinfo` programs (Colab: apt-get install -y poppler-utils).
+Needs Poppler's `pdftotext` and `pdfinfo` (see leptowatch.data.poppler for install help).
 
 Run:  python -m leptowatch.data.wer_parse <pdf_dir> <out_dir> [--workers 4]
 Out:  wer_rows.csv     one row per report x area (+ national row), with raw line
@@ -29,6 +29,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
 from leptowatch import epicalendar
+from leptowatch.data import poppler
 
 # RDHS names as regex prefixes, because many reports truncate names ("Anuradhapur", "Polonnaruw")
 RDHS = [
@@ -53,11 +54,15 @@ TITLE_END = re.compile(r'[–-]\s*(\d{1,2})\s*(?:st|nd|rd|th)?\s*([A-Za-z]{3,9})
 
 
 def _run(args):
-    return subprocess.run(args, capture_output=True, text=True, timeout=120).stdout
+    # explicit UTF-8: on Windows the default code page cannot decode some pdftotext output
+    exe = poppler.tool(args[0]) or args[0]
+    out = subprocess.run([exe, *args[1:]], capture_output=True, encoding='utf-8', errors='replace',
+                         timeout=120).stdout
+    return out or ''
 
 
 def page_text(pdf, p):
-    return _run(['pdftotext', '-layout', '-f', str(p), '-l', str(p), pdf, '-'])
+    return _run(['pdftotext', '-layout', '-enc', 'UTF-8', '-f', str(p), '-l', str(p), pdf, '-'])
 
 
 def n_pages(pdf):
@@ -98,6 +103,8 @@ def _position_method(line, m, cols):
 def parse_page(txt):
     """Return (rows, national, duplicates, week, title_end) for a page holding Table 1, else None.
     Leptospirosis is the 6th disease, so its A and B values are the 11th and 12th numbers."""
+    if not txt:
+        return None
     lines = txt.splitlines()
     hdr = next((i for i, l in enumerate(lines) if re.search(r'Lepto', l, re.I) and re.search(r'Dengue', l, re.I)), None)
     if hdr is None:
@@ -214,6 +221,7 @@ ROW_KEYS = ['pdf', 'page', 'year', 'epi_week', 'week_start', 'rdhs', 'cases_week
 
 
 def parse_folder(pdf_dir, out_dir, workers=4):
+    poppler.require()
     os.makedirs(out_dir, exist_ok=True)
     pdfs = sorted(os.path.join(pdf_dir, f) for f in os.listdir(pdf_dir) if f.lower().endswith('.pdf'))
     reports, rows = [], []
@@ -234,6 +242,9 @@ def parse_folder(pdf_dir, out_dir, workers=4):
             w.writerow({k: r.get(k, '') for k in REPORT_KEYS})
     st = Counter(r['status'] for r in reports)
     print('PDFs:', len(pdfs), dict(st))
+    if pdfs and not rows:
+        raise SystemExit('No PDF could be read, so nothing was parsed. Check that `pdftotext -v` works '
+                         'in this terminal; the existing case table is left unchanged.')
     return reports, rows
 
 

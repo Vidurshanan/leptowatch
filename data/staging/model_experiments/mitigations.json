@@ -1,0 +1,252 @@
+{
+ "generated": "2026-12-08T11:05:26",
+ "scope": "Out-of-fold (rolling-origin) forecasts, issue weeks 2012-2024. The 2025+ locked test is not read.",
+ "wis": {
+  "rows": [
+   {
+    "model": "Detector A + rainfall (live)",
+    "wis": 3.793,
+    "wis_2019_2024": 5.048
+   },
+   {
+    "model": "LeptoWatch blend",
+    "wis": 3.877,
+    "wis_2019_2024": 5.179
+   },
+   {
+    "model": "B2 rainfall-only model",
+    "wis": 4.073,
+    "wis_2019_2024": 5.288
+   },
+   {
+    "model": "Detector B + rainfall (live)",
+    "wis": 4.11,
+    "wis_2019_2024": 5.528
+   },
+   {
+    "model": "B1 seasonal average",
+    "wis": 4.892,
+    "wis_2019_2024": 6.567
+   },
+   {
+    "model": "B0 same weeks last year",
+    "wis": 5.09,
+    "wis_2019_2024": 6.826
+   }
+  ],
+  "blend_vs": {
+   "B2": {
+    "gain": 0.197,
+    "gain_ci95": [
+     0.134,
+     0.258
+    ],
+    "relative": 0.048,
+    "n": 13329
+   },
+   "B1": {
+    "gain": 1.015,
+    "gain_ci95": [
+     0.882,
+     1.157
+    ],
+    "relative": 0.208,
+    "n": 13329
+   },
+   "B0": {
+    "gain": 1.214,
+    "gain_ci95": [
+     1.048,
+     1.393
+    ],
+    "relative": 0.238,
+    "n": 13329
+   }
+  },
+  "n": 13329
+ },
+ "matched_recall": {
+  "2012-2024": {
+   "recall": 0.726,
+   "area_years": 338,
+   "base_rate": 0.434,
+   "LeptoWatch Watch+": {
+    "precision": 0.596,
+    "false_alarms_per_area_year": 8.1
+   },
+   "B2 rainfall-only": {
+    "precision": 0.521,
+    "false_alarms_per_area_year": 11.0
+   },
+   "B1 seasonal average": {
+    "precision": 0.445,
+    "false_alarms_per_area_year": 15.0
+   },
+   "B0 same weeks last year": {
+    "precision": 0.481,
+    "false_alarms_per_area_year": 12.9
+   },
+   "false_alarm_reduction_vs_B2": 0.261,
+   "false_alarm_reduction_vs_B2_ci95": [
+    0.208,
+    0.312
+   ],
+   "auc": {
+    "LeptoWatch": 0.726,
+    "B2": 0.657,
+    "B1": 0.511,
+    "B0": 0.605
+   },
+   "brier": {
+    "LeptoWatch": 0.2135,
+    "B2": 0.2394
+   }
+  },
+  "2019-2024": {
+   "recall": 0.899,
+   "area_years": 156,
+   "base_rate": 0.571,
+   "LeptoWatch Watch+": {
+    "precision": 0.622,
+    "false_alarms_per_area_year": 14.3
+   },
+   "B2 rainfall-only": {
+    "precision": 0.605,
+    "false_alarms_per_area_year": 15.4
+   },
+   "B1 seasonal average": {
+    "precision": 0.582,
+    "false_alarms_per_area_year": 16.9
+   },
+   "B0 same weeks last year": {
+    "precision": 0.591,
+    "false_alarms_per_area_year": 16.3
+   },
+   "false_alarm_reduction_vs_B2": 0.069,
+   "false_alarm_reduction_vs_B2_ci95": [
+    0.04,
+    0.101
+   ],
+   "auc": {
+    "LeptoWatch": 0.652,
+    "B2": 0.64,
+    "B1": 0.523,
+    "B0": 0.557
+   },
+   "brier": {
+    "LeptoWatch": 0.2304,
+    "B2": 0.2702
+   }
+  }
+ },
+ "watch": {
+  "period": "2019-2024",
+  "base_rate": 0.571,
+  "curve": [
+   {
+    "option": "Watch (now: P >= 0.40 or rule layer)",
+    "recall": 0.899,
+    "precision": 0.622,
+    "false_alarms_per_area_year": 14.3
+   },
+   {
+    "option": "P >= 0.45",
+    "recall": 0.8,
+    "precision": 0.645,
+    "false_alarms_per_area_year": 11.5
+   },
+   {
+    "option": "P >= 0.50",
+    "recall": 0.697,
+    "precision": 0.66,
+    "false_alarms_per_area_year": 9.4
+   },
+   {
+    "option": "P >= 0.55",
+    "recall": 0.594,
+    "precision": 0.675,
+    "false_alarms_per_area_year": 7.5
+   },
+   {
+    "option": "Advisory (P >= 0.60)",
+    "recall": 0.476,
+    "precision": 0.692,
+    "false_alarms_per_area_year": 5.5
+   }
+  ],
+  "persistence": {
+   "option": "Watch two weeks running",
+   "recall": 0.849,
+   "precision": 0.627,
+   "false_alarms_per_area_year": 13.2
+  },
+  "queue_top_k": [
+   {
+    "top_k": 3,
+    "precision": 0.792
+   },
+   {
+    "top_k": 5,
+    "precision": 0.762
+   },
+   {
+    "top_k": 8,
+    "precision": 0.731
+   }
+  ],
+  "false_alarms_near_miss": {
+   "n": 2233,
+   "share_at_least_half_of_surge_level": 0.546,
+   "share_at_least_75pct": 0.343
+  },
+  "recalibration_tried": {
+   "brier_raw": 0.2304,
+   "brier_recalibrated": 0.2397,
+   "verdict": "rejected: no better than the current probabilities"
+  }
+ },
+ "tail": {
+  "top_decile_cut": 37.0,
+  "n_top": 1211,
+  "years": "2013-2024",
+  "mean_actual_top": 65.3,
+  "mean_forecast_top": 35.5,
+  "flagged_watch_or_higher_top": 0.869,
+  "flagged_advisory_or_higher_top": 0.489,
+  "flagged_watch_or_higher_all": 0.545,
+  "upper_975_covers_top": 0.768,
+  "upper_975_covers_all": 0.935,
+  "range_hi_covers_top": 0.493,
+  "recalibrated_mean": {
+   "mae_before": 7.772,
+   "mae_after": 8.125,
+   "top_forecast_after": 39.0,
+   "verdict": "rejected: raises the big weeks a little but makes the overall error worse"
+  },
+  "level_conformal_upper": {
+   "cover_all_before": 0.842,
+   "cover_all_after": 0.872,
+   "cover_top_before": 0.493,
+   "cover_top_after": 0.547,
+   "extra_width_cases": 1.7,
+   "verdict": "small gain; not switched on before the finals so the live ranges stay as validated"
+  }
+ },
+ "stale": {
+  "what": "Case data 13 weeks old instead of the usual 8 (5 weeks staler), same issue weeks 2012-2024",
+  "A": {
+   "mae_fresh": 7.319,
+   "mae_5w_staler": 7.485,
+   "auc_fresh": 0.729,
+   "auc_5w_staler": 0.717,
+   "n": 13329
+  },
+  "B": {
+   "mae_fresh": 7.312,
+   "mae_5w_staler": 7.473,
+   "auc_fresh": 0.726,
+   "auc_5w_staler": 0.72,
+   "n": 13329
+  }
+ }
+}

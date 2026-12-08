@@ -1,0 +1,54 @@
+# Daily heartbeat between weekly runs: is the deployed data fresh and is the API answering?
+name: heartbeat
+on:
+  schedule:
+    - cron: "0 3 * * *"           # 08:30 Asia/Colombo every day
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: finals-deploy }
+      - name: Check freshness and API
+        id: check
+        env:
+          LW_API_URL: ${{ vars.LW_API_URL }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt, urllib.request
+          problems = []
+          meta = json.load(open("data/live/env_meta.json"))
+          newest = meta.get("rain_mm_last_day") or ""
+          try:
+              age = (dt.date.today() - dt.date.fromisoformat(str(newest)[:10])).days
+              if age > 8:
+                  problems.append(f"rainfall in the repo is {age} days old (limit 8): did the Monday update run?")
+          except ValueError:
+              problems.append("rainfall date unreadable in env_meta.json")
+          url = os.environ.get("LW_API_URL")
+          if url:
+              try:
+                  urllib.request.urlopen(url.rstrip("/") + "/api/v2/weeks", timeout=90).read()
+              except Exception as e:
+                  problems.append(f"API not answering: {e}")
+          msg = "LeptoWatch heartbeat OK" if not problems else "LeptoWatch heartbeat FAILED: " + "; ".join(problems)
+          print(msg)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"msg={msg}\nfailed={'1' if problems else '0'}\n")
+          PY
+      - name: Tell the team group (only if secrets are set)
+        if: steps.check.outputs.failed == '1'
+        env:
+          TOKEN: ${{ secrets.LW_TEAM_TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.LW_TEAM_TELEGRAM_CHAT_ID }}
+          MSG: ${{ steps.check.outputs.msg }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$CHAT" ]; then
+            curl -s -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" > /dev/null
+          fi
+      - name: Fail so GitHub emails the owner
+        if: steps.check.outputs.failed == '1'
+        run: exit 1

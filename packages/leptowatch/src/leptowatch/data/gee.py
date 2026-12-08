@@ -9,6 +9,8 @@ Drive into data/raw/ee automatically.
           the mask emptied 9 wet-zone districts in the first test)
   flood   LeptoWatch Flood Rule (LFR v1.0, frozen thresholds z <= -1.5 and VV <= -16 dB) on every
           Sentinel-1 date, flooded hectares of the cropland-based paddy proxy and of all land
+  imerg   NASA GPM IMERG V07 daily rainfall (sum of half-hourly), mean per RDHS area: an independent
+          satellite cross-check of the ERA5 rainfall the model uses (Final run, about 3-4 months behind)
   gfs     archived GFS rainfall forecasts issued on each Monday (stretch goal)
   pop     WorldPop population per RDHS area (for checks and the MOH ranking)
 
@@ -99,6 +101,25 @@ def export_soil(first_year=2007, last_year=None):
         s = f'{y - 1}-12-23' if y == first_year else f'{y}-01-01'
         t = _daily_table(col.filterDate(s, f'{y + 1}-01-01'), 'volumetric_soil_water_layer_1', 11132, fc)
         _export(t, f'lw_soil_{y}', ['rdhs', 'date', 'mean'])
+
+
+def export_imerg(first_year=2007, last_year=None):
+    """NASA/GPM_L3/IMERG_V07 half-hourly precipitation (mm/h) summed to daily mm, one task per year.
+    Used as a cross-check of the model's rainfall (scripts/rain_crosscheck.py), not as a model input."""
+    last_year = last_year or dt.date.today().year
+    fc = rdhs_fc()
+    col = ee.ImageCollection('NASA/GPM_L3/IMERG_V07').select('precipitation')
+    for y in range(first_year, last_year + 1):
+        s = ee.Date(f'{y}-01-01')
+        n = ee.Date(f'{y + 1}-01-01').difference(s, 'day').int()
+
+        def per_day(i):
+            d0 = s.advance(i, 'day')
+            img = col.filterDate(d0, d0.advance(1, 'day')).sum().multiply(0.5).rename('precipitation')
+            return img.reduceRegions(collection=fc, reducer=ee.Reducer.mean(), scale=11132, tileScale=4) \
+                .map(lambda f: f.setGeometry(None).set('date', d0.format('YYYY-MM-dd')))
+        t = ee.FeatureCollection(ee.List.sequence(0, n.subtract(1)).map(per_day)).flatten()
+        _export(t, f'lw_imerg_{y}', ['rdhs', 'date', 'mean'])
 
 
 # ------------------------------------------------------------------ flood rule

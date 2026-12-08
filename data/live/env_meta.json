@@ -1,0 +1,28 @@
+{
+ "areas": 26,
+ "rain_mm_first_day": "2016-01-01",
+ "rain_mm_last_day": "2026-12-07",
+ "soil_m3m3_first_day": "2016-01-01",
+ "soil_m3m3_last_day": "2026-12-07",
+ "forecast_days": [
+  "2026-12-08",
+  "2026-12-14"
+ ],
+ "backfill": {
+  "since": "2016-01-01",
+  "updated_at": "2026-12-06T16:32:22"
+ },
+ "observed_fetched_at": "2026-12-08T17:12:55",
+ "forecast_fetched_at": "2026-12-08T17:12:55",
+ "forecast_issued_for": "2026-12-08",
+ "last_attempt": {
+  "attempted_at": "2026-12-08T17:12:55",
+  "errors": []
+ },
+ "source": {
+  "observed": "https://archive-api.open-meteo.com/v1/archive",
+  "forecast": "https://api.open-meteo.com/v1/forecast",
+  "licence": "Open-Meteo (CC BY 4.0); ERA5 / ERA5-Land reanalysis (Copernicus) and ECMWF IFS forecasts",
+  "points": "data/live/rdhs_points.json (one interior point per RDHS)"
+ }
+}

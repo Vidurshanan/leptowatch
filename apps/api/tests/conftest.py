@@ -1,7 +1,10 @@
 """Test configuration and fixtures."""
 
+import os
 import sys
 from pathlib import Path
+
+os.environ.setdefault("LW_AUTO_REFRESH", "0")  # no background network calls during tests
 import pytest
 from fastapi.testclient import TestClient
 

@@ -1,0 +1,567 @@
+{
+ "scope": "Out-of-fold (rolling-origin) forecasts, pre-2025 only; the 2025+ locked test is not read.",
+ "zones": {
+  "wet": [
+   "Colombo",
+   "Gampaha",
+   "Kalutara",
+   "Galle",
+   "Matara",
+   "Ratnapura",
+   "Kegalle"
+  ],
+  "intermediate": [
+   "Kandy",
+   "Nuwara Eliya",
+   "Matale",
+   "Badulla",
+   "Kurunegala"
+  ],
+  "dry": [
+   "Anuradhapura",
+   "Polonnaruwa",
+   "Jaffna",
+   "Kilinochchi",
+   "Mannar",
+   "Mullaitivu",
+   "Vavuniya",
+   "Trincomalee",
+   "Batticaloa",
+   "Ampara",
+   "Kalmunai",
+   "Hambantota",
+   "Monaragala",
+   "Puttalam"
+  ]
+ },
+ "tau_watch": 0.4,
+ "rain_available": true,
+ "detectors": {
+  "2013-2024": {
+   "Detector A alone (P >= 0.40)": {
+    "recall": 0.574,
+    "precision": 0.645,
+    "false_alarms_per_area_year": 5.6,
+    "alerts_per_area_year": 15.7,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.495
+   },
+   "Detector B alone (P >= 0.40)": {
+    "recall": 0.61,
+    "precision": 0.677,
+    "false_alarms_per_area_year": 5.1,
+    "alerts_per_area_year": 15.9,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.452
+   },
+   "Blend alone (P >= 0.40)": {
+    "recall": 0.687,
+    "precision": 0.63,
+    "false_alarms_per_area_year": 7.1,
+    "alerts_per_area_year": 19.2,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.532
+   },
+   "Rule layer C alone": {
+    "recall": 0.122,
+    "precision": 0.581,
+    "false_alarms_per_area_year": 1.5,
+    "alerts_per_area_year": 3.7,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.185
+   },
+   "Post-flood proxy D (rainfall extreme) alone": {
+    "recall": 0.065,
+    "precision": 0.646,
+    "false_alarms_per_area_year": 0.6,
+    "alerts_per_area_year": 1.8,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.073
+   },
+   "B2 rainfall-only as alert rule (P >= 0.40)": {
+    "recall": 0.464,
+    "precision": 0.612,
+    "false_alarms_per_area_year": 5.2,
+    "alerts_per_area_year": 13.4,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.404
+   },
+   "Tiers without D: blend + C (Watch or higher)": {
+    "recall": 0.709,
+    "precision": 0.616,
+    "false_alarms_per_area_year": 7.8,
+    "alerts_per_area_year": 20.3,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.589
+   },
+   "Tiers in use: blend + C + D (Watch or higher)": {
+    "recall": 0.729,
+    "precision": 0.611,
+    "false_alarms_per_area_year": 8.2,
+    "alerts_per_area_year": 21.1,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.619
+   }
+  },
+  "2019-2024": {
+   "Detector A alone (P >= 0.40)": {
+    "recall": 0.638,
+    "precision": 0.699,
+    "false_alarms_per_area_year": 7.2,
+    "alerts_per_area_year": 23.9,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.579
+   },
+   "Detector B alone (P >= 0.40)": {
+    "recall": 0.768,
+    "precision": 0.673,
+    "false_alarms_per_area_year": 9.8,
+    "alerts_per_area_year": 29.9,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.691
+   },
+   "Blend alone (P >= 0.40)": {
+    "recall": 0.875,
+    "precision": 0.622,
+    "false_alarms_per_area_year": 13.9,
+    "alerts_per_area_year": 36.8,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.835
+   },
+   "Rule layer C alone": {
+    "recall": 0.14,
+    "precision": 0.655,
+    "false_alarms_per_area_year": 1.9,
+    "alerts_per_area_year": 5.6,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.23
+   },
+   "Post-flood proxy D (rainfall extreme) alone": {
+    "recall": 0.064,
+    "precision": 0.729,
+    "false_alarms_per_area_year": 0.6,
+    "alerts_per_area_year": 2.3,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.086
+   },
+   "B2 rainfall-only as alert rule (P >= 0.40)": {
+    "recall": 0.534,
+    "precision": 0.679,
+    "false_alarms_per_area_year": 6.6,
+    "alerts_per_area_year": 20.5,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.489
+   },
+   "Tiers without D: blend + C (Watch or higher)": {
+    "recall": 0.887,
+    "precision": 0.621,
+    "false_alarms_per_area_year": 14.1,
+    "alerts_per_area_year": 37.3,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.862
+   },
+   "Tiers in use: blend + C + D (Watch or higher)": {
+    "recall": 0.899,
+    "precision": 0.622,
+    "false_alarms_per_area_year": 14.3,
+    "alerts_per_area_year": 37.8,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.879
+   }
+  }
+ },
+ "detector_D_radar_pilot": {
+  "districts": [
+   "Kurunegala",
+   "Ratnapura"
+  ],
+  "years": "2019-2024",
+  "weeks_fired": 19,
+  "weeks": 550,
+  "alone": {
+   "recall": 0.041,
+   "precision": 0.789,
+   "false_alarms_per_area_year": 0.3,
+   "alerts_per_area_year": 1.6,
+   "surge_weeks": 370
+  },
+  "tiers": {
+   "recall": 0.965,
+   "precision": 0.685,
+   "false_alarms_per_area_year": 13.7,
+   "alerts_per_area_year": 43.4,
+   "surge_weeks": 370,
+   "episodes": 32,
+   "caught_by_onset": 0.938
+  },
+  "tiers_plus_radar_D": {
+   "recall": 0.965,
+   "precision": 0.685,
+   "false_alarms_per_area_year": 13.7,
+   "alerts_per_area_year": 43.4,
+   "surge_weeks": 370,
+   "episodes": 32,
+   "caught_by_onset": 0.938
+  },
+  "note": "Radar exists for these two districts only (frozen rule z <= -1.5, VV <= -16 dB); D fires in cultivation weeks when 2-week paddy wetness is at least 2x its usual level."
+ },
+ "by_district": {
+  "Ampara": {
+   "recall": 0.957,
+   "precision": 0.676,
+   "false_alarms_per_area_year": 14.2,
+   "alerts_per_area_year": 43.7,
+   "surge_weeks": 185,
+   "zone": "dry"
+  },
+  "Anuradhapura": {
+   "recall": 0.97,
+   "precision": 0.61,
+   "false_alarms_per_area_year": 17.5,
+   "alerts_per_area_year": 44.8,
+   "surge_weeks": 169,
+   "zone": "dry"
+  },
+  "Badulla": {
+   "recall": 1.0,
+   "precision": 0.84,
+   "false_alarms_per_area_year": 7.3,
+   "alerts_per_area_year": 45.8,
+   "surge_weeks": 231,
+   "zone": "intermediate"
+  },
+  "Batticaloa": {
+   "recall": 0.988,
+   "precision": 0.61,
+   "false_alarms_per_area_year": 17.5,
+   "alerts_per_area_year": 44.8,
+   "surge_weeks": 166,
+   "zone": "dry"
+  },
+  "Colombo": {
+   "recall": 0.738,
+   "precision": 0.444,
+   "false_alarms_per_area_year": 16.5,
+   "alerts_per_area_year": 29.7,
+   "surge_weeks": 107,
+   "zone": "wet"
+  },
+  "Galle": {
+   "recall": 1.0,
+   "precision": 0.836,
+   "false_alarms_per_area_year": 7.5,
+   "alerts_per_area_year": 45.8,
+   "surge_weeks": 230,
+   "zone": "wet"
+  },
+  "Gampaha": {
+   "recall": 0.688,
+   "precision": 0.551,
+   "false_alarms_per_area_year": 10.2,
+   "alerts_per_area_year": 22.7,
+   "surge_weeks": 109,
+   "zone": "wet"
+  },
+  "Hambantota": {
+   "recall": 0.94,
+   "precision": 0.801,
+   "false_alarms_per_area_year": 8.5,
+   "alerts_per_area_year": 42.7,
+   "surge_weeks": 218,
+   "zone": "dry"
+  },
+  "Jaffna": {
+   "recall": 0.832,
+   "precision": 0.463,
+   "false_alarms_per_area_year": 19.2,
+   "alerts_per_area_year": 35.7,
+   "surge_weeks": 119,
+   "zone": "dry"
+  },
+  "Kalmunai": {
+   "recall": 0.929,
+   "precision": 0.663,
+   "false_alarms_per_area_year": 14.3,
+   "alerts_per_area_year": 42.5,
+   "surge_weeks": 182,
+   "zone": "dry"
+  },
+  "Kalutara": {
+   "recall": 1.0,
+   "precision": 0.624,
+   "false_alarms_per_area_year": 17.2,
+   "alerts_per_area_year": 45.7,
+   "surge_weeks": 171,
+   "zone": "wet"
+  },
+  "Kandy": {
+   "recall": 0.814,
+   "precision": 0.553,
+   "false_alarms_per_area_year": 15.3,
+   "alerts_per_area_year": 34.3,
+   "surge_weeks": 140,
+   "zone": "intermediate"
+  },
+  "Kegalle": {
+   "recall": 0.922,
+   "precision": 0.733,
+   "false_alarms_per_area_year": 10.8,
+   "alerts_per_area_year": 40.5,
+   "surge_weeks": 193,
+   "zone": "wet"
+  },
+  "Kilinochchi": {
+   "recall": 0.867,
+   "precision": 0.565,
+   "false_alarms_per_area_year": 16.7,
+   "alerts_per_area_year": 38.3,
+   "surge_weeks": 150,
+   "zone": "dry"
+  },
+  "Kurunegala": {
+   "recall": 0.912,
+   "precision": 0.549,
+   "false_alarms_per_area_year": 18.5,
+   "alerts_per_area_year": 41.0,
+   "surge_weeks": 148,
+   "zone": "intermediate"
+  },
+  "Mannar": {
+   "recall": 0.775,
+   "precision": 0.66,
+   "false_alarms_per_area_year": 9.2,
+   "alerts_per_area_year": 27.0,
+   "surge_weeks": 138,
+   "zone": "dry"
+  },
+  "Matale": {
+   "recall": 0.521,
+   "precision": 0.264,
+   "false_alarms_per_area_year": 17.7,
+   "alerts_per_area_year": 24.0,
+   "surge_weeks": 73,
+   "zone": "intermediate"
+  },
+  "Matara": {
+   "recall": 0.873,
+   "precision": 0.614,
+   "false_alarms_per_area_year": 15.2,
+   "alerts_per_area_year": 39.3,
+   "surge_weeks": 166,
+   "zone": "wet"
+  },
+  "Monaragala": {
+   "recall": 0.926,
+   "precision": 0.733,
+   "false_alarms_per_area_year": 9.8,
+   "alerts_per_area_year": 36.8,
+   "surge_weeks": 175,
+   "zone": "dry"
+  },
+  "Mullaitivu": {
+   "recall": 0.893,
+   "precision": 0.556,
+   "false_alarms_per_area_year": 16.7,
+   "alerts_per_area_year": 37.5,
+   "surge_weeks": 140,
+   "zone": "dry"
+  },
+  "Nuwara Eliya": {
+   "recall": 0.932,
+   "precision": 0.597,
+   "false_alarms_per_area_year": 17.0,
+   "alerts_per_area_year": 42.2,
+   "surge_weeks": 162,
+   "zone": "intermediate"
+  },
+  "Polonnaruwa": {
+   "recall": 0.954,
+   "precision": 0.556,
+   "false_alarms_per_area_year": 19.3,
+   "alerts_per_area_year": 43.5,
+   "surge_weeks": 152,
+   "zone": "dry"
+  },
+  "Puttalam": {
+   "recall": 0.699,
+   "precision": 0.51,
+   "false_alarms_per_area_year": 12.7,
+   "alerts_per_area_year": 25.8,
+   "surge_weeks": 113,
+   "zone": "dry"
+  },
+  "Ratnapura": {
+   "recall": 1.0,
+   "precision": 0.807,
+   "false_alarms_per_area_year": 8.8,
+   "alerts_per_area_year": 45.8,
+   "surge_weeks": 222,
+   "zone": "wet"
+  },
+  "Trincomalee": {
+   "recall": 0.66,
+   "precision": 0.443,
+   "false_alarms_per_area_year": 14.7,
+   "alerts_per_area_year": 26.3,
+   "surge_weeks": 106,
+   "zone": "dry"
+  },
+  "Vavuniya": {
+   "recall": 0.887,
+   "precision": 0.459,
+   "false_alarms_per_area_year": 20.0,
+   "alerts_per_area_year": 37.0,
+   "surge_weeks": 115,
+   "zone": "dry"
+  }
+ },
+ "by_zone": {
+  "dry": {
+   "districts": 14,
+   "forecasts": 7173,
+   "mae": 3.905,
+   "mae_B2": 3.915,
+   "wis": 2.17,
+   "coverage_80": 0.792,
+   "brier": 0.2395,
+   "watch_2019_2024": {
+    "recall": 0.892,
+    "precision": 0.601,
+    "false_alarms_per_area_year": 15.0,
+    "alerts_per_area_year": 37.6,
+    "surge_weeks": 2128
+   }
+  },
+  "intermediate": {
+   "districts": 5,
+   "forecasts": 2565,
+   "mae": 7.214,
+   "mae_B2": 8.304,
+   "wis": 3.553,
+   "coverage_80": 0.786,
+   "brier": 0.2262,
+   "watch_2019_2024": {
+    "recall": 0.887,
+    "precision": 0.595,
+    "false_alarms_per_area_year": 15.2,
+    "alerts_per_area_year": 37.5,
+    "surge_weeks": 754
+   }
+  },
+  "wet": {
+   "districts": 7,
+   "forecasts": 3591,
+   "mae": 14.95,
+   "mae_B2": 15.966,
+   "wis": 7.516,
+   "coverage_80": 0.783,
+   "brier": 0.215,
+   "watch_2019_2024": {
+    "recall": 0.918,
+    "precision": 0.68,
+    "false_alarms_per_area_year": 12.3,
+    "alerts_per_area_year": 38.5,
+    "surge_weeks": 1198
+   }
+  }
+ },
+ "coverage_by_district": {
+  "Ampara": 0.825,
+  "Anuradhapura": 0.737,
+  "Badulla": 0.758,
+  "Batticaloa": 0.803,
+  "Colombo": 0.85,
+  "Galle": 0.766,
+  "Gampaha": 0.719,
+  "Hambantota": 0.752,
+  "Jaffna": 0.796,
+  "Kalmunai": 0.858,
+  "Kalutara": 0.821,
+  "Kandy": 0.836,
+  "Kegalle": 0.776,
+  "Kilinochchi": 0.832,
+  "Kurunegala": 0.76,
+  "Mannar": 0.865,
+  "Matale": 0.788,
+  "Matara": 0.817,
+  "Monaragala": 0.667,
+  "Mullaitivu": 0.819,
+  "Nuwara Eliya": 0.786,
+  "Polonnaruwa": 0.772,
+  "Puttalam": 0.737,
+  "Ratnapura": 0.735,
+  "Trincomalee": 0.799,
+  "Vavuniya": 0.827
+ },
+ "coverage_by_district_outside_70_90": {
+  "Monaragala": 0.667
+ },
+ "coverage_by_horizon": {
+  "+3 to +5": 0.788,
+  "+1 to +2": 0.8
+ },
+ "abstention": {
+  "rule": "Unverified if the two newest published case weeks are missing (inputs older than the publication lag + 2 weeks)",
+  "weeks_unverified": 581,
+  "weeks_forecast": 12748,
+  "mae_unverified": 5.72,
+  "mae_forecast": 7.599,
+  "relative_error_unverified": 0.775,
+  "relative_error_forecast": 1.083,
+  "wis_unverified": 3.057,
+  "wis_forecast": 3.914,
+  "five_weeks_staler_case_data": {
+   "what": "Case data 13 weeks old instead of the usual 8 (5 weeks staler), same issue weeks 2012-2024",
+   "A": {
+    "mae_fresh": 7.319,
+    "mae_5w_staler": 7.485,
+    "auc_fresh": 0.729,
+    "auc_5w_staler": 0.717,
+    "n": 13329
+   },
+   "B": {
+    "mae_fresh": 7.312,
+    "mae_5w_staler": 7.473,
+    "auc_fresh": 0.726,
+    "auc_5w_staler": 0.72,
+    "n": 13329
+   }
+  }
+ },
+ "miss_log": {
+  "episodes": 910,
+  "missed": 347,
+  "missed_share": 0.381,
+  "caught_late_within_3_weeks": 52,
+  "by_cause": {
+   "small numbers: surge level under 3 cases, so one or two extra cases make a surge": 130,
+   "model error: probability stayed below the Watch threshold": 69,
+   "borderline: cases ended within 20% of the surge level": 57,
+   "data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)": 53,
+   "abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)": 30,
+   "model error: heavy rain beforehand that the model under-weighted": 8
+  },
+  "by_zone": {
+   "dry": 206,
+   "wet": 80,
+   "intermediate": 61
+  },
+  "file": "data/staging/model_experiments/miss_log.csv"
+ }
+}

@@ -65,11 +65,14 @@ def upload_date(pdf_name):
 def audit(interim_dir):
     rep = pd.read_csv(os.path.join(interim_dir, 'wer_reports.csv'))
     rows = pd.read_csv(os.path.join(interim_dir, 'wer_rows.csv'))
+    if rows.empty or 'year' not in rep or rep.year.notna().sum() == 0:
+        status = rep.status.value_counts().to_dict() if 'status' in rep else {}
+        raise SystemExit(f'Audit stopped: the parser produced no table rows ({len(rep)} PDFs, status {status}). '
+                         'Usually this means pdftotext is missing or failed; run '
+                         '`python -m leptowatch.data.poppler` to check. Nothing was changed.')
     rep['category'] = rep.apply(categorise, axis=1)
-    ok_year = rep.year.notna() & rep.epi_week.notna()
-    rep['week_anomaly'] = False
-    rep.loc[ok_year, 'week_anomaly'] = [w > epicalendar.weeks_in_year(int(y))
-                                        for y, w in zip(rep.loc[ok_year, 'year'], rep.loc[ok_year, 'epi_week'])]
+    rep['week_anomaly'] = [bool(pd.notna(y) and pd.notna(w) and w > epicalendar.weeks_in_year(int(y)))
+                           for y, w in zip(rep.year, rep.epi_week)]
     acc = rep[rep.category.isin(ACCEPTED) & ~rep.week_anomaly]
     dcount = acc.groupby('week_start').pdf.transform('count')
     rep['duplicate_week'] = rep.pdf.isin(acc.loc[dcount > 1, 'pdf'])

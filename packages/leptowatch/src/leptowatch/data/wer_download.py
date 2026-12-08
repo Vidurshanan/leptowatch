@@ -57,7 +57,7 @@ def archive():
             continue
         shutil.copy2(src / f, dst / f)
         rows.append({'file': f, 'url': cfg['wer']['archive_repo'], 'sha256': hashlib.sha256((dst / f).read_bytes()).hexdigest(),
-                     'downloaded_utc': dt.datetime.utcnow().isoformat(timespec='seconds'), 'source': 'archive'})
+                     'downloaded_utc': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S'), 'source': 'archive'})
         n += 1
     _append_manifest(rows)
     print(f'copied {n} PDFs into {dst} ({len(os.listdir(dst)) - 1} files now)')
@@ -70,6 +70,19 @@ def _have_volumes(dst):
         if m:
             have.add((int(m.group(1)), int(m.group(2))))
     return have
+
+
+BROWSER_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+              'Chrome/131.0 Safari/537.36')
+PDF_HREF = re.compile(r"""["'(=]\s*([^"'()<>\s]*?/storage/post/pdfs/[^"'()<>]*?\.pdf)""", re.I)
+
+
+def _pdf_links(page_url, html):
+    """English WER PDF links: from <a href> and anywhere else in the raw HTML (buttons, scripts)."""
+    from bs4 import BeautifulSoup
+    out = [urljoin(page_url, a['href']) for a in BeautifulSoup(html, 'html.parser').find_all('a', href=True)]
+    out += [urljoin(page_url, m.group(1).replace('\\/', '/')) for m in PDF_HREF.finditer(html)]
+    return [h.strip() for h in dict.fromkeys(out) if h.lower().endswith('.pdf') and 'english' in h.lower()]
 
 
 def update(max_pages=60, dry_run=False):
@@ -94,15 +107,33 @@ def update(max_pages=60, dry_run=False):
         if url in seen or (rp.default_entry and not rp.can_fetch(ua, url)):
             continue
         seen.add(url)
-        html = s.get(url, timeout=30).text
+        r = s.get(url, timeout=30)
+        html = r.text
+        found = _pdf_links(url, html)
+        if not found and url == base:
+            # some servers send a different page to non-browser clients: retry once like a browser
+            r = s.get(url, timeout=30, headers={'User-Agent': BROWSER_UA, 'Accept': 'text/html'})
+            html = r.text
+            found = _pdf_links(url, html)
+        if not found and url == base:
+            dbg = dst.parent / 'wer_listing_debug.html'
+            dbg.write_text(html, encoding='utf-8', errors='replace')
+            title = re.search(r'<title[^>]*>(.*?)</title>', html, re.I | re.S)
+            print(f'  listing returned HTTP {r.status_code}, {len(html):,} chars, title '
+                  f'{(title.group(1).strip()[:80] if title else "?")!r}; no PDF links found. Saved to {dbg}')
+        links.extend(found)
         soup = BeautifulSoup(html, 'html.parser')
         for a in soup.find_all('a', href=True):
             href = urljoin(url, a['href'])
-            if href.lower().endswith('.pdf') and 'english' in href.lower():
-                links.append(href)
-            elif re.search(r'[?&]page=\d+', href) and href.startswith(base) and href not in seen:
+            if re.search(r'[?&]page=\d+', href) and href.startswith(base) and href not in seen:
                 queue.append(href)
         time.sleep(delay)
+    if not links:
+        from leptowatch.config import CONFIG_DIR
+        known = CONFIG_DIR / 'wer_known_urls.txt'
+        if known.exists():
+            links = [l.strip() for l in known.read_text().splitlines() if l.strip().startswith('http')]
+            print(f'  listing gave no links; using {len(links)} known issue URLs from {known.name}')
     todo = []
     for href in dict.fromkeys(links):
         m = VOL_RE.search(href)
@@ -116,11 +147,17 @@ def update(max_pages=60, dry_run=False):
     for href in todo:
         m = VOL_RE.search(href)
         fname = f"{int(m.group(1)) + 1973}_vol_{int(m.group(1))}_no_{int(m.group(2)):02d}_{href.split('/')[-1]}"
-        r = s.get(href, timeout=60)
+        try:
+            r = s.get(href, timeout=60)
+            if not (r.status_code == 200 and r.content[:4] == b'%PDF'):
+                r = s.get(href, timeout=60, headers={'User-Agent': BROWSER_UA})
+        except Exception as e:  # noqa: BLE001
+            print('  FAILED', href, e)
+            continue
         if r.status_code == 200 and r.content[:4] == b'%PDF':
             (dst / fname).write_bytes(r.content)
             rows.append({'file': fname, 'url': href, 'sha256': hashlib.sha256(r.content).hexdigest(),
-                         'downloaded_utc': dt.datetime.utcnow().isoformat(timespec='seconds'), 'source': 'epid.gov.lk'})
+                         'downloaded_utc': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S'), 'source': 'epid.gov.lk'})
             print('  saved', fname)
         else:
             print('  FAILED', href, r.status_code)

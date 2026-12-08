@@ -1,0 +1,89 @@
+{
+ "run_at": "2026-12-08T18:52:18",
+ "coverage": 0.962,
+ "rule": "river peak >= own 95th percentile (earlier weeks only), held 3 weeks",
+ "decision_rule": "join D if precision alone >= tiers' precision AND recall +1 pt AND <= 0.5 extra FA/area-yr (2013-2024)",
+ "source": "GloFAS v4 via Open-Meteo Flood API, one point per RDHS",
+ "trigger": {
+  "2013-2024": {
+   "weeks": 12029,
+   "base_rate": 0.458,
+   "river_alone": {
+    "recall": 0.103,
+    "precision": 0.625,
+    "false_alarms_per_area_year": 1.1,
+    "alerts_per_area_year": 2.9,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.131
+   },
+   "tiers": {
+    "recall": 0.729,
+    "precision": 0.611,
+    "false_alarms_per_area_year": 8.2,
+    "alerts_per_area_year": 21.1,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.619
+   },
+   "tiers_plus_river": {
+    "recall": 0.751,
+    "precision": 0.604,
+    "false_alarms_per_area_year": 8.7,
+    "alerts_per_area_year": 21.9,
+    "surge_weeks": 5507,
+    "episodes": 910,
+    "caught_by_onset": 0.657
+   },
+   "surge_rate_when_high": 0.625,
+   "surge_rate_otherwise": 0.444
+  },
+  "2019-2024": {
+   "weeks": 7150,
+   "base_rate": 0.571,
+   "river_alone": {
+    "recall": 0.104,
+    "precision": 0.738,
+    "false_alarms_per_area_year": 1.0,
+    "alerts_per_area_year": 3.7,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.128
+   },
+   "tiers": {
+    "recall": 0.899,
+    "precision": 0.622,
+    "false_alarms_per_area_year": 14.3,
+    "alerts_per_area_year": 37.8,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.879
+   },
+   "tiers_plus_river": {
+    "recall": 0.91,
+    "precision": 0.621,
+    "false_alarms_per_area_year": 14.5,
+    "alerts_per_area_year": 38.3,
+    "surge_weeks": 4080,
+    "episodes": 556,
+    "caught_by_onset": 0.89
+   },
+   "surge_rate_when_high": 0.738,
+   "surge_rate_otherwise": 0.556
+  }
+ },
+ "verdict": "use_in_D",
+ "ablation": {
+  "mae_without": 9.901,
+  "mae_with": 9.866,
+  "mae_gain": {
+   "estimate": 0.0351,
+   "ci95": [
+    -0.0819,
+    0.1602
+   ]
+  },
+  "verdict": "no clear difference",
+  "note": "Reported only: the frozen model is not changed before the finals."
+ }
+}

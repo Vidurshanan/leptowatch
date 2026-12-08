@@ -1,0 +1,25 @@
+id,moh,scale_m,soil_anom_z,soil_pixel_count,mask_pixel_count,valid_pixel_fraction
+qNGLOfXZThb,Arayampathy,11132,,0,2,0.0
+OO0cZbYlEdR,Batticaloa,11132,,0,4,0.0
+fsTYrFe9YVc,Kattankudy,11132,,0,1,0.0
+DG41rnZYPeU,Eravur,11132,,0,2,0.0
+NHc3sUkDfi4,Kalmunai South (Muslim Div),11132,,0,2,0.0
+xBKtNwBGmWU,Kalnumai North (Tamil Div),11132,,0,3,0.0
+KVvJws5Z2B9,Kaluwanchikudy,11132,,0,4,0.0
+zC6jLPIMLbV,Karaithivu,11132,,0,1,0.0
+pNZ0dcJqalQ,Matale MC,11132,-2.1476594021622546,1,1,1.0
+UVng4rVuvuJ,Ninthavur,11132,,0,2,0.0
+sPvhkCq3kgD,Oddamavadi,11132,,0,2,0.0
+V2eCH6XbRQ5,Sainthamaruthu,11132,,0,1,0.0
+qNGLOfXZThb,Arayampathy,1000,-1.5813433947864657,5,41,0.13491198005919924
+OO0cZbYlEdR,Batticaloa,1000,,0,66,0.0
+fsTYrFe9YVc,Kattankudy,1000,,0,10,0.0
+DG41rnZYPeU,Eravur,1000,-1.485023060547393,17,17,1.0
+NHc3sUkDfi4,Kalmunai South (Muslim Div),1000,-1.8556402397718814,17,17,1.0
+xBKtNwBGmWU,Kalnumai North (Tamil Div),1000,-1.8556402397718814,33,36,0.9685508735868449
+KVvJws5Z2B9,Kaluwanchikudy,1000,-1.8556402397718814,4,77,0.03843908946885683
+zC6jLPIMLbV,Karaithivu,1000,-1.8556402397718814,20,21,0.9992695398100804
+pNZ0dcJqalQ,Matale MC,1000,-1.9775008460099546,17,17,1.0
+UVng4rVuvuJ,Ninthavur,1000,-2.061336851689409,39,52,0.8241056686846452
+sPvhkCq3kgD,Oddamavadi,1000,-1.6723467988668275,28,50,0.5473225404732254
+V2eCH6XbRQ5,Sainthamaruthu,1000,-1.8556402397718814,7,7,1.0

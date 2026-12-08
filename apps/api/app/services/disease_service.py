@@ -50,6 +50,24 @@ DISEASES = {
     "food_poisoning": {"label": "Food poisoning", "route": "Contaminated food",
                        "env_link": "Weak seasonal link", "lag_weeks": [0, 2]},
 }
+# Typical areas of public-health response for each disease, shown as prompts for the district team to
+# review with the RE/MOH under national guidelines. The prototype never directs treatment or prophylaxis.
+ACTIONS = {
+    "leptospirosis": ["Review prevention plans for paddy farmers and flood-exposed workers with the MOH",
+                      "Alert clinicians to consider leptospirosis in fever with water or soil exposure",
+                      "Prevention messaging (boots, gloves) through farmer organisations and PHIs"],
+    "dengue": ["Source-reduction drives in high-density GN divisions", "Larval surveys at schools, sites and institutions",
+               "Alert hospitals to expect admissions"],
+    "enteric_fever": ["Check chlorination of community water supplies", "Food-handler inspections",
+                      "Safe-water messaging where supplies are damaged"],
+    "typhus": ["Alert clinicians to consider scrub typhus in unexplained fever",
+               "Advise covering skin in scrub and vegetation work"],
+    "viral_hepatitis": ["Water-safety checks and chlorination, especially after floods",
+                        "Sanitation inspections at camps, schools and markets"],
+    "dysentery": ["Water and sanitation checks; review clinic supplies", "Hand-washing message at schools"],
+    "encephalitis": ["Review JE vaccination coverage with the MOH", "Vector control near paddy and pig farms"],
+    "food_poisoning": ["Food-premises inspections ahead of festivals and events"],
+}
 THR = {"tau_watch": 0.40, "tau_advisory": 0.60, "tau_warning": 0.70}
 
 
@@ -73,6 +91,13 @@ class DiseaseEngine:
             df = pd.read_csv(p, parse_dates=["week_start"])
             self._panel = df
         return self._panel
+
+    def reset(self) -> None:
+        """Forget cached tables after the WER refresh rebuilt the disease panel."""
+        self._panel = None
+        self._matrix_cache = None
+        for fn in (self._matrices, self._engine, self.skill, self.rain_link, self._rain_window_pct):
+            fn.cache_clear()
 
     def catalogue(self) -> dict:
         p = self.panel()
@@ -293,6 +318,108 @@ class DiseaseEngine:
         best = max((o for o in out if o["r"] is not None), key=lambda o: o["r"], default=None)
         return {"available": True, "by_lag": out, "strongest_lag_weeks": best["lag_weeks"] if best else None,
                 "strongest_r": best["r"] if best else None}
+
+    # ------------------------------------------------------------------ one district, every disease
+    @lru_cache(maxsize=1)
+    def _rain_window_pct(self) -> dict:
+        """For each disease and area: rain in the disease's lag window (the weeks whose rain usually shows
+        up as cases from now on), as a percentage of the normal for those weeks of the year."""
+        env = om.weekly()
+        if env.empty or env.rain_mm.notna().sum() < 26 * 104:
+            return {}
+        env = env.copy()
+        env["week_start"] = pd.to_datetime(env.week_start)
+        R = env.pivot_table(index="week_start", columns="rdhs", values="rain_mm").sort_index()
+        R = R[R.notna().sum(1) >= 20]
+        if R.empty:
+            return {}
+        woy = R.index.isocalendar().week.values.astype(int).clip(max=52)
+        normal = R[R.index < pd.Timestamp("2025-01-01")].groupby(woy[R.index < pd.Timestamp("2025-01-01")]).mean()
+        last = len(R) - 1
+        out = {"as_of_week": str(R.index[last].date())}
+        for key, cfg in DISEASES.items():
+            lo, hi = cfg["lag_weeks"]
+            idx = list(range(max(0, last - hi), last - lo + 1)) or [last]
+            obs = R.iloc[idx].sum(0, min_count=1)
+            nrm = normal.reindex(woy[idx]).sum(0, min_count=1)
+            pct = (100 * obs / nrm.replace(0, np.nan)).round(0)
+            out[key] = {"window": [str(R.index[idx[0]].date()), str((R.index[idx[-1]] + pd.Timedelta(days=6)).date())],
+                        "pct_of_normal": {a: _f(v, 0) for a, v in pct.items()}}
+        return out
+
+    def _lepto_now(self) -> dict:
+        from app.services.finals_service import finals_service
+        try:
+            return finals_service.now()
+        except Exception:  # noqa: BLE001
+            return {}
+
+    def matrix(self) -> dict:
+        """Every disease x every RDHS area, from the same WER tables and the same alert tiers."""
+        import time
+        hit = getattr(self, "_matrix_cache", None)
+        if hit and time.time() - hit[0] < 600:
+            return hit[1]
+        out = self._matrix()
+        self._matrix_cache = (time.time(), out)
+        return out
+
+    def _matrix(self) -> dict:
+        rows: dict[str, dict] = {}
+        dis = []
+        lw = self._lepto_now()
+        for a in lw.get("areas", []):
+            rows.setdefault(a["rdhs"], {})["leptospirosis"] = {"tier": a["model_tier"], "pE": a["pE"],
+                                                              "model": "LeptoWatch model",
+                                                              "unverified": not lw.get("data_ok", True)}
+        rainw = self._rain_window_pct()
+        for key, cfg in DISEASES.items():
+            try:
+                L = self.latest(key)
+            except HTTPException:
+                continue
+            link = L["rain_link"]
+            rain_sensitive = bool(link.get("available") and (link.get("strongest_r") or 0) >= 0.05)
+            dis.append({"key": key, "label": cfg["label"], "as_of_week": L["as_of_week"],
+                        "data_age_days": L["data_age_days"], "lag_weeks": cfg["lag_weeks"],
+                        "rain_sensitive": rain_sensitive, "rain_r": link.get("strongest_r"),
+                        "rain_window": rainw.get(key, {}).get("window"),
+                        "engine": "LeptoWatch model" if key == "leptospirosis" and lw else "Generic engine",
+                        "skill_vs_seasonal": (L.get("skill") or {}).get("skill_vs_seasonal"),
+                        "actions": ACTIONS.get(key, [])})
+            for a in L["areas"]:
+                cell = rows.setdefault(a["rdhs"], {})
+                if key == "leptospirosis" and "leptospirosis" in cell:
+                    cell[key].update(generic_tier=a["tier"])
+                else:
+                    cell[key] = {"tier": a["tier"], "pE": a["pE"], "model": "Generic engine"}
+                rp = rainw.get(key, {}).get("pct_of_normal", {}).get(a["rdhs"])
+                cell[key]["rain_pct"] = rp
+                cell[key]["rain_primed"] = bool(rain_sensitive and rp is not None and rp >= 125)
+        rank = {"None": 0, "Watch": 1, "Advisory": 2, "Warning": 3, "Unverified": 1}
+        areas = []
+        for r, cells in rows.items():
+            flagged = [k for k, c in cells.items() if rank.get(c["tier"], 0) >= 1]
+            primed = [k for k, c in cells.items() if c.get("rain_primed")]
+            areas.append({"rdhs": r, "cells": cells, "n_flagged": len(flagged), "flagged": flagged,
+                          "rain_primed": primed,
+                          "score": sum(rank.get(c["tier"], 0) for c in cells.values()) + 0.5 * len(primed)})
+        areas.sort(key=lambda a: (-a["score"], a["rdhs"]))
+        return {"diseases": dis, "areas": areas, "rain_as_of_week": rainw.get("as_of_week"),
+                "shared": ["Weekly Epidemiological Report parser (Table 1, all diseases at once)",
+                           "26 RDHS boundaries and the epi-week calendar",
+                           "Open-Meteo rainfall for every area", "Seasonal thresholds and Watch/Advisory/Warning rules",
+                           "Data-age checks and the review queue"],
+                "note": "Leptospirosis uses the trained LeptoWatch model; the others use the generic engine on the "
+                        "same tables. 'Rain-primed' means rain in that disease's usual lag window is at least 25% "
+                        "above normal and its cases have tracked rain in the past."}
+
+    def profile(self, rdhs: str) -> dict:
+        m = self.matrix()
+        a = next((x for x in m["areas"] if x["rdhs"].lower() == rdhs.lower()), None)
+        if a is None:
+            raise HTTPException(404, f"Unknown RDHS area '{rdhs}'")
+        return {"rdhs": a["rdhs"], "area": a, "diseases": m["diseases"], "rain_as_of_week": m["rain_as_of_week"]}
 
     def series(self, key: str, rdhs: str, weeks_back: int = 104) -> dict:
         E = self._engine(key)

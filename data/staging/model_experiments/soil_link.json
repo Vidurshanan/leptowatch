@@ -1,0 +1,147 @@
+{
+ "status": "done",
+ "run_at": "2026-12-08T10:28:39",
+ "source": "ERA5 rain and ERA5-Land soil (layers 0-7 and 7-28 cm), 2007-2026, all 26 districts, from the team's audit archive",
+ "design": "Detector B, rolling origin 2013-2024, refit every 26 weeks; 95% intervals from resampling whole years; 2025+ locked test not read",
+ "coverage": {
+  "rain": 1.0,
+  "soil": 1.0
+ },
+ "n_forecasts": 12055,
+ "results": {
+  "plus_topsoil_0_7cm": {
+   "mae_without": 7.745,
+   "mae_with": 7.775,
+   "mae_gain": {
+    "estimate": -0.0293,
+    "ci95": [
+     -0.1561,
+     0.0955
+    ]
+   },
+   "pr_auc_gain": {
+    "estimate": -0.01,
+    "ci95": [
+     -0.017,
+     0.003
+    ]
+   },
+   "years_improved": 8,
+   "years": 12,
+   "verdict": "no clear difference"
+  },
+  "plus_field_saturation": {
+   "mae_without": 7.745,
+   "mae_with": 7.764,
+   "mae_gain": {
+    "estimate": -0.0187,
+    "ci95": [
+     -0.2121,
+     0.1475
+    ]
+   },
+   "pr_auc_gain": {
+    "estimate": 0.002,
+    "ci95": [
+     -0.008,
+     0.014
+    ]
+   },
+   "years_improved": 7,
+   "years": 12,
+   "verdict": "no clear difference"
+  },
+  "plus_rootzone_7_28cm": {
+   "mae_without": 7.745,
+   "mae_with": 7.818,
+   "mae_gain": {
+    "estimate": -0.0723,
+    "ci95": [
+     -0.2685,
+     0.1019
+    ]
+   },
+   "pr_auc_gain": {
+    "estimate": -0.012,
+    "ci95": [
+     -0.017,
+     0.002
+    ]
+   },
+   "years_improved": 5,
+   "years": 12,
+   "verdict": "no clear difference"
+  }
+ },
+ "saturation_rule": "saturated = 4-week soil moisture at least 1.0 SD above that district's usual level for the time of year (SD from earlier weeks only); dry = at least 1 SD below",
+ "descriptive": {
+  "n": 12055,
+  "saturated": {
+   "weeks": 1632,
+   "share": 0.135,
+   "surge_rate": 0.553,
+   "surge_rate_other": 0.443,
+   "mean_forecast_chance": 0.398,
+   "mean_forecast_chance_other": 0.355,
+   "forecast_bias_log": 0.023,
+   "forecast_bias_log_ci95": [
+    -0.137,
+    0.168
+   ]
+  },
+  "saturated_in_cultivation_window": {
+   "weeks": 528,
+   "share": 0.044,
+   "surge_rate": 0.525,
+   "surge_rate_other": 0.455,
+   "mean_forecast_chance": 0.425,
+   "mean_forecast_chance_other": 0.358,
+   "forecast_bias_log": 0.0,
+   "forecast_bias_log_ci95": [
+    -0.238,
+    0.227
+   ]
+  },
+  "dry": {
+   "weeks": 1941,
+   "share": 0.161,
+   "surge_rate": 0.36,
+   "surge_rate_other": 0.476,
+   "mean_forecast_chance": 0.29,
+   "mean_forecast_chance_other": 0.374,
+   "forecast_bias_log": -0.058,
+   "forecast_bias_log_ci95": [
+    -0.217,
+    0.106
+   ]
+  },
+  "by_district_corr_soil_vs_forecast_miss": {
+   "Ampara": -0.115,
+   "Vavuniya": -0.09,
+   "Jaffna": -0.072,
+   "Kilinochchi": -0.072,
+   "Polonnaruwa": -0.045,
+   "Trincomalee": -0.038,
+   "Nuwara Eliya": -0.037,
+   "Badulla": -0.025,
+   "Matale": -0.023,
+   "Mullaitivu": -0.02,
+   "Kandy": 0.037,
+   "Kalutara": 0.042,
+   "Puttalam": 0.044,
+   "Kalmunai": 0.055,
+   "Colombo": 0.06,
+   "Batticaloa": 0.069,
+   "Ratnapura": 0.078,
+   "Anuradhapura": 0.089,
+   "Monaragala": 0.098,
+   "Mannar": 0.105,
+   "Gampaha": 0.141,
+   "Hambantota": 0.157,
+   "Galle": 0.177,
+   "Kegalle": 0.178,
+   "Kurunegala": 0.186,
+   "Matara": 0.308
+  }
+ }
+}

@@ -1,0 +1,116 @@
+# Weekly data update (proposal Section 7.2): every Monday 08:00 Sri Lanka time.
+# Refreshes rainfall/soil (Open-Meteo), river discharge (GloFAS), new WER PDFs and the feature table, then
+# commits ONLY the data files to finals-deploy (never force), which Render and Vercel redeploy from.
+# The model is not retrained here. A failed step stops the run before anything is committed.
+name: weekly-update
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"          # Monday 02:30 UTC = 08:00 Asia/Colombo
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: finals-deploy
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          pip install -r apps/api/requirements.txt requests beautifulsoup4 rdata
+      - name: Rainfall and soil (stops the run if it fails)
+        working-directory: apps/api
+        env: { PYTHONUTF8: "1", LW_AUTO_REFRESH: "0" }
+        run: python -m app.live.refresh env
+      - name: River discharge (GloFAS; context only, may fail without stopping)
+        working-directory: apps/api
+        env: { PYTHONUTF8: "1", LW_AUTO_REFRESH: "0" }
+        run: python -m app.live.refresh river || echo "::warning::GloFAS refresh failed; previous river data kept"
+      - name: Weekly Epidemiological Report (keeps the current case table if it fails)
+        working-directory: apps/api
+        env: { PYTHONUTF8: "1", LW_AUTO_REFRESH: "0" }
+        run: python -m app.live.refresh wer || echo "::warning::WER step failed; case table unchanged"
+      - name: Feature table (stops the run if it fails)
+        working-directory: apps/api
+        env: { PYTHONUTF8: "1", LW_AUTO_REFRESH: "0" }
+        run: python -m app.live.refresh features
+      - name: API tests on the new data
+        working-directory: apps/api
+        env: { PYTHONPATH: ".", LW_AUTO_REFRESH: "0" }
+        run: python -m pytest -q tests
+      - name: Commit data files only and push (no force)
+        run: |
+          git config user.name "leptowatch-bot"
+          git config user.email "leptowatch-bot@users.noreply.github.com"
+          paths="data/live/env_daily.csv.gz data/live/env_meta.json data/live/refresh_log.json data/live/forecast_ledger.jsonl data/live/river_daily.csv.gz data/live/river_meta.json data/processed/features.parquet data/processed/cases_weekly.csv data/processed/river_weekly.csv data/diseases"
+          for p in $paths; do [ -e "$p" ] && git add -f -- "$p"; done
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          git commit -m "Weekly data update $(date -u +%F) [actions]"
+          git push origin HEAD:finals-deploy
+
+  heartbeat:
+    # Runs after the update (and on its own daily). Fails loudly if the update failed or the data are stale.
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: finals-deploy }
+      - name: Check freshness
+        id: check
+        env:
+          UPDATE_RESULT: ${{ needs.update.result }}
+          LW_API_URL: ${{ vars.LW_API_URL }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt, urllib.request
+          problems = []
+          if os.environ.get("UPDATE_RESULT") not in ("success", "skipped"):
+              problems.append(f"weekly update job: {os.environ.get('UPDATE_RESULT')}")
+          meta = json.load(open("data/live/env_meta.json"))
+          newest = meta.get("rain_mm_last_day") or ""
+          try:
+              age = (dt.date.today() - dt.date.fromisoformat(str(newest)[:10])).days
+              if age > 8:
+                  problems.append(f"rainfall is {age} days old (limit 8)")
+          except ValueError:
+              problems.append("rainfall date unreadable in env_meta.json")
+          url = os.environ.get("LW_API_URL")
+          if url:
+              try:
+                  urllib.request.urlopen(url.rstrip("/") + "/api/v2/weeks", timeout=90).read()
+              except Exception as e:
+                  problems.append(f"API not answering: {e}")
+          msg = "LeptoWatch heartbeat OK" if not problems else "LeptoWatch heartbeat FAILED: " + "; ".join(problems)
+          print(msg)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"msg={msg}\nfailed={'1' if problems else '0'}\n")
+          PY
+      - name: Tell the team group (only if secrets are set)
+        if: steps.check.outputs.failed == '1'
+        env:
+          TOKEN: ${{ secrets.LW_TEAM_TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.LW_TEAM_TELEGRAM_CHAT_ID }}
+          MSG: ${{ steps.check.outputs.msg }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$CHAT" ]; then
+            curl -s -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${MSG}" > /dev/null
+          fi
+      - name: Fail the run so GitHub emails the repo owner
+        if: steps.check.outputs.failed == '1'
+        run: exit 1

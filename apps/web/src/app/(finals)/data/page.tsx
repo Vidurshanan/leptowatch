@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ErrorBox, Loading } from "@/components/finals/states";
-import { fmtDate, v2, type SourcesResponse } from "@/lib/v2";
+import { fmtDate, pct, v2, type AutoStatus, type QualityResponse, type SourcesResponse } from "@/lib/v2";
 
 const STATUS: Record<string, { label: string; color: string }> = {
   fresh: { label: "Fresh", color: "var(--accent)" },
@@ -24,7 +24,13 @@ export default function DataPage() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  const load = useCallback(() => { v2.sources().then(setD).catch((e) => setErr(String(e.message ?? e))); }, []);
+  const [q, setQ] = useState<QualityResponse | null>(null);
+  const [auto, setAuto] = useState<AutoStatus | null>(null);
+  const load = useCallback(() => {
+    v2.sources().then(setD).catch((e) => setErr(String(e.message ?? e)));
+    v2.quality().then(setQ).catch(() => setQ(null));
+    v2.auto().then(setAuto).catch(() => setAuto(null));
+  }, []);
   useEffect(load, [load]);
 
   const refresh = async () => {
@@ -109,8 +115,8 @@ export default function DataPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <section className="card p-5">
           <div className="kicker mb-1">Why forecast at all?</div>
-          <div className="serif text-[34px] font-semibold leading-none" style={{ color: "var(--t-advisory)" }}>~8 weeks</div>
-          <p className="mt-2 text-[13px]">is the usual gap between a week ending and its case counts appearing in the public report. Newest accepted report right now: <b>{fmtDate(cases?.last_observation)}</b>. Rainfall is available within days. LeptoWatch uses the fast signals to see what the slow one will show.</p>
+          <div className="serif text-[34px] font-semibold leading-none" style={{ color: "var(--t-advisory)" }}>{q?.median_upload_lag_weeks ? `${q.median_upload_lag_weeks.toFixed(1)} weeks` : "~8 weeks"}</div>
+          <p className="mt-2 text-[13px]">is the {q?.median_upload_lag_weeks ? "measured median" : "usual"} gap between a week ending and its case counts appearing in the public report{q?.median_upload_lag_weeks ? " (last two years of uploads)" : ""}. Newest accepted report right now: <b>{fmtDate(cases?.last_observation)}</b>. Rainfall is available within days. LeptoWatch uses the fast signals to see what the slow one will show.</p>
         </section>
         <section className="card p-5">
           <div className="kicker mb-1">Is our case data right?</div>
@@ -137,6 +143,88 @@ export default function DataPage() {
           )}
         </section>
       </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <QualityPanel q={q} />
+        <AutoPanel a={auto} />
+      </div>
     </div>
+  );
+}
+
+function Big({ v, l, c }: { v: string; l: string; c?: string }) {
+  return (
+    <div className="rounded-xl px-3 py-2.5" style={{ background: "#f4efe4" }}>
+      <div className="serif tnum text-[24px] font-semibold leading-none" style={{ color: c }}>{v}</div>
+      <div className="mt-1 text-[11.5px] muted leading-snug">{l}</div>
+    </div>
+  );
+}
+
+function QualityPanel({ q }: { q: QualityResponse | null }) {
+  return (
+    <section className="card p-5">
+      <div className="kicker mb-2">Report quality: every PDF is checked before it is used</div>
+      {!q ? <p className="text-[13px] muted">Loading…</p> : !q.available ? (
+        <p className="text-[13px] muted">{q.note}</p>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <Big v={(q.pdfs ?? 0).toLocaleString()} l="weekly report PDFs read" />
+            <Big v={(q.accepted ?? 0).toLocaleString()} l="accepted: 26 districts add up to the national row" c="var(--accent)" />
+            <Big v={(q.held_for_review ?? 0).toLocaleString()} l="held for review, never used silently" c="var(--t-advisory)" />
+            <Big v={pct(q.ytd_exact_share, 1)} l="weeks where year-to-date totals agree exactly" />
+          </div>
+          <p className="mt-3 text-[12.5px] muted">
+            Newest report: week of <b>{fmtDate(q.latest_week_start)}</b>. In the last 52 accepted weeks, {q.weeks_last_year_with_all_26} of {q.weeks_last_year} have all 26 districts.
+            {q.week_anomalies ? ` ${q.week_anomalies} reports had a week-number anomaly and ${q.duplicates ?? 0} were duplicates; both are flagged.` : ""}
+          </p>
+          {q.review_queue_tail && q.review_queue_tail.length > 0 && (
+            <details className="mt-2 text-[12px]">
+              <summary className="cursor-pointer muted">Review queue ({q.review_queue_rows} reports): newest entries</summary>
+              <table className="mt-1.5 w-full text-left">
+                <thead><tr className="faint"><th className="py-1 pr-2 font-medium">Report</th><th className="pr-2 font-medium">Year / week</th><th className="font-medium">Why held</th></tr></thead>
+                <tbody>
+                  {q.review_queue_tail.map((r, i) => (
+                    <tr key={i} className="border-t"><td className="py-1 pr-2 truncate max-w-[220px]">{r.pdf}</td><td className="pr-2 tnum">{r.year} / {r.epi_week}</td><td>{r.why}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function when(iso?: string) {
+  return iso ? iso.replace("T", " ").slice(0, 16) : "–";
+}
+
+function AutoPanel({ a }: { a: AutoStatus | null }) {
+  return (
+    <section className="card p-5">
+      <div className="kicker mb-2">Automatic updates</div>
+      {!a ? <p className="text-[13px] muted">Loading…</p> : !a.enabled ? (
+        <p className="text-[13px] muted">Switched off on this server ({a.how_to_disable.replace("set ", "")}). Updates run from the refresh commands instead.</p>
+      ) : (
+        <ul className="space-y-2.5 text-[13px]">
+          <li>
+            <div className="flex justify-between gap-2"><b>Rainfall, soil, 7-day forecast</b><span className="faint text-[12px]">every {a.env_every_hours} h</span></div>
+            <div className="text-[12px] muted">
+              Last: {when(a.env.last_run)} {a.env.ok === false ? "· failed, kept the saved copy" : a.env.ok ? `· rain to ${fmtDate(a.env.rain_last_day)}` : ""} · next {when(a.env.next_run)}
+            </div>
+          </li>
+          <li>
+            <div className="flex justify-between gap-2"><b>New Weekly Epidemiological Report</b><span className="faint text-[12px]">every {a.wer_every_hours} h</span></div>
+            <div className="text-[12px] muted">
+              {a.wer.skipped ? a.wer.note : <>Last check: {when(a.wer.last_run)} {a.wer.ok === false ? `· failed (${a.wer.errors?.[0] ?? ""})` : a.wer.ok ? (a.wer.rebuilt ? `· ${a.wer.new_pdfs} new report(s) added` : "· no new report") : ""} · next {when(a.wer.next_run)}</>}
+            </div>
+          </li>
+          <li className="text-[12px] faint">Each update rebuilds the forecast table; a failed fetch keeps the last good copy and is logged here.</li>
+        </ul>
+      )}
+    </section>
   );
 }

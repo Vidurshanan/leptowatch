@@ -1,0 +1,389 @@
+{
+ "reference": "Open-Meteo ERA5 (model input)",
+ "sources": {
+  "CHIRPS": {
+   "status": "done",
+   "weeks": 2730,
+   "first": "2023-12-23",
+   "last": "2025-12-20",
+   "median_pearson": 0.821,
+   "median_top10_agreement": 0.636,
+   "by_district": {
+    "Ampara": {
+     "weeks": 105,
+     "pearson": 0.862,
+     "spearman": 0.843,
+     "ratio_of_means": 0.94,
+     "top10_agreement": 0.727
+    },
+    "Anuradhapura": {
+     "weeks": 105,
+     "pearson": 0.864,
+     "spearman": 0.872,
+     "ratio_of_means": 0.82,
+     "top10_agreement": 0.727
+    },
+    "Badulla": {
+     "weeks": 105,
+     "pearson": 0.838,
+     "spearman": 0.729,
+     "ratio_of_means": 1.01,
+     "top10_agreement": 0.545
+    },
+    "Batticaloa": {
+     "weeks": 105,
+     "pearson": 0.815,
+     "spearman": 0.808,
+     "ratio_of_means": 0.73,
+     "top10_agreement": 0.636
+    },
+    "Colombo": {
+     "weeks": 105,
+     "pearson": 0.659,
+     "spearman": 0.685,
+     "ratio_of_means": 0.87,
+     "top10_agreement": 0.364
+    },
+    "Galle": {
+     "weeks": 105,
+     "pearson": 0.678,
+     "spearman": 0.711,
+     "ratio_of_means": 0.92,
+     "top10_agreement": 0.455
+    },
+    "Gampaha": {
+     "weeks": 105,
+     "pearson": 0.702,
+     "spearman": 0.65,
+     "ratio_of_means": 0.8,
+     "top10_agreement": 0.455
+    },
+    "Hambantota": {
+     "weeks": 105,
+     "pearson": 0.798,
+     "spearman": 0.841,
+     "ratio_of_means": 0.87,
+     "top10_agreement": 0.636
+    },
+    "Jaffna": {
+     "weeks": 105,
+     "pearson": 0.917,
+     "spearman": 0.692,
+     "ratio_of_means": 0.91,
+     "top10_agreement": 0.636
+    },
+    "Kalmunai": {
+     "weeks": 105,
+     "pearson": 0.818,
+     "spearman": 0.77,
+     "ratio_of_means": 0.89,
+     "top10_agreement": 0.727
+    },
+    "Kalutara": {
+     "weeks": 105,
+     "pearson": 0.584,
+     "spearman": 0.636,
+     "ratio_of_means": 0.91,
+     "top10_agreement": 0.273
+    },
+    "Kandy": {
+     "weeks": 105,
+     "pearson": 0.761,
+     "spearman": 0.65,
+     "ratio_of_means": 1.18,
+     "top10_agreement": 0.636
+    },
+    "Kegalle": {
+     "weeks": 105,
+     "pearson": 0.694,
+     "spearman": 0.637,
+     "ratio_of_means": 0.84,
+     "top10_agreement": 0.545
+    },
+    "Kilinochchi": {
+     "weeks": 105,
+     "pearson": 0.903,
+     "spearman": 0.756,
+     "ratio_of_means": 0.85,
+     "top10_agreement": 0.636
+    },
+    "Kurunegala": {
+     "weeks": 105,
+     "pearson": 0.822,
+     "spearman": 0.765,
+     "ratio_of_means": 0.9,
+     "top10_agreement": 0.727
+    },
+    "Mannar": {
+     "weeks": 105,
+     "pearson": 0.926,
+     "spearman": 0.784,
+     "ratio_of_means": 0.75,
+     "top10_agreement": 0.727
+    },
+    "Matale": {
+     "weeks": 105,
+     "pearson": 0.826,
+     "spearman": 0.76,
+     "ratio_of_means": 1.14,
+     "top10_agreement": 0.545
+    },
+    "Matara": {
+     "weeks": 105,
+     "pearson": 0.67,
+     "spearman": 0.738,
+     "ratio_of_means": 1.08,
+     "top10_agreement": 0.273
+    },
+    "Monaragala": {
+     "weeks": 105,
+     "pearson": 0.85,
+     "spearman": 0.843,
+     "ratio_of_means": 1.04,
+     "top10_agreement": 0.545
+    },
+    "Mullaitivu": {
+     "weeks": 105,
+     "pearson": 0.916,
+     "spearman": 0.805,
+     "ratio_of_means": 0.91,
+     "top10_agreement": 0.545
+    },
+    "Nuwara Eliya": {
+     "weeks": 105,
+     "pearson": 0.622,
+     "spearman": 0.569,
+     "ratio_of_means": 0.89,
+     "top10_agreement": 0.364
+    },
+    "Polonnaruwa": {
+     "weeks": 105,
+     "pearson": 0.887,
+     "spearman": 0.801,
+     "ratio_of_means": 0.94,
+     "top10_agreement": 0.818
+    },
+    "Puttalam": {
+     "weeks": 105,
+     "pearson": 0.821,
+     "spearman": 0.75,
+     "ratio_of_means": 0.68,
+     "top10_agreement": 0.727
+    },
+    "Ratnapura": {
+     "weeks": 105,
+     "pearson": 0.539,
+     "spearman": 0.487,
+     "ratio_of_means": 1.12,
+     "top10_agreement": 0.273
+    },
+    "Trincomalee": {
+     "weeks": 105,
+     "pearson": 0.877,
+     "spearman": 0.773,
+     "ratio_of_means": 0.73,
+     "top10_agreement": 0.727
+    },
+    "Vavuniya": {
+     "weeks": 105,
+     "pearson": 0.905,
+     "spearman": 0.829,
+     "ratio_of_means": 0.9,
+     "top10_agreement": 0.727
+    }
+   }
+  },
+  "IMERG": {
+   "status": "done",
+   "weeks": 2678,
+   "first": "2024-01-06",
+   "last": "2025-12-20",
+   "median_pearson": 0.861,
+   "median_top10_agreement": 0.636,
+   "by_district": {
+    "Ampara": {
+     "weeks": 103,
+     "pearson": 0.866,
+     "spearman": 0.832,
+     "ratio_of_means": 0.69,
+     "top10_agreement": 0.636
+    },
+    "Anuradhapura": {
+     "weeks": 103,
+     "pearson": 0.882,
+     "spearman": 0.88,
+     "ratio_of_means": 0.77,
+     "top10_agreement": 0.636
+    },
+    "Badulla": {
+     "weeks": 103,
+     "pearson": 0.852,
+     "spearman": 0.685,
+     "ratio_of_means": 0.76,
+     "top10_agreement": 0.545
+    },
+    "Batticaloa": {
+     "weeks": 103,
+     "pearson": 0.881,
+     "spearman": 0.842,
+     "ratio_of_means": 0.65,
+     "top10_agreement": 0.909
+    },
+    "Colombo": {
+     "weeks": 103,
+     "pearson": 0.748,
+     "spearman": 0.751,
+     "ratio_of_means": 0.63,
+     "top10_agreement": 0.455
+    },
+    "Galle": {
+     "weeks": 103,
+     "pearson": 0.667,
+     "spearman": 0.748,
+     "ratio_of_means": 0.63,
+     "top10_agreement": 0.364
+    },
+    "Gampaha": {
+     "weeks": 103,
+     "pearson": 0.758,
+     "spearman": 0.744,
+     "ratio_of_means": 0.62,
+     "top10_agreement": 0.455
+    },
+    "Hambantota": {
+     "weeks": 103,
+     "pearson": 0.741,
+     "spearman": 0.802,
+     "ratio_of_means": 0.85,
+     "top10_agreement": 0.727
+    },
+    "Jaffna": {
+     "weeks": 103,
+     "pearson": 0.901,
+     "spearman": 0.844,
+     "ratio_of_means": 1.06,
+     "top10_agreement": 0.636
+    },
+    "Kalmunai": {
+     "weeks": 103,
+     "pearson": 0.855,
+     "spearman": 0.792,
+     "ratio_of_means": 0.72,
+     "top10_agreement": 0.727
+    },
+    "Kalutara": {
+     "weeks": 103,
+     "pearson": 0.645,
+     "spearman": 0.737,
+     "ratio_of_means": 0.62,
+     "top10_agreement": 0.364
+    },
+    "Kandy": {
+     "weeks": 103,
+     "pearson": 0.877,
+     "spearman": 0.742,
+     "ratio_of_means": 0.9,
+     "top10_agreement": 0.545
+    },
+    "Kegalle": {
+     "weeks": 103,
+     "pearson": 0.788,
+     "spearman": 0.724,
+     "ratio_of_means": 0.59,
+     "top10_agreement": 0.545
+    },
+    "Kilinochchi": {
+     "weeks": 103,
+     "pearson": 0.882,
+     "spearman": 0.808,
+     "ratio_of_means": 0.88,
+     "top10_agreement": 0.727
+    },
+    "Kurunegala": {
+     "weeks": 103,
+     "pearson": 0.836,
+     "spearman": 0.797,
+     "ratio_of_means": 0.83,
+     "top10_agreement": 0.727
+    },
+    "Mannar": {
+     "weeks": 103,
+     "pearson": 0.923,
+     "spearman": 0.829,
+     "ratio_of_means": 0.8,
+     "top10_agreement": 0.818
+    },
+    "Matale": {
+     "weeks": 103,
+     "pearson": 0.867,
+     "spearman": 0.754,
+     "ratio_of_means": 0.93,
+     "top10_agreement": 0.636
+    },
+    "Matara": {
+     "weeks": 103,
+     "pearson": 0.627,
+     "spearman": 0.775,
+     "ratio_of_means": 0.76,
+     "top10_agreement": 0.182
+    },
+    "Monaragala": {
+     "weeks": 103,
+     "pearson": 0.884,
+     "spearman": 0.837,
+     "ratio_of_means": 0.78,
+     "top10_agreement": 0.545
+    },
+    "Mullaitivu": {
+     "weeks": 103,
+     "pearson": 0.935,
+     "spearman": 0.824,
+     "ratio_of_means": 0.82,
+     "top10_agreement": 0.727
+    },
+    "Nuwara Eliya": {
+     "weeks": 103,
+     "pearson": 0.764,
+     "spearman": 0.619,
+     "ratio_of_means": 0.7,
+     "top10_agreement": 0.182
+    },
+    "Polonnaruwa": {
+     "weeks": 103,
+     "pearson": 0.879,
+     "spearman": 0.809,
+     "ratio_of_means": 0.78,
+     "top10_agreement": 0.636
+    },
+    "Puttalam": {
+     "weeks": 103,
+     "pearson": 0.784,
+     "spearman": 0.819,
+     "ratio_of_means": 0.75,
+     "top10_agreement": 0.727
+    },
+    "Ratnapura": {
+     "weeks": 103,
+     "pearson": 0.597,
+     "spearman": 0.563,
+     "ratio_of_means": 0.8,
+     "top10_agreement": 0.273
+    },
+    "Trincomalee": {
+     "weeks": 103,
+     "pearson": 0.883,
+     "spearman": 0.834,
+     "ratio_of_means": 0.67,
+     "top10_agreement": 0.727
+    },
+    "Vavuniya": {
+     "weeks": 103,
+     "pearson": 0.944,
+     "spearman": 0.874,
+     "ratio_of_means": 0.79,
+     "top10_agreement": 0.545
+    }
+   }
+  }
+ }
+}

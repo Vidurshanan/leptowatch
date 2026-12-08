@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LeptoWatch",
+  title: { default: "LeptoWatch", template: "%s · LeptoWatch" },
   description:
-    "Staging demonstration of Sri Lankan leptospirosis surveillance across 26 RDHS areas. Not approved for operational public-health use.",
+    "Weekly leptospirosis early warning for Sri Lanka's 26 RDHS areas: surge forecasts 3 to 5 weeks ahead from case reports and rainfall. Research prototype, not approved for operational use.",
 };
 
 export default function RootLayout({

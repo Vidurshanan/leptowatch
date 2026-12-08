@@ -1,0 +1,348 @@
+rdhs,zone,onset_issue_week,year,actual_3wk,surge_level,max_probability_before_onset,caught_late_within_3_weeks,cause
+Ampara,dry,2013-04-20,2013,7.0,1.0,0.001,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2013-05-25,2013,1.0,0.0,0.036,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2013-08-31,2013,2.0,1.0,0.009,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2013-09-14,2013,2.0,0.0,0.017,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2014-04-26,2014,4.0,1.0,0.204,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ampara,dry,2015-02-07,2015,2.0,1.2,0.193,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ampara,dry,2015-10-17,2015,2.0,1.0,0.186,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2016-04-02,2016,2.0,1.0,0.241,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ampara,dry,2017-07-22,2017,3.0,1.0,0.179,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2017-09-02,2017,2.0,0.8,0.282,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ampara,dry,2017-11-25,2017,6.0,2.0,0.162,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2018-01-06,2018,3.0,2.0,0.158,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ampara,dry,2023-07-01,2023,5.0,2.0,0.379,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Ampara,dry,2023-08-12,2023,2.0,1.0,0.373,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Anuradhapura,dry,2013-08-31,2013,6.0,2.0,0.116,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Anuradhapura,dry,2013-11-02,2013,15.0,10.0,0.028,False,model error: probability stayed below the Watch threshold
+Anuradhapura,dry,2014-12-27,2015,23.0,9.0,0.131,True,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Anuradhapura,dry,2015-07-04,2015,4.0,3.0,0.261,False,model error: probability stayed below the Watch threshold
+Anuradhapura,dry,2015-08-22,2015,4.0,2.2,0.286,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Anuradhapura,dry,2016-06-25,2016,8.0,3.0,0.294,False,model error: probability stayed below the Watch threshold
+Anuradhapura,dry,2016-07-30,2016,6.0,3.8,0.306,True,model error: probability stayed below the Watch threshold
+Anuradhapura,dry,2017-08-19,2017,5.0,4.0,0.258,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Anuradhapura,dry,2017-09-23,2017,5.0,3.0,0.331,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Anuradhapura,dry,2018-04-28,2018,15.0,12.5,0.333,False,borderline: cases ended within 20% of the surge level
+Anuradhapura,dry,2021-11-20,2021,46.0,34.2,0.367,True,model error: probability stayed below the Watch threshold
+Badulla,intermediate,2013-05-18,2013,6.0,5.8,0.0,False,borderline: cases ended within 20% of the surge level
+Badulla,intermediate,2013-06-22,2013,6.0,5.8,0.0,False,borderline: cases ended within 20% of the surge level
+Badulla,intermediate,2013-08-31,2013,6.0,4.2,0.012,False,model error: probability stayed below the Watch threshold
+Badulla,intermediate,2013-10-12,2013,3.0,2.2,0.02,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Badulla,intermediate,2013-12-28,2014,5.0,4.0,0.257,False,model error: probability stayed below the Watch threshold
+Badulla,intermediate,2015-08-29,2015,7.0,5.0,0.174,False,model error: probability stayed below the Watch threshold
+Badulla,intermediate,2015-09-19,2015,3.0,2.0,0.228,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Badulla,intermediate,2016-02-27,2016,5.0,3.0,0.281,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Badulla,intermediate,2016-07-02,2016,10.0,6.0,0.167,False,model error: probability stayed below the Watch threshold
+Badulla,intermediate,2016-09-03,2016,5.0,4.2,0.233,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Badulla,intermediate,2016-12-17,2016,8.0,5.0,0.221,False,model error: probability stayed below the Watch threshold
+Badulla,intermediate,2017-02-11,2017,6.0,4.0,0.282,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Badulla,intermediate,2017-07-22,2017,17.0,5.0,0.145,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Badulla,intermediate,2018-08-25,2018,10.0,7.0,0.399,True,model error: probability stayed below the Watch threshold
+Batticaloa,dry,2012-12-29,2013,3.0,1.0,0.002,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2013-02-02,2013,1.0,0.0,0.04,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2013-02-23,2013,1.0,0.0,0.024,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2013-07-13,2013,2.0,0.2,0.048,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2013-10-26,2013,7.0,1.0,0.024,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2015-02-14,2015,1.0,0.2,0.207,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Batticaloa,dry,2015-05-02,2015,2.0,1.0,0.133,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2015-07-04,2015,2.0,1.0,0.121,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2015-10-17,2015,6.0,1.0,0.182,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2016-03-12,2016,2.0,1.0,0.24,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Batticaloa,dry,2016-07-02,2016,3.0,1.0,0.193,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2016-08-13,2016,3.0,0.0,0.257,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Batticaloa,dry,2016-12-03,2016,6.0,1.0,0.222,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2017-03-18,2017,2.0,1.5,0.259,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2017-05-13,2017,2.0,1.0,0.176,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2017-08-05,2017,2.0,0.0,0.291,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2017-09-16,2017,1.0,0.0,0.344,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Batticaloa,dry,2017-12-16,2017,4.0,2.0,0.192,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2018-04-07,2018,5.0,2.0,0.385,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Batticaloa,dry,2018-06-30,2018,2.0,1.0,0.314,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Colombo,wet,2015-09-05,2015,33.0,32.2,0.166,False,borderline: cases ended within 20% of the surge level
+Colombo,wet,2017-07-22,2017,19.0,13.0,0.157,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Colombo,wet,2018-03-31,2018,22.0,18.2,0.14,False,model error: probability stayed below the Watch threshold
+Colombo,wet,2018-07-07,2018,18.0,16.5,0.178,False,borderline: cases ended within 20% of the surge level
+Colombo,wet,2018-12-15,2018,14.0,13.8,0.268,True,borderline: cases ended within 20% of the surge level
+Colombo,wet,2019-03-30,2019,20.0,17.8,0.269,False,borderline: cases ended within 20% of the surge level
+Colombo,wet,2019-06-22,2019,19.0,18.0,0.143,False,borderline: cases ended within 20% of the surge level
+Colombo,wet,2019-09-07,2019,30.0,28.5,0.129,False,borderline: cases ended within 20% of the surge level
+Colombo,wet,2022-05-14,2022,28.0,25.8,0.36,True,borderline: cases ended within 20% of the surge level
+Colombo,wet,2023-04-08,2023,29.0,20.0,0.397,True,model error: probability stayed below the Watch threshold
+Galle,wet,2013-01-26,2013,14.0,6.0,0.032,False,model error: probability stayed below the Watch threshold
+Galle,wet,2014-12-27,2015,13.0,8.0,0.222,False,model error: heavy rain beforehand that the model under-weighted
+Galle,wet,2015-01-10,2015,11.0,7.2,0.237,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Galle,wet,2015-09-12,2015,25.0,17.2,0.171,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Galle,wet,2016-01-16,2016,21.0,10.2,0.272,False,model error: probability stayed below the Watch threshold
+Galle,wet,2016-04-02,2016,13.0,11.5,0.243,True,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Galle,wet,2016-09-17,2016,21.0,15.5,0.24,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Galle,wet,2017-05-06,2017,15.0,10.0,0.233,False,model error: probability stayed below the Watch threshold
+Galle,wet,2017-08-19,2017,41.0,25.8,0.069,False,model error: probability stayed below the Watch threshold
+Gampaha,wet,2013-02-16,2013,32.0,28.5,0.0,False,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2013-03-30,2013,17.0,15.0,0.0,False,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2013-04-20,2013,26.0,24.0,0.0,True,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2013-06-15,2013,19.0,15.8,0.0,False,model error: probability stayed below the Watch threshold
+Gampaha,wet,2013-12-28,2014,12.0,11.5,0.327,False,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2014-08-16,2014,59.0,37.5,0.156,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Gampaha,wet,2015-01-31,2015,44.0,31.0,0.174,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Gampaha,wet,2018-01-27,2018,29.0,28.8,0.099,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Gampaha,wet,2018-02-10,2018,30.0,28.0,0.073,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Gampaha,wet,2018-02-24,2018,28.0,26.8,0.113,False,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2020-01-04,2020,16.0,12.0,0.294,False,model error: probability stayed below the Watch threshold
+Gampaha,wet,2020-05-02,2020,31.0,20.0,0.106,False,model error: probability stayed below the Watch threshold
+Gampaha,wet,2021-01-23,2021,26.0,25.8,0.342,False,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2021-08-28,2021,30.0,27.5,0.356,True,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2022-07-23,2022,22.0,19.2,0.356,False,borderline: cases ended within 20% of the surge level
+Gampaha,wet,2023-02-04,2023,29.0,28.2,0.343,False,borderline: cases ended within 20% of the surge level
+Hambantota,dry,2013-04-06,2013,7.0,6.0,0.0,True,borderline: cases ended within 20% of the surge level
+Hambantota,dry,2013-06-15,2013,6.0,4.2,0.0,False,model error: probability stayed below the Watch threshold
+Hambantota,dry,2013-12-28,2014,12.0,8.0,0.183,False,model error: probability stayed below the Watch threshold
+Hambantota,dry,2015-02-07,2015,10.0,9.5,0.182,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Hambantota,dry,2015-06-06,2015,6.0,5.0,0.2,False,borderline: cases ended within 20% of the surge level
+Hambantota,dry,2015-08-22,2015,8.0,6.0,0.216,False,model error: probability stayed below the Watch threshold
+Hambantota,dry,2016-02-13,2016,14.0,12.0,0.249,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Hambantota,dry,2017-09-23,2017,9.0,6.0,0.211,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Hambantota,dry,2018-06-30,2018,11.0,4.0,0.26,False,model error: probability stayed below the Watch threshold
+Hambantota,dry,2019-02-02,2019,10.0,8.0,0.325,True,model error: probability stayed below the Watch threshold
+Jaffna,dry,2013-03-30,2013,4.0,0.0,0.001,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2013-07-27,2013,1.0,0.0,0.005,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2013-09-14,2013,1.0,0.0,0.004,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2013-12-28,2014,1.0,0.0,0.18,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2014-12-27,2015,2.0,0.0,0.135,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2015-02-07,2015,1.0,0.0,0.153,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Jaffna,dry,2015-03-07,2015,1.0,0.0,0.159,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Jaffna,dry,2015-07-04,2015,1.0,0.0,0.132,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2015-08-29,2015,1.0,0.0,0.154,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2015-10-17,2015,3.0,0.0,0.154,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2016-04-02,2016,1.0,0.0,0.208,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Jaffna,dry,2016-08-27,2016,3.0,0.0,0.188,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2017-03-11,2017,1.0,0.0,0.264,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2017-07-22,2017,2.0,0.0,0.213,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2017-08-12,2017,1.0,0.0,0.219,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2017-09-16,2017,1.0,0.5,0.304,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Jaffna,dry,2017-12-09,2017,1.0,0.0,0.291,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2018-04-07,2018,2.0,1.0,0.236,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2018-09-29,2018,3.0,1.0,0.3,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2023-03-04,2023,2.0,1.0,0.376,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2023-07-01,2023,2.0,1.0,0.376,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Jaffna,dry,2024-01-06,2024,6.0,3.0,0.317,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kalmunai,dry,2013-07-06,2013,1.0,0.0,0.005,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2013-09-07,2013,1.0,0.0,0.005,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2013-12-21,2013,1.0,0.8,0.011,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2015-01-31,2015,1.0,0.0,0.163,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kalmunai,dry,2015-05-30,2015,2.0,0.0,0.145,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2016-01-16,2016,1.0,0.0,0.193,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2016-04-02,2016,1.0,0.0,0.212,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kalmunai,dry,2016-12-03,2016,1.0,0.2,0.202,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2017-09-16,2017,1.0,0.0,0.221,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kalmunai,dry,2018-02-24,2018,1.0,0.0,0.277,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2018-04-07,2018,1.0,0.0,0.221,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2018-05-26,2018,1.0,0.0,0.252,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2018-06-30,2018,1.0,0.0,0.183,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2018-08-11,2018,2.0,1.0,0.079,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2018-09-08,2018,1.0,0.0,0.201,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2018-11-03,2018,2.0,0.0,0.377,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2019-08-10,2019,2.0,1.0,0.336,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalmunai,dry,2023-01-21,2023,2.0,1.0,0.394,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kalutara,wet,2012-12-29,2013,11.0,9.0,0.0,False,model error: probability stayed below the Watch threshold
+Kalutara,wet,2013-03-09,2013,17.0,16.8,0.001,False,borderline: cases ended within 20% of the surge level
+Kalutara,wet,2013-06-01,2013,19.0,14.2,0.0,False,model error: probability stayed below the Watch threshold
+Kalutara,wet,2013-06-29,2013,12.0,11.8,0.052,False,borderline: cases ended within 20% of the surge level
+Kalutara,wet,2014-12-27,2015,14.0,10.0,0.261,False,model error: heavy rain beforehand that the model under-weighted
+Kalutara,wet,2015-06-06,2015,21.0,16.0,0.181,False,model error: probability stayed below the Watch threshold
+Kalutara,wet,2015-09-05,2015,47.0,42.5,0.132,False,borderline: cases ended within 20% of the surge level
+Kalutara,wet,2015-10-17,2015,46.0,39.5,0.124,False,borderline: cases ended within 20% of the surge level
+Kalutara,wet,2016-01-30,2016,31.0,30.0,0.287,False,borderline: cases ended within 20% of the surge level
+Kalutara,wet,2016-12-24,2016,14.0,10.8,0.283,False,model error: probability stayed below the Watch threshold
+Kalutara,wet,2017-03-18,2017,20.0,16.5,0.304,False,model error: probability stayed below the Watch threshold
+Kalutara,wet,2017-08-19,2017,57.0,52.0,0.047,False,borderline: cases ended within 20% of the surge level
+Kalutara,wet,2017-09-16,2017,32.0,29.5,0.136,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kalutara,wet,2018-02-03,2018,32.0,31.8,0.307,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kandy,intermediate,2015-06-06,2015,11.0,9.0,0.17,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Kandy,intermediate,2016-01-16,2016,14.0,7.0,0.261,False,model error: probability stayed below the Watch threshold
+Kandy,intermediate,2016-08-06,2016,8.0,7.5,0.23,False,borderline: cases ended within 20% of the surge level
+Kandy,intermediate,2018-06-30,2018,11.0,9.0,0.11,False,model error: probability stayed below the Watch threshold
+Kandy,intermediate,2018-08-04,2018,9.0,8.0,0.167,False,borderline: cases ended within 20% of the surge level
+Kandy,intermediate,2018-09-08,2018,14.0,6.5,0.19,False,model error: probability stayed below the Watch threshold
+Kandy,intermediate,2018-12-01,2018,14.0,13.0,0.166,True,borderline: cases ended within 20% of the surge level
+Kandy,intermediate,2019-08-10,2019,11.0,7.0,0.156,False,model error: probability stayed below the Watch threshold
+Kandy,intermediate,2019-09-07,2019,8.0,7.0,0.162,True,borderline: cases ended within 20% of the surge level
+Kandy,intermediate,2020-03-14,2020,8.0,7.0,0.297,False,borderline: cases ended within 20% of the surge level
+Kegalle,wet,2013-06-08,2013,20.0,17.8,0.0,False,borderline: cases ended within 20% of the surge level
+Kegalle,wet,2013-09-14,2013,32.0,30.0,0.005,False,borderline: cases ended within 20% of the surge level
+Kegalle,wet,2017-12-02,2017,12.0,10.5,0.243,False,borderline: cases ended within 20% of the surge level
+Kegalle,wet,2017-12-23,2017,10.0,8.5,0.296,False,borderline: cases ended within 20% of the surge level
+Kegalle,wet,2018-03-31,2018,31.0,15.8,0.22,False,model error: probability stayed below the Watch threshold
+Kegalle,wet,2018-06-02,2018,21.0,20.0,0.089,True,borderline: cases ended within 20% of the surge level
+Kegalle,wet,2018-09-15,2018,32.0,25.2,0.133,False,model error: probability stayed below the Watch threshold
+Kilinochchi,dry,2013-01-26,2013,1.0,0.0,0.001,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2013-03-09,2013,2.0,0.0,0.001,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2014-07-05,2014,1.0,0.0,0.169,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kilinochchi,dry,2015-01-31,2015,1.0,0.0,0.135,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Kilinochchi,dry,2016-10-15,2016,1.0,0.0,0.177,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2016-12-17,2016,1.0,0.0,0.172,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2017-08-05,2017,1.0,0.0,0.099,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2018-03-31,2018,1.0,0.0,0.11,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2018-06-02,2018,1.0,0.0,0.107,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2018-07-28,2018,1.0,0.0,0.105,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2018-10-06,2018,2.0,0.0,0.132,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2018-11-03,2018,1.0,0.0,0.178,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2019-01-12,2019,2.0,1.0,0.122,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2019-05-11,2019,1.0,0.0,0.352,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2020-01-18,2020,2.0,1.0,0.302,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kilinochchi,dry,2023-02-04,2023,2.0,1.0,0.375,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Kurunegala,intermediate,2013-02-02,2013,46.0,31.2,0.0,False,model error: probability stayed below the Watch threshold
+Kurunegala,intermediate,2013-06-08,2013,14.0,13.2,0.0,False,borderline: cases ended within 20% of the surge level
+Kurunegala,intermediate,2013-10-12,2013,55.0,28.2,0.009,True,model error: probability stayed below the Watch threshold
+Kurunegala,intermediate,2015-05-30,2015,16.0,13.8,0.203,False,borderline: cases ended within 20% of the surge level
+Kurunegala,intermediate,2015-10-17,2015,65.0,35.5,0.158,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Kurunegala,intermediate,2017-11-25,2017,16.0,11.0,0.251,False,model error: probability stayed below the Watch threshold
+Kurunegala,intermediate,2018-05-26,2018,21.0,15.0,0.166,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Kurunegala,intermediate,2018-09-22,2018,61.0,18.0,0.227,True,model error: probability stayed below the Watch threshold
+Kurunegala,intermediate,2019-09-14,2019,25.0,17.8,0.285,False,model error: probability stayed below the Watch threshold
+Kurunegala,intermediate,2022-10-08,2022,95.0,55.0,0.359,True,model error: probability stayed below the Watch threshold
+Mannar,dry,2012-12-29,2013,2.0,1.0,0.004,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2013-03-09,2013,1.0,0.0,0.051,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2013-04-20,2013,1.0,0.0,0.013,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2013-07-20,2013,2.0,0.0,0.028,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2014-05-03,2014,1.0,0.0,0.211,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Mannar,dry,2014-12-27,2015,5.0,2.0,0.083,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2016-02-13,2016,1.0,0.0,0.226,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Mannar,dry,2016-07-02,2016,1.0,0.0,0.217,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2016-08-27,2016,1.0,0.0,0.226,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2016-10-01,2016,1.0,0.0,0.249,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2017-09-23,2017,1.0,0.0,0.277,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Mannar,dry,2020-04-25,2020,1.0,0.0,0.302,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2020-05-30,2020,1.0,0.0,0.247,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2020-08-22,2020,1.0,0.0,0.24,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2022-01-15,2022,3.0,2.0,0.32,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mannar,dry,2024-01-20,2024,4.0,2.0,0.39,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Matale,intermediate,2016-08-06,2016,5.0,4.0,0.239,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Matale,intermediate,2016-08-20,2016,6.0,3.5,0.265,False,model error: probability stayed below the Watch threshold
+Matale,intermediate,2018-01-13,2018,7.0,5.0,0.133,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Matale,intermediate,2018-03-31,2018,11.0,10.5,0.063,True,borderline: cases ended within 20% of the surge level
+Matale,intermediate,2018-06-09,2018,11.0,9.2,0.073,True,borderline: cases ended within 20% of the surge level
+Matale,intermediate,2018-12-22,2018,9.0,6.0,0.217,True,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Matale,intermediate,2020-03-28,2020,12.0,10.0,0.137,False,borderline: cases ended within 20% of the surge level
+Matale,intermediate,2020-05-09,2020,15.0,14.0,0.09,False,borderline: cases ended within 20% of the surge level
+Matale,intermediate,2022-04-16,2022,15.0,11.0,0.355,False,model error: probability stayed below the Watch threshold
+Matale,intermediate,2022-05-21,2022,16.0,15.0,0.31,False,borderline: cases ended within 20% of the surge level
+Matale,intermediate,2023-04-15,2023,12.0,11.8,0.366,False,borderline: cases ended within 20% of the surge level
+Matale,intermediate,2023-12-02,2023,14.0,10.0,0.369,True,model error: heavy rain beforehand that the model under-weighted
+Matale,intermediate,2024-10-26,2024,23.0,18.0,0.396,False,model error: probability stayed below the Watch threshold
+Matara,wet,2013-03-02,2013,23.0,20.5,0.0,False,borderline: cases ended within 20% of the surge level
+Matara,wet,2015-08-29,2015,39.0,36.0,0.114,False,borderline: cases ended within 20% of the surge level
+Matara,wet,2016-02-27,2016,25.0,23.0,0.234,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Matara,wet,2016-06-25,2016,13.0,7.0,0.28,False,model error: probability stayed below the Watch threshold
+Matara,wet,2017-05-06,2017,18.0,12.0,0.174,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Matara,wet,2017-11-25,2017,25.0,13.0,0.19,False,model error: probability stayed below the Watch threshold
+Matara,wet,2018-03-31,2018,19.0,18.5,0.181,False,borderline: cases ended within 20% of the surge level
+Matara,wet,2018-04-14,2018,21.0,17.0,0.181,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Matara,wet,2018-05-12,2018,13.0,11.8,0.263,False,borderline: cases ended within 20% of the surge level
+Matara,wet,2018-05-26,2018,12.0,9.0,0.263,False,model error: heavy rain beforehand that the model under-weighted
+Matara,wet,2018-09-29,2018,29.0,24.8,0.151,False,borderline: cases ended within 20% of the surge level
+Matara,wet,2019-03-30,2019,26.0,18.8,0.351,False,model error: probability stayed below the Watch threshold
+Matara,wet,2019-08-24,2019,52.0,34.0,0.29,True,model error: probability stayed below the Watch threshold
+Matara,wet,2020-07-04,2020,15.0,13.0,0.211,True,borderline: cases ended within 20% of the surge level
+Matara,wet,2020-09-12,2020,47.0,36.2,0.102,True,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Monaragala,dry,2012-12-29,2013,7.0,4.0,0.0,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Monaragala,dry,2013-07-13,2013,3.0,1.0,0.17,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Monaragala,dry,2013-10-12,2013,4.0,2.0,0.047,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Monaragala,dry,2013-11-02,2013,5.0,4.8,0.035,False,borderline: cases ended within 20% of the surge level
+Monaragala,dry,2014-07-26,2014,2.0,1.2,0.303,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Monaragala,dry,2015-05-30,2015,7.0,4.0,0.19,False,model error: probability stayed below the Watch threshold
+Monaragala,dry,2015-08-22,2015,3.0,2.0,0.259,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Monaragala,dry,2015-10-17,2015,14.0,3.0,0.235,False,model error: probability stayed below the Watch threshold
+Monaragala,dry,2016-02-06,2016,18.0,12.2,0.209,True,model error: probability stayed below the Watch threshold
+Monaragala,dry,2016-06-25,2016,6.0,1.5,0.307,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Monaragala,dry,2016-10-01,2016,3.0,2.0,0.33,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Monaragala,dry,2016-12-24,2016,9.0,6.8,0.205,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Monaragala,dry,2017-05-06,2017,14.0,6.8,0.213,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Monaragala,dry,2017-09-09,2017,3.0,2.0,0.368,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Monaragala,dry,2020-12-19,2020,11.0,9.0,0.39,False,model error: probability stayed below the Watch threshold
+Mullaitivu,dry,2012-12-29,2013,1.0,0.0,0.002,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2013-06-29,2013,1.0,0.0,0.018,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2015-07-04,2015,2.0,0.0,0.146,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2015-09-19,2015,1.0,0.0,0.177,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2016-03-12,2016,1.0,0.0,0.23,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Mullaitivu,dry,2016-12-03,2016,3.0,0.0,0.212,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2017-05-13,2017,1.0,0.0,0.238,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2019-01-05,2019,2.0,0.5,0.385,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2023-04-15,2023,3.0,1.0,0.383,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2023-07-01,2023,4.0,1.0,0.355,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Mullaitivu,dry,2023-07-29,2023,2.0,1.0,0.364,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Nuwara Eliya,intermediate,2013-01-26,2013,4.0,2.8,0.028,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Nuwara Eliya,intermediate,2014-07-26,2014,5.0,3.2,0.194,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Nuwara Eliya,intermediate,2015-06-06,2015,4.0,3.0,0.177,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Nuwara Eliya,intermediate,2016-06-25,2016,6.0,3.0,0.187,False,model error: probability stayed below the Watch threshold
+Nuwara Eliya,intermediate,2016-08-27,2016,6.0,4.0,0.202,False,model error: probability stayed below the Watch threshold
+Nuwara Eliya,intermediate,2016-09-10,2016,5.0,4.0,0.208,False,model error: probability stayed below the Watch threshold
+Nuwara Eliya,intermediate,2016-10-22,2016,5.0,4.0,0.219,False,model error: probability stayed below the Watch threshold
+Nuwara Eliya,intermediate,2016-12-31,2017,3.0,1.0,0.297,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Nuwara Eliya,intermediate,2017-03-18,2017,4.0,2.0,0.249,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Nuwara Eliya,intermediate,2017-07-22,2017,7.0,4.0,0.143,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Nuwara Eliya,intermediate,2017-08-19,2017,5.0,4.0,0.132,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Nuwara Eliya,intermediate,2018-02-17,2018,4.0,3.0,0.308,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Nuwara Eliya,intermediate,2018-06-23,2018,5.0,4.0,0.262,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Nuwara Eliya,intermediate,2018-07-28,2018,7.0,5.0,0.157,False,model error: heavy rain beforehand that the model under-weighted
+Polonnaruwa,dry,2012-12-29,2013,25.0,11.0,0.0,False,model error: probability stayed below the Watch threshold
+Polonnaruwa,dry,2013-09-07,2013,5.0,4.0,0.107,False,model error: probability stayed below the Watch threshold
+Polonnaruwa,dry,2013-10-12,2013,7.0,3.0,0.015,False,model error: probability stayed below the Watch threshold
+Polonnaruwa,dry,2014-07-05,2014,3.0,2.0,0.225,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Polonnaruwa,dry,2015-10-17,2015,14.0,7.5,0.165,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Polonnaruwa,dry,2017-09-16,2017,5.0,3.5,0.266,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Polonnaruwa,dry,2018-05-26,2018,13.0,4.0,0.336,True,model error: heavy rain beforehand that the model under-weighted
+Polonnaruwa,dry,2019-11-16,2019,27.0,20.0,0.227,True,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Puttalam,dry,2013-07-27,2013,8.0,7.0,0.007,False,borderline: cases ended within 20% of the surge level
+Puttalam,dry,2013-12-28,2014,8.0,2.5,0.264,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Puttalam,dry,2015-08-22,2015,8.0,5.0,0.135,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Puttalam,dry,2016-04-16,2016,5.0,2.0,0.285,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Puttalam,dry,2016-09-24,2016,6.0,3.0,0.22,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Puttalam,dry,2017-12-09,2017,5.0,4.0,0.207,False,model error: probability stayed below the Watch threshold
+Puttalam,dry,2018-05-05,2018,4.0,3.0,0.228,False,model error: probability stayed below the Watch threshold
+Puttalam,dry,2019-03-30,2019,3.0,2.0,0.389,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Puttalam,dry,2019-09-28,2019,5.0,4.5,0.217,True,borderline: cases ended within 20% of the surge level
+Puttalam,dry,2020-06-27,2020,5.0,4.0,0.196,True,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Puttalam,dry,2022-09-10,2022,5.0,4.0,0.375,False,model error: probability stayed below the Watch threshold
+Puttalam,dry,2023-04-08,2023,4.0,3.0,0.399,False,model error: probability stayed below the Watch threshold
+Ratnapura,wet,2013-01-26,2013,22.0,14.5,0.0,False,model error: heavy rain beforehand that the model under-weighted
+Ratnapura,wet,2013-07-13,2013,18.0,15.0,0.026,False,borderline: cases ended within 20% of the surge level
+Ratnapura,wet,2013-10-12,2013,25.0,20.0,0.008,False,model error: probability stayed below the Watch threshold
+Ratnapura,wet,2014-04-26,2014,24.0,15.0,0.202,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ratnapura,wet,2016-02-13,2016,27.0,17.0,0.248,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ratnapura,wet,2016-03-26,2016,20.0,19.0,0.223,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Ratnapura,wet,2016-09-17,2016,23.0,22.5,0.244,False,borderline: cases ended within 20% of the surge level
+Ratnapura,wet,2017-07-22,2017,29.0,15.0,0.186,False,model error: probability stayed below the Watch threshold
+Ratnapura,wet,2017-11-25,2017,26.0,15.0,0.292,False,model error: probability stayed below the Watch threshold
+Trincomalee,dry,2013-01-26,2013,12.0,4.0,0.0,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Trincomalee,dry,2013-06-08,2013,3.0,1.2,0.014,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2016-04-02,2016,4.0,2.5,0.226,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Trincomalee,dry,2016-07-30,2016,2.0,1.0,0.247,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2016-08-20,2016,1.0,0.0,0.313,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2016-10-15,2016,2.0,1.0,0.283,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2017-08-19,2017,5.0,0.8,0.257,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2017-09-16,2017,3.0,1.0,0.277,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Trincomalee,dry,2017-12-16,2017,6.0,5.0,0.134,False,borderline: cases ended within 20% of the surge level
+Trincomalee,dry,2018-01-27,2018,4.0,3.2,0.258,True,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Trincomalee,dry,2018-06-09,2018,3.0,2.0,0.332,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2019-07-13,2019,3.0,2.0,0.282,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2019-08-03,2019,2.0,1.0,0.369,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2019-12-28,2019,5.0,3.5,0.266,True,model error: heavy rain beforehand that the model under-weighted
+Trincomalee,dry,2022-05-21,2022,3.0,2.0,0.378,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2023-01-28,2023,4.0,2.8,0.359,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Trincomalee,dry,2023-07-01,2023,4.0,2.0,0.379,True,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2013-01-26,2013,5.0,3.0,0.0,False,abrupt rise from a quiet baseline: unmeasured driver (no signal in cases or inputs beforehand)
+Vavuniya,dry,2013-03-30,2013,2.0,0.0,0.032,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2016-03-19,2016,1.0,0.8,0.296,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Vavuniya,dry,2016-08-13,2016,1.0,0.0,0.263,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Vavuniya,dry,2016-09-10,2016,1.0,0.0,0.279,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2017-01-28,2017,6.0,2.5,0.149,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2017-04-01,2017,2.0,1.0,0.236,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2017-05-13,2017,2.0,1.2,0.226,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2017-07-29,2017,1.0,0.0,0.29,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2017-09-09,2017,1.0,0.0,0.301,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Vavuniya,dry,2017-11-25,2017,3.0,1.0,0.215,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2017-12-16,2017,6.0,4.0,0.139,False,model error: probability stayed below the Watch threshold
+Vavuniya,dry,2018-02-10,2018,2.0,1.0,0.337,False,data failure: 2 or more of the 4 newest published case weeks missing (held or unreported)
+Vavuniya,dry,2018-03-03,2018,2.0,1.0,0.348,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2018-05-05,2018,2.0,1.8,0.33,False,"small numbers: surge level under 3 cases, so one or two extra cases make a surge"
+Vavuniya,dry,2023-02-04,2023,5.0,4.0,0.343,False,model error: probability stayed below the Watch threshold

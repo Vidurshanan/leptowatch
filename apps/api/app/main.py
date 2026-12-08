@@ -33,6 +33,8 @@ async def lifespan(app: FastAPI):
         simulator_service.preload_bundle_safe()
     except Exception as e:
         print(f"Warning during staging dataset preload: {e}")
+    from app.live import auto
+    auto.start()          # background refresh of weather (6 h) and WER (daily, where Poppler exists)
     yield
 
 

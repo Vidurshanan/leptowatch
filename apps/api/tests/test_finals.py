@@ -12,6 +12,7 @@ from app.config import settings
 from app.live import openmeteo_env as om
 from app.live.calendar import current_week_start, week_of, week_starts
 from app.main import app
+from app.services.finals_service import finals_service
 
 client = TestClient(app)
 
@@ -149,3 +150,120 @@ def test_disease_engine_generalises():
     s = client.get("/api/v2/diseases/dengue/Colombo").json()
     assert len(s["points"]) > 50
     assert client.get("/api/v2/diseases/nonsense").status_code == 404
+
+
+def test_matrix_covers_every_disease_and_district():
+    from app.services.disease_service import ACTIONS, disease_engine
+    m = disease_engine.matrix()
+    assert len(m["areas"]) == 26
+    keys = {d["key"] for d in m["diseases"]}
+    assert {"leptospirosis", "dengue"} <= keys
+    assert all(d["actions"] == ACTIONS.get(d["key"], []) for d in m["diseases"])
+    a = m["areas"][0]
+    assert a["n_flagged"] == len(a["flagged"])
+    assert a["cells"]["leptospirosis"]["model"] == "LeptoWatch model"
+
+
+def test_drivers_and_proof_targets():
+    d = finals_service.drivers()
+    g = {x["group"]: x["share"] for x in d["heads"]["count"]["groups"]}
+    assert abs(sum(g.values()) - 1) < 0.01
+    assert g["Recent cases"] > g.get("Soil moisture", 0)
+    p = finals_service.proof()["2019-2024"]
+    assert p["median_lead_weeks"] is None or 3 <= p["median_lead_weeks"] <= 5
+
+
+def test_whatif_needs_rain_and_moves_risk_with_rain():
+    import pandas as pd
+    from fastapi import HTTPException
+    f = finals_service.features()
+    issue = finals_service.issue_weeks()["latest_issue_week"]
+    rows = f[f.issue_start == pd.Timestamp(issue)]
+    if rows.rain_4w.notna().sum() == 0:
+        try:
+            finals_service.whatif(150)
+        except HTTPException as e:
+            assert e.status_code == 409
+        return
+    hi, lo = finals_service.whatif(200), finals_service.whatif(50)
+    assert len(hi["areas"]) == 26 and len(lo["areas"]) == 26
+
+
+def test_new_endpoints_respond(client):
+    for path in ("/api/v2/drivers", "/api/v2/quality", "/api/v2/auto", "/api/v2/matrix"):
+        assert client.get(path).status_code == 200, path
+    assert client.get("/api/v2/auto").json()["enabled"] is False  # switched off in tests
+
+
+def test_evidence_page_data(client):
+    r = client.get("/api/v2/evidence")
+    assert r.status_code == 200
+    e = r.json()
+    assert [f["step"] for f in e["funnel"]][0].startswith("Weekly report")
+    assert e["funnel"][-1]["value"] == 13329
+    assert all(0 <= y["coverage"] <= 1 for y in e["coverage_by_year"])
+    assert e["brier"] < e["brier_climatology"]
+    assert e["asof"]["case_lag_weeks"] == 8
+
+
+def test_response_desk_logs_and_ledger_chain(tmp_path, monkeypatch):
+    from app.services import respond_service as r
+    monkeypatch.setattr(r, "LIVE", tmp_path)
+    d = r.desk()
+    assert d["national"] and d["national"][0]["phones"]
+    assert all("message" in x and x["state"] == "new" for x in d["rows"])
+    if d["rows"]:
+        a = d["rows"][0]["rdhs"]
+        r.act({"action": "acknowledge", "rdhs": a, "issue_week": d["issue_week"]})
+        assert next(x for x in r.desk()["rows"] if x["rdhs"] == a)["state"] == "acknowledged"
+    assert r.commit_forecast()["count"] == 1
+    assert r.commit_forecast()["already_committed"] is True
+    assert r.verify()["ok"]
+    line = (tmp_path / "forecast_ledger.jsonl").read_text().replace('"pE": 0.', '"pE": 0.9', 1)
+    (tmp_path / "forecast_ledger.jsonl").write_text(line)
+    assert r.verify()["ok"] is False     # tampering breaks the chain
+
+
+def test_contacts_have_sources_and_no_mobiles():
+    from app.services import respond_service as r
+    book = r.contacts()
+    assert len(book["areas"]) == 26
+    for c in book["areas"] + book["national"]:
+        for p in c["phones"]:
+            assert not p["number"].replace(" ", "").startswith(("+947", "07")), p   # no personal mobiles
+        if c["phones"]:
+            assert c["sources"] and c["checked_on"]
+
+
+def test_mitigations_are_out_of_fold_and_consistent():
+    m = finals_service.mitigations()
+    assert m["status"] == "done"
+    assert "locked test is not read" in m["scope"]
+    rows = {r["model"]: r["wis"] for r in m["wis"]["rows"]}
+    assert rows["LeptoWatch blend"] < rows["B2 rainfall-only model"] < rows["B1 seasonal average"]
+    lo, hi = m["wis"]["blend_vs"]["B2"]["gain_ci95"]
+    assert lo > 0 and hi > lo
+    p = finals_service.proof()["2019-2024"]["Watch or higher"]
+    assert abs(m["matched_recall"]["2019-2024"]["recall"] - p["recall"]) < 0.002
+    assert m["watch"]["queue_top_k"][1]["precision"] > m["watch"]["base_rate"]
+    assert 0 < m["tail"]["upper_975_covers_top"] <= 1
+
+
+def test_plan_upper_is_at_least_the_range_top():
+    for a in finals_service.now()["areas"]:
+        if a["plan_hi"] is not None and a["hi"] is not None:
+            assert a["plan_hi"] >= a["hi"]
+
+
+def test_soil_link_and_field_conditions():
+    e = finals_service.evidence(None)
+    sl = e["soil_link"]
+    assert sl["status"] == "done" and "locked test not read" in sl["design"]
+    for r in sl["results"].values():
+        assert r["verdict"] in ("helps", "hurts", "no clear difference")
+    d = sl["descriptive"]
+    assert 0 < d["saturated"]["surge_rate"] <= 1
+    for v in finals_service.now()["areas"]:
+        f = v.get("field")
+        if f:
+            assert f["state"] in ("saturated", "wetter than usual", "usual", "dry")

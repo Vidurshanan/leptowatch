@@ -1,0 +1,44 @@
+{
+ "status": "done",
+ "run_at": "2026-12-08T11:02:07",
+ "design": "Detectors A and B on the two-week target, rolling origin 2013-2024, refit every 26 weeks, equal-weight blend, conformal 80% interval; 2025+ locked test not read",
+ "horizon": "weeks +1 to +2 after the issue week",
+ "results": {
+  "n": 10755,
+  "mae": {
+   "LeptoWatch +1-2": 4.962,
+   "Detector A": 5.097,
+   "Detector B": 5.157,
+   "B0 same weeks last year": 6.499,
+   "B1 seasonal average": 6.114
+  },
+  "wis": 2.578,
+  "interval_80_coverage": 0.802,
+  "conformal_Q": 0.273,
+  "surge_base_rate": 0.422,
+  "brier": 0.2072,
+  "brier_climatology": 0.244,
+  "at_0.4": {
+   "recall": 0.564,
+   "precision": 0.67
+  },
+  "at_0.5": {
+   "recall": 0.39,
+   "precision": 0.726
+  },
+  "at_0.6": {
+   "recall": 0.222,
+   "precision": 0.77
+  },
+  "mae_2019_2024": {
+   "LeptoWatch +1-2": 6.221,
+   "B1 seasonal average": 7.42,
+   "B0 same weeks last year": 8.257
+  }
+ },
+ "bundle": {
+  "path": "data/staging/model_readiness/bundle_h12.pkl",
+  "training_rows": 19309,
+  "trained_through": "2024-12-28"
+ }
+}

@@ -2,9 +2,10 @@
 
 Why Open-Meteo: it serves ERA5 / ERA5-Land reanalysis and ECMWF forecasts through one keyless HTTP
 API, so the dashboard can refresh environmental inputs live, in front of an audience, from any laptop.
-The research pipeline's reference rainfall is CHIRPS via Google Earth Engine; to keep the two
-consistent, rainfall from Open-Meteo is rescaled per district so its 2023 total matches CHIRPS 2023
-(LeptoWatch_E3_rainfall_2023.csv). The factors are stored and shown, never hidden.
+The deployed model bundle was trained on this same source (Open-Meteo ERA5 archive at one
+representative point per RDHS), so the model is fed the values UNSCALED: rescaling would shift its
+inputs away from what it learned. CHIRPS 2023 (LeptoWatch_E3_rainfall_2023.csv) is used only as an
+independent cross-check: the per-district CHIRPS / ERA5 ratio is stored and shown, never applied.
 
 One sample point per RDHS area (its representative interior point, data/live/rdhs_points.json) is
 used for history, live updates and forecasts alike, so anomalies always compare like with like.
@@ -211,15 +212,29 @@ def backfill(since: str = "2016-01-01", log=print) -> None:
                 have.date.max().date() >= end - dt.timedelta(days=10):
             log(f"[{k}/26] {area}: already complete")
             continue
-        cost = ((end - start).days + 1) / 14.0
+        # only download what is missing: earlier history and/or recent days
+        spans = []
+        if len(have):
+            lo, hi = have.date.min().date(), have.date.max().date()
+            if start < lo - dt.timedelta(days=3):
+                spans.append((start, lo - dt.timedelta(days=1)))
+            if hi < end - dt.timedelta(days=10):
+                spans.append((hi + dt.timedelta(days=1), end))
+        else:
+            spans.append((start, end))
+        cost = sum((b - a).days + 1 for a, b in spans) / 14.0
         if used_this_hour + cost > 4800:
             wait = max(0, 3600 - (time.time() - hour_started)) + 30
             log(f"  pausing {wait / 60:.0f} min for Open-Meteo's hourly fair-use limit")
             time.sleep(wait)
             used_this_hour, hour_started = 0.0, time.time()
-        log(f"[{k}/26] {area}: downloading {start}..{end}")
-        new = fetch_observed(start, end, areas=[area], log=lambda *_: None)
-        cache = pd.concat([cache[~((cache.rdhs == area) & (cache.kind == "observed"))], new], ignore_index=True)
+        parts = []
+        for a, b in spans:
+            log(f"[{k}/26] {area}: downloading {a}..{b}")
+            parts.append(fetch_observed(a, b, areas=[area], log=lambda *_: None))
+        new = pd.concat(parts, ignore_index=True)
+        keep = cache[~((cache.rdhs == area) & (cache.kind == "observed") & cache.date.isin(new.date))]
+        cache = pd.concat([keep, new], ignore_index=True).sort_values(["rdhs", "kind", "date"]).reset_index(drop=True)
         meta = load_meta()
         meta.update(describe(cache))
         meta["backfill"] = {"since": since, "updated_at": dt.datetime.now().isoformat(timespec="seconds")}
@@ -243,7 +258,7 @@ def describe(df: pd.DataFrame) -> dict:
 
 # ----------------------------------------------------------------------------- CHIRPS consistency
 def rain_scaling(cache: pd.DataFrame | None = None) -> dict[str, float]:
-    """Per-area factor = CHIRPS 2023 total / Open-Meteo 2023 total (clipped to 0.5-2)."""
+    """Cross-check only: CHIRPS 2023 total / Open-Meteo 2023 total per area (clipped to 0.5-2). Not applied to model inputs."""
     p = live_dir() / "rain_scaling.json"
     cache = load_cache() if cache is None else cache
     obs = cache[(cache.kind == "observed") & (cache.date.dt.year == 2023)]
@@ -268,7 +283,7 @@ def rain_scaling(cache: pd.DataFrame | None = None) -> dict[str, float]:
 
 
 # ----------------------------------------------------------------------------- weekly table
-def weekly(cache: pd.DataFrame | None = None, scaled: bool = True) -> pd.DataFrame:
+def weekly(cache: pd.DataFrame | None = None, scaled: bool = False) -> pd.DataFrame:
     """Weekly table in the research pipeline's env_weekly.csv format, plus a 7-day forecast total."""
     from app.live.calendar import week_of
 
@@ -294,6 +309,4 @@ def forecast_total(cache: pd.DataFrame | None = None) -> pd.DataFrame:
     fc = cache[cache.kind == "forecast"].copy()
     if fc.empty:
         return pd.DataFrame(columns=["rdhs", "rain_fcst_7d"])
-    f = rain_scaling(cache)
-    fc["rain_mm"] = fc.rain_mm * fc.rdhs.map(f).fillna(1.0)
     return fc.groupby("rdhs").rain_mm.sum(min_count=1).rename("rain_fcst_7d").reset_index()

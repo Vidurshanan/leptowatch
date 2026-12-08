@@ -3,8 +3,8 @@
   "leptospirosis": {
    "label": "Leptospirosis",
    "first_week": "2006-12-30",
-   "last_week": "2026-08-10",
-   "rows": 23573,
+   "last_week": "2026-09-21",
+   "rows": 23729,
    "sources": [
     "LeptoWatch WER parser v0.3"
    ]
@@ -12,64 +12,71 @@
   "dengue": {
    "label": "Dengue",
    "first_week": "2006-12-30",
-   "last_week": "2026-09-07",
-   "rows": 26727,
+   "last_week": "2026-09-21",
+   "rows": 26780,
    "sources": [
+    "LeptoWatch WER parser (all diseases)",
     "denguedatahub (GPL-3)"
    ]
   },
   "enteric_fever": {
    "label": "Enteric fever",
    "first_week": "2006-12-30",
-   "last_week": "2020-10-17",
-   "rows": 18746,
+   "last_week": "2026-09-21",
+   "rows": 26442,
    "sources": [
-    "DISC (GPL-3)"
+    "DISC (GPL-3)",
+    "LeptoWatch WER parser (all diseases)"
    ]
   },
   "typhus": {
    "label": "Typhus fever",
    "first_week": "2006-12-30",
-   "last_week": "2020-10-17",
-   "rows": 18746,
+   "last_week": "2026-09-21",
+   "rows": 26182,
    "sources": [
-    "DISC (GPL-3)"
+    "DISC (GPL-3)",
+    "LeptoWatch WER parser (all diseases)"
    ]
   },
   "viral_hepatitis": {
    "label": "Viral hepatitis",
    "first_week": "2006-12-30",
-   "last_week": "2020-10-17",
-   "rows": 18746,
+   "last_week": "2026-09-21",
+   "rows": 25142,
    "sources": [
-    "DISC (GPL-3)"
+    "DISC (GPL-3)",
+    "LeptoWatch WER parser (all diseases)"
    ]
   },
   "dysentery": {
    "label": "Dysentery",
    "first_week": "2006-12-30",
-   "last_week": "2020-10-17",
-   "rows": 18746,
+   "last_week": "2026-09-21",
+   "rows": 26442,
    "sources": [
-    "DISC (GPL-3)"
+    "DISC (GPL-3)",
+    "LeptoWatch WER parser (all diseases)"
    ]
   },
   "encephalitis": {
    "label": "Encephalitis",
    "first_week": "2006-12-30",
-   "last_week": "2020-10-17",
-   "rows": 18746,
+   "last_week": "2026-09-21",
+   "rows": 26442,
    "sources": [
-    "DISC (GPL-3)"
+    "DISC (GPL-3)",
+    "LeptoWatch WER parser (all diseases)"
    ]
   },
   "food_poisoning": {
    "label": "Food poisoning",
    "first_week": "2006-12-30",
-   "last_week": "2020-10-17",
-   "rows": 18746,
+   "last_week": "2026-09-21",
+   "rows": 26416,
    "sources": [
-    "DISC (GPL-3)"
+    "DISC (GPL-3)",
+    "LeptoWatch WER parser (all diseases)"
    ]
   }
  },
@@ -84,17 +91,17 @@
  },
  "quality_checks": {
   "summary": {
-   "dengue: identical to previous week": 5,
-   "dengue: isolated spike": 13,
-   "dysentery: identical to previous week": 2,
-   "dysentery: isolated spike": 3,
-   "encephalitis: identical to previous week": 5,
-   "enteric_fever: identical to previous week": 2,
+   "dengue: identical to previous week": 6,
+   "dengue: isolated spike": 16,
+   "dysentery: identical to previous week": 5,
+   "dysentery: isolated spike": 4,
+   "encephalitis: identical to previous week": 8,
+   "enteric_fever: identical to previous week": 8,
    "enteric_fever: isolated spike": 2,
-   "food_poisoning: identical to previous week": 2,
-   "typhus: identical to previous week": 3,
+   "food_poisoning: identical to previous week": 5,
+   "typhus: identical to previous week": 6,
    "typhus: isolated spike": 3,
-   "viral_hepatitis: identical to previous week": 3,
+   "viral_hepatitis: identical to previous week": 6,
    "viral_hepatitis: isolated spike": 5
   },
   "flagged": [
@@ -107,6 +114,12 @@
    {
     "disease": "dengue",
     "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2021-01-09",
     "rdhs": "all",
     "reason": "identical to previous week"
    },
@@ -220,6 +233,27 @@
     "reason": "isolated spike"
    },
    {
+    "disease": "dengue",
+    "week_start": "2026-09-07",
+    "rdhs": "Kilinochchi",
+    "value": 101.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-09-07",
+    "rdhs": "Vavuniya",
+    "value": 33.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dengue",
+    "week_start": "2026-09-14",
+    "rdhs": "Kalmunai",
+    "value": 42.0,
+    "reason": "isolated spike"
+   },
+   {
     "disease": "dysentery",
     "week_start": "2006-12-30",
     "rdhs": "all",
@@ -228,6 +262,24 @@
    {
     "disease": "dysentery",
     "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2021-12-25",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2022-05-28",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2025-02-08",
     "rdhs": "all",
     "reason": "identical to previous week"
    },
@@ -250,6 +302,13 @@
     "week_start": "2012-11-24",
     "rdhs": "Kalutara",
     "value": 119.0,
+    "reason": "isolated spike"
+   },
+   {
+    "disease": "dysentery",
+    "week_start": "2023-05-06",
+    "rdhs": "Batticaloa",
+    "value": 44.0,
     "reason": "isolated spike"
    },
    {
@@ -283,6 +342,24 @@
     "reason": "identical to previous week"
    },
    {
+    "disease": "encephalitis",
+    "week_start": "2022-07-23",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2024-03-02",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "encephalitis",
+    "week_start": "2025-02-08",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
     "disease": "enteric_fever",
     "week_start": "2006-12-30",
     "rdhs": "all",
@@ -291,6 +368,42 @@
    {
     "disease": "enteric_fever",
     "week_start": "2012-01-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2021-04-17",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2021-12-25",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2022-02-05",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2022-03-19",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2022-05-21",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "enteric_fever",
+    "week_start": "2022-05-28",
     "rdhs": "all",
     "reason": "identical to previous week"
    },
@@ -321,6 +434,24 @@
     "reason": "identical to previous week"
    },
    {
+    "disease": "food_poisoning",
+    "week_start": "2021-12-25",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "food_poisoning",
+    "week_start": "2022-05-28",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "food_poisoning",
+    "week_start": "2025-02-08",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
     "disease": "typhus",
     "week_start": "2006-12-30",
     "rdhs": "all",
@@ -335,6 +466,24 @@
    {
     "disease": "typhus",
     "week_start": "2012-05-05",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2022-05-28",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2022-08-27",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "typhus",
+    "week_start": "2025-02-08",
     "rdhs": "all",
     "reason": "identical to previous week"
    },
@@ -374,6 +523,24 @@
    {
     "disease": "viral_hepatitis",
     "week_start": "2020-05-09",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2022-02-05",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2022-04-09",
+    "rdhs": "all",
+    "reason": "identical to previous week"
+   },
+   {
+    "disease": "viral_hepatitis",
+    "week_start": "2025-02-08",
     "rdhs": "all",
     "reason": "identical to previous week"
    },

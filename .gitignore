@@ -166,3 +166,6 @@ htmlcov/
 data/pipeline/
 data/processed/*.previous.*
 data/interim/
+
+# demo response-desk actions (local only)
+data/live/response_log.jsonl
