@@ -9,6 +9,14 @@ from app.services.finals_service import finals_service
 router = APIRouter(prefix="/v2", tags=["Finals dashboard"])
 
 
+@router.get("/ping")
+def ping():
+    """Light liveness check for the site header: loads no data."""
+    from app.config import low_memory
+    from app.services.memory import rss_mb
+    return {"ok": True, "low_memory": low_memory(), "rss_mb": rss_mb()}
+
+
 @router.get("/weeks")
 def weeks():
     return finals_service.issue_weeks()

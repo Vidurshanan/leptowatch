@@ -41,7 +41,11 @@ def _pdf_tools() -> bool:
 
 
 def enabled() -> bool:
-    return os.environ.get("LW_AUTO_REFRESH", "1").strip().lower() not in ("0", "false", "no", "off")
+    from app.config import low_memory
+    v = os.environ.get("LW_AUTO_REFRESH")
+    if v is None or v.strip() == "":
+        return not low_memory()       # a 512 MB host cannot rebuild the feature table in-process; data comes by git push
+    return v.strip().lower() not in ("0", "false", "no", "off")
 
 
 def _now() -> dt.datetime:

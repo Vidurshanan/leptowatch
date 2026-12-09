@@ -112,3 +112,13 @@ class Settings:
 
 
 settings = Settings()
+
+
+def low_memory() -> bool:
+    """Small hosts (Render free/Starter, 512 MB): skip the legacy preload and the in-process data rebuild.
+    On automatically when Render's RENDER variable is present; LW_LOW_MEMORY=0/1 overrides."""
+    import os as _os
+    v = _os.environ.get("LW_LOW_MEMORY")
+    if v is not None and v.strip() != "":
+        return v.strip().lower() not in ("0", "false", "no", "off")
+    return bool(_os.environ.get("RENDER"))

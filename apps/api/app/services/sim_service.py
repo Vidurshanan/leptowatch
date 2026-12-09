@@ -40,7 +40,9 @@ def weekly_oof() -> pd.DataFrame | None:
     p = _root() / "data" / "staging" / "model_experiments" / "oof_weekly.parquet"
     if not p.exists():
         return None
-    d = pd.read_parquet(p)
+    d = pd.read_parquet(p, columns=["rdhs", "issue_start", "h", "mu", "lo_roll", "hi_roll", "y35"])
+    d = d.rename(columns={"lo_roll": "lo", "hi_roll": "hi"})
+    d["rdhs"] = d.rdhs.astype("category")
     d["issue_start"] = pd.to_datetime(d.issue_start)
     return d[d.issue_start < pd.Timestamp(LOCKED_FROM)]
 

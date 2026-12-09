@@ -12,7 +12,7 @@ export function FinalsShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let alive = true;
     const ping = () =>
-      fetch(`${API_BASE_URL}/api/health`, { cache: "no-store" })
+      fetch(`${API_BASE_URL}/api/v2/ping`, { cache: "no-store" })
         .then((r) => alive && setApi(r.ok ? "online" : "offline"))
         .catch(() => alive && setApi("offline"));
     ping();

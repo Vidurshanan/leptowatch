@@ -175,3 +175,27 @@ def test_v16_sim_history_is_out_of_fold_pre_2025():
     assert d["weeks_available"]["last"] < "2025-01-01"
     assert d["outlook"]["lo"] <= d["outlook"]["mu"] <= d["outlook"]["hi"]
     assert all(w["week"] < "2025-01-01" or w.get("actual") is None for w in d["weekly"])
+
+
+# ---------------------------------------------------------------- v16.1 low-memory mode
+def test_v16_1_low_memory_switches(monkeypatch):
+    from app.config import low_memory
+    from app.live import auto
+    monkeypatch.delenv("LW_LOW_MEMORY", raising=False)
+    monkeypatch.delenv("LW_AUTO_REFRESH", raising=False)
+    monkeypatch.setenv("RENDER", "true")
+    assert low_memory() and not auto.enabled()          # Render: no in-process rebuild unless asked
+    monkeypatch.setenv("LW_AUTO_REFRESH", "1")
+    assert auto.enabled()
+    monkeypatch.setenv("LW_LOW_MEMORY", "0")
+    assert not low_memory()
+    monkeypatch.delenv("RENDER")
+    monkeypatch.delenv("LW_LOW_MEMORY")
+    assert not low_memory()
+
+
+def test_v16_1_ping_is_light():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    r = TestClient(app).get("/api/v2/ping")
+    assert r.status_code == 200 and r.json()["ok"] is True

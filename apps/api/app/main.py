@@ -1,6 +1,10 @@
 """Main FastAPI application entrypoint for LeptoWatch Staging API."""
 
-from contextlib import asynccontextmanager
+from app.services.memory import configure_low_memory
+
+configure_low_memory()        # must run before pandas/LightGBM load
+
+from contextlib import asynccontextmanager  # noqa: E402
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -27,14 +31,20 @@ from app.routers.finals import router as finals_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan: preload staging datasets and model bundle into memory cache."""
-    try:
-        data_loader.load_all()
-        from app.services.simulator_service import simulator_service
-        simulator_service.preload_bundle_safe()
-    except Exception as e:
-        print(f"Warning during staging dataset preload: {e}")
+    from app.config import low_memory
+    if low_memory():
+        # 512 MB hosts: the finals pages (/api/v2) load what they need on first use; the legacy staging
+        # datasets and the old simulator bundle load only if a legacy endpoint is called.
+        print("LeptoWatch low-memory mode: legacy preload and in-process data rebuild are off")
+    else:
+        try:
+            data_loader.load_all()
+            from app.services.simulator_service import simulator_service
+            simulator_service.preload_bundle_safe()
+        except Exception as e:
+            print(f"Warning during staging dataset preload: {e}")
     from app.live import auto
-    auto.start()          # background refresh of weather (6 h) and WER (daily, where Poppler exists)
+    auto.start()          # background refresh of weather (6 h) and WER (daily, where Poppler exists); off in low-memory mode
     yield
 
 
@@ -73,6 +83,19 @@ def root():
             "it is not evidence of elevated disease activity."
         ),
     }
+
+
+@app.middleware("http")
+async def _release_memory(request: Request, call_next):
+    """Hand freed memory back to the system after each request (glibc keeps it otherwise), so peaks from
+    one request do not add up on a 512 MB host."""
+    from app.services.memory import gate, trim
+    if request.url.path.endswith("/ping"):
+        return await call_next(request)
+    async with gate():            # low-memory mode: one data request at a time, so peaks never stack
+        response = await call_next(request)
+    trim()
+    return response
 
 
 # Include Routers under /api
