@@ -84,6 +84,43 @@ def send(rdhs: str, issue_week: str, subject: str, text: str, channels: list[str
     return {"ok": bool(sent) and not errors, "sent": sent, "errors": errors}
 
 
+def _mask(v: str) -> str:
+    return "not set" if not v else (v[:2] + "…" + v[-3:] if len(v) > 6 else "set")
+
+
+def dry_run(rdhs: str, issue_week: str, subject: str, text: str, ack_hours: int = 48) -> dict:
+    """T4 notification dry run: build exactly what a team-group send would post, and send NOTHING.
+
+    Works with or without credentials (no network call is made at all). Recipients are only ever the
+    team's own group from the LW_TEAM_* variables; health offices are never addressees. The rehearsal is
+    logged as action team_dry_run so the audit trail shows that nothing left the machine."""
+    from app.services import respond_service as rs
+
+    cfg = config()
+    esc = (f"ESCALATION: {rdhs} alert for week {issue_week} was not acknowledged within {ack_hours} h. "
+           "In real use this goes to the Epidemiology Unit.")
+    out = {
+        "sent": False, "network_calls": 0, "issue_week": issue_week, "rdhs": rdhs,
+        "audience": "team test group only; health offices get drafts on the Response desk, never a send",
+        "channels": [
+            {"channel": "telegram", "configured": cfg["telegram"],
+             "to": f"team Telegram group (chat id {_mask(_env('LW_TEAM_TELEGRAM_CHAT_ID'))})",
+             "text": f"{TAG}\n\n{text}"[:4000], "button": "Acknowledge",
+             "callback": f"ack|{issue_week}|{rdhs}"[:64]},
+            {"channel": "email", "configured": cfg["email"],
+             "to": f"team mailbox ({_mask(_env('LW_TEAM_EMAIL_TO'))})",
+             "subject": f"{subject} [team test]", "text": f"{TAG}\n\n{text}"},
+        ],
+        "escalation_after_hours": ack_hours,
+        "escalation_text": f"{TAG}\n\n{esc}",
+        "note": "Dry run: nothing was sent and no network call was made. A real rehearsal send needs the LW_TEAM_* "
+                "variables on the team laptop and goes only to the team's own group.",
+    }
+    rs.act({"action": "team_dry_run", "rdhs": rdhs, "issue_week": issue_week, "user": "LeptoWatch (dry run)",
+            "detail": {"sent": "nothing", "channels": ",".join(c["channel"] for c in out["channels"])}})
+    return out
+
+
 # ------------------------------------------------------------------ acknowledgement and escalation
 def _offset_path():
     return LIVE / "telegram_offset.json"

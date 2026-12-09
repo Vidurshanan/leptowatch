@@ -18,7 +18,7 @@ import {
 import { SriLankaMap, type MapCell } from "@/components/finals/sri-lanka-map";
 import { ErrorBox, Loading } from "@/components/finals/states";
 import { TIER_COLOR } from "@/components/finals/tiers";
-import { fmtDate, num, pct, v2, type DriversResponse, type EvaluationResponse, type MitigationsResponse, type ProofResponse, type ReplayResponse, type LockedResponse } from "@/lib/v2";
+import { fmtDate, num, pct, v2, type DriversResponse, type EvaluationResponse, type MitigationsResponse, type ProofResponse, type ReplayResponse, type LockedResponse, type Experiments } from "@/lib/v2";
 
 const YEARS = [2024, 2023, 2022, 2021, 2020, 2019, 2018];
 const tooltipStyle = { background: "#fffdf8", border: "1px solid #e4ded1", borderRadius: 10, fontSize: 12 };
@@ -117,6 +117,7 @@ export default function ProofPage() {
 
       <LockedTest />
       <Evaluation />
+      <V16Backtests />
       <Mitigations />
     </div>
   );
@@ -261,6 +262,54 @@ function Evaluation() {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function V16Backtests() {
+  const [x, setX] = useState<Experiments | null>(null);
+  useEffect(() => {
+    v2.experiments().then(setX).catch(() => setX(null));
+  }, []);
+  if (!x || (!x.weekly && !x.aci)) return null;
+  const w = x.weekly?.results;
+  const a = x.aci?.results;
+  return (
+    <section className="card p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="kicker">Week-by-week forecasts and adaptive ranges (backtests, before 2025 only)</div>
+        <div className="text-[11.5px] faint">Out-of-fold 2013–2024; the 2025+ locked test is not used</div>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-4 xl:grid-cols-2">
+        {w && (
+          <div>
+            <div className="mb-1.5 text-[12.5px] font-medium">Cases in each single week ahead, 2019–24 (average error, lower is better)</div>
+            <table className="w-full text-[12px]">
+              <thead><tr className="faint text-left"><th className="py-1 font-normal">Week ahead</th><th className="text-right font-normal">LeptoWatch</th><th className="text-right font-normal">Seasonal average</th><th className="text-right font-normal">Same week last year</th><th className="text-right font-normal">80% range covered</th></tr></thead>
+              <tbody>
+                {Object.entries(w).map(([h, r]) => (
+                  <tr key={h} className="border-t"><td className="py-1">{h}</td><td className="text-right tnum font-medium">{r["2019-2024"].mae.toFixed(2)}</td><td className="text-right tnum">{r["2019-2024"].mae_B1_seasonal.toFixed(2)}</td><td className="text-right tnum">{r["2019-2024"].mae_B0_last_year.toFixed(2)}</td><td className="text-right tnum">{pct(r.coverage80_2019_2024)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-1.5 text-[11.5px] faint">One model per week ahead (case history, rainfall, season, district). Shown in the Forecast Simulator; the alert tiers still come from the frozen 3–6 week model.</p>
+          </div>
+        )}
+        {a && (
+          <div>
+            <div className="mb-1.5 text-[12.5px] font-medium">80% ranges: fixed vs adaptive (ACI), 2013–24</div>
+            <table className="w-full text-[12px]">
+              <thead><tr className="faint text-left"><th className="py-1 font-normal">Method</th><th className="text-right font-normal">Covered</th><th className="text-right font-normal">Districts 70–90%</th><th className="text-right font-normal">Worst district</th><th className="text-right font-normal">Avg width</th></tr></thead>
+              <tbody>
+                {Object.entries(a).map(([k, r]) => (
+                  <tr key={k} className="border-t" style={{ fontWeight: k.startsWith("static") ? 600 : 400 }}><td className="py-1 pr-2">{k}</td><td className="text-right tnum">{pct(r["2013-2024"].coverage, 1)}</td><td className="text-right tnum">{r["2013-2024"].districts_70_90} / 26</td><td className="text-right tnum">{pct(r["2013-2024"].district_min)}</td><td className="text-right tnum">{r["2013-2024"].mean_width.toFixed(1)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-1.5 text-[11.5px] faint">ACI widens or narrows the range as misses come in, with feedback {x.aci?.feedback_delay_weeks} weeks late as it would be live. Backtest only: the live ranges stay as frozen.</p>
           </div>
         )}
       </div>

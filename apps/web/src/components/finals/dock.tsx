@@ -23,6 +23,10 @@ export const DOCK_ITEMS: Item[] = [
     icon: (<svg viewBox="0 0 24 24" {...S}><path d="M4 20V4M4 20h16" /><path d="M7.5 15l3.5-4 3 2.5 5-6.5" /><circle cx="19" cy="7" r="1" fill="currentColor" /></svg>),
   },
   {
+    href: "/simulator", label: "Forecast Simulator",
+    icon: (<svg viewBox="0 0 24 24" {...S}><path d="M4 18.5h16" /><path d="M5 15c2.5 0 3-6 5.5-6s2.5 4 4.5 4 2.5-5 4-5" /><path d="M5 15c2.5 0 3-3 5.5-3s2.5 2 4.5 2 2.5-2.5 4-2.5" strokeDasharray="1.6 2" /><circle cx="10.5" cy="9" r="1" fill="currentColor" /></svg>),
+  },
+  {
     href: "/evidence", label: "Evidence",
     icon: (<svg viewBox="0 0 24 24" {...S}><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.3 15.3L20.5 20.5" /><path d="M7.5 12.5v-2M10.5 12.5V8M13.5 12.5v-3.2" /></svg>),
   },

@@ -140,3 +140,38 @@ def test_locked_endpoint_reports_status():
     assert r["status"] in ("not_run", "done")
     if r["status"] == "done":
         assert r["sha256"]["predictions"] and r["results"]["period"]["issue_from"] >= "2025-01-18"
+
+
+# ---------------------------------------------------------------- v16
+def test_v16_dry_run_sends_nothing(monkeypatch):
+    from app.services import respond_service as rs, team_notify as tn
+    for k in ("LW_TEAM_TELEGRAM_TOKEN", "LW_TEAM_TELEGRAM_CHAT_ID", "LW_TEAM_EMAIL_TO", "LW_SMTP_HOST"):
+        monkeypatch.delenv(k, raising=False)
+    called = []
+    monkeypatch.setattr(tn, "_tg", lambda *a, **k: called.append(a))
+    monkeypatch.setattr(tn, "_email", lambda *a, **k: called.append(a))
+    monkeypatch.setattr(rs, "act", lambda body: {"ok": True})
+    out = tn.dry_run("Kandy", "2026-11-30", "subj", "body text")
+    assert out["sent"] is False and out["network_calls"] == 0 and not called
+    assert all(c["text"].startswith(tn.TAG) for c in out["channels"])
+    assert "health office" in out["audience"]
+
+
+def test_v16_sim_refuses_locked_period():
+    from fastapi import HTTPException
+    from app.services import sim_service
+    import pytest
+    with pytest.raises(HTTPException) as e:
+        sim_service.history("Kandy", "2025-03-01")
+    assert e.value.status_code == 400
+    with pytest.raises(HTTPException):
+        sim_service.whatif("Kandy", 150, "2025-06-07")
+
+
+def test_v16_sim_history_is_out_of_fold_pre_2025():
+    from app.services import sim_service
+    d = sim_service.history("Kandy", "2024-10-05")
+    assert d["mode"] == "history" and d["issue_week"] == "2024-10-05"
+    assert d["weeks_available"]["last"] < "2025-01-01"
+    assert d["outlook"]["lo"] <= d["outlook"]["mu"] <= d["outlook"]["hi"]
+    assert all(w["week"] < "2025-01-01" or w.get("actual") is None for w in d["weekly"])

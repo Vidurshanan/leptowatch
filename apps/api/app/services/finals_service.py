@@ -574,6 +574,16 @@ class FinalsService:
     # ------------------------------------------------------------------ what-if rainfall
     RAIN_SCALED = [f"rain_l{i}" for i in range(12)] + ["rain_2w", "rain_4w", "rain_8w", "rain_12w", "rain_fcst_7d"]
 
+    def scale_rain(self, rows: pd.DataFrame, k: float) -> pd.DataFrame:
+        """Recent rainfall (last 12 weeks + 7-day forecast) multiplied by k; anomalies shifted to match."""
+        d4, d12 = (k - 1) * rows.rain_4w, (k - 1) * rows.rain_12w
+        for c in self.RAIN_SCALED:
+            if c in rows:
+                rows[c] = rows[c] * k
+        rows["rain_4w_anom"] = rows["rain_4w_anom"] + d4.fillna(0)
+        rows["rain_12w_anom"] = rows["rain_12w_anom"] + d12.fillna(0)
+        return rows
+
     def whatif(self, rain_pct: float, issue_date: str | None = None) -> dict:
         """Re-run the live model with the recent rainfall scaled to rain_pct % of what was observed.
 
@@ -592,12 +602,7 @@ class FinalsService:
         rows = f[f.issue_start == issue].copy()
         if rows.rain_4w.notna().sum() == 0:
             raise HTTPException(409, "Rainfall is not loaded for this week yet: press Fetch latest rainfall (or run refresh env), then try again")
-        d4, d12 = (k - 1) * rows.rain_4w, (k - 1) * rows.rain_12w
-        for c in self.RAIN_SCALED:
-            if c in rows:
-                rows[c] = rows[c] * k
-        rows["rain_4w_anom"] = rows["rain_4w_anom"] + d4.fillna(0)
-        rows["rain_12w_anom"] = rows["rain_12w_anom"] + d12.fillna(0)
+        rows = self.scale_rain(rows, k)
         fc = forecast_latest(rows, self.bundle(), issue_t=int(rows.t.iloc[0]))
         fc["C_fire"] = D.DetectorC().predict(rows)["fire"].values
         dflag = self.post_flood(issue)

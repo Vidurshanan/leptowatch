@@ -125,6 +125,19 @@ def respond_send(body: dict = Body(...)):
     return team_notify.send(rdhs, d["issue_week"], row["message"]["subject"], row["message"]["body"], ch)
 
 
+@router.post("/respond/dryrun")
+def respond_dryrun(body: dict = Body(...)):
+    """Notification dry run (T4): shows exactly what a team-group send would post. Sends nothing, ever."""
+    from app.services import respond_service, team_notify
+    rdhs = str(body.get("rdhs") or "")
+    d = respond_service.desk()
+    row = next((r for r in d["rows"] if r["rdhs"] == rdhs), None)
+    if row is None:
+        raise HTTPException(404, f"No alert for {rdhs} this week")
+    return team_notify.dry_run(rdhs, d["issue_week"], row["message"]["subject"], row["message"]["body"],
+                               int(d.get("ack_hours") or 48))
+
+
 @router.post("/respond/ledger/commit")
 def ledger_commit():
     from app.services import respond_service
@@ -161,3 +174,39 @@ def disease_latest(key: str, as_of: Optional[str] = None):
 @router.get("/diseases/{key}/{rdhs}")
 def disease_series(key: str, rdhs: str):
     return disease_engine.series(key, rdhs)
+
+
+# ------------------------------------------------------------------ Forecast Simulator (v16)
+@router.get("/sim/history/{rdhs}")
+def sim_history(rdhs: str, issue: Optional[str] = Query(None, description="Past issue week (before 2025)")):
+    """What the system said at a past issue week (out-of-fold), beside what happened."""
+    from app.services import sim_service
+    return sim_service.history(rdhs, issue)
+
+
+@router.get("/sim/latest/{rdhs}")
+def sim_latest(rdhs: str):
+    """Latest live forecast for one district, with the +1..+5 week-by-week fan."""
+    from app.services import sim_service
+    return sim_service.latest(rdhs)
+
+
+@router.get("/sim/whatif/{rdhs}")
+def sim_whatif(rdhs: str, rain_pct: float = Query(150, ge=0, le=300),
+               issue: Optional[str] = Query(None, description="Latest week (default) or a week before 2025")):
+    """What-if, not a model prediction: live models re-run with recent rainfall scaled."""
+    from app.services import sim_service
+    return sim_service.whatif(rdhs, rain_pct, issue)
+
+
+@router.get("/experiments")
+def experiments():
+    """v16 backtests (pre-2025 only): week-by-week +1..+5 forecasts and adaptive (ACI) ranges."""
+    import json
+    from app.config import settings
+    d = settings.leptowatch_root / "data" / "staging" / "model_experiments"
+    out = {}
+    for k, fn in (("weekly", "weekly_horizons.json"), ("aci", "aci_eval.json")):
+        p = d / fn
+        out[k] = json.loads(p.read_text()) if p.exists() else None
+    return out

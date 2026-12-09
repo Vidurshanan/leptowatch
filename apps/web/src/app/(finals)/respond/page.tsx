@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ErrorBox, Loading } from "@/components/finals/states";
 import { TierChip } from "@/components/finals/tier-chip";
-import { fmtDate, fmtRange, num, pct, v2, type Contact, type MohRanking, type RespondDesk, type RespondRow } from "@/lib/v2";
+import { fmtDate, fmtRange, num, pct, v2, type Contact, type DryRun, type MohRanking, type RespondDesk, type RespondRow } from "@/lib/v2";
 
 const STATE: Record<string, { label: string; bg: string; fg: string }> = {
   new: { label: "New", bg: "#fbf3df", fg: "#8a5a12" },
@@ -13,7 +13,7 @@ const STATE: Record<string, { label: string; bg: string; fg: string }> = {
 };
 const ACTION_LABEL: Record<string, string> = {
   acknowledge: "Acknowledged", escalate: "Escalated to Epidemiology Unit", close: "Closed", message_drafted: "Message drafted",
-  message_shared: "Message opened in", team_sent: "Sent to team group by", checklist: "Checklist", outcome: "Outcome recorded", note: "Note",
+  message_shared: "Message opened in", team_sent: "Sent to team group by", team_dry_run: "Dry run (nothing sent)", checklist: "Checklist", outcome: "Outcome recorded", note: "Note",
 };
 
 export default function RespondPage() {
@@ -228,9 +228,40 @@ function District({ d, r, act, reload }: { d: RespondDesk; r: RespondRow; reload
   );
 }
 
+function DryRunBox({ rdhs, onDone }: { rdhs: string; onDone: () => void }) {
+  const [r, setR] = useState<DryRun | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const go = async () => {
+    setErr(null);
+    try { setR(await v2.dryRun(rdhs)); onDone(); } catch (e) { setErr(String((e as Error).message ?? e)); }
+  };
+  return (
+    <div className="mt-2 rounded-lg border px-3 py-2 text-[12px]" style={{ borderColor: "#e4ded1", background: "#faf7f0" }}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span><b>Dry run:</b> show exactly what the team-group message would say. Nothing is sent.</span>
+        <button className="btn" onClick={go}>Preview (send nothing)</button>
+      </div>
+      {err && <div className="mt-1" style={{ color: "var(--t-warning)" }}>{err}</div>}
+      {r && (
+        <div className="mt-2 space-y-2">
+          <div className="font-medium">Nothing was sent · network calls: {r.network_calls} · {r.audience}</div>
+          {r.channels.map((c) => (
+            <div key={c.channel}>
+              <div className="faint">{c.channel === "telegram" ? "Telegram" : "Email"} to {c.to}{c.configured ? "" : " (not configured here)"}{c.subject ? ` · subject: ${c.subject}` : ""}{c.button ? ` · button: ${c.button}` : ""}</div>
+              <pre className="mt-0.5 max-h-40 overflow-auto whitespace-pre-wrap rounded-md p-2 text-[11.5px]" style={{ background: "#fffdf8", border: "1px solid #eee7da" }}>{c.text}</pre>
+            </div>
+          ))}
+          <div className="faint">If nobody presses Acknowledge within {r.escalation_after_hours} h, one escalation follows:</div>
+          <pre className="whitespace-pre-wrap rounded-md p-2 text-[11.5px]" style={{ background: "#fffdf8", border: "1px solid #eee7da" }}>{r.escalation_text}</pre>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function TeamSend({ rdhs, sending, onDone }: { rdhs: string; sending?: RespondDesk["sending"]; onDone: () => void }) {
   const [msg, setMsg] = useState<string | null>(null);
-  if (!sending?.enabled) return <p className="mt-1 text-[11.5px] faint">Team rehearsal sending is off on this server (set the LW_TEAM_* variables on the team laptop to send to the team&apos;s own Telegram group or mailbox).</p>;
+  if (!sending?.enabled) return <><p className="mt-1 text-[11.5px] faint">Team rehearsal sending is off on this server (set the LW_TEAM_* variables on the team laptop to send to the team&apos;s own Telegram group or mailbox).</p><DryRunBox rdhs={rdhs} onDone={onDone} /></>;
   const go = async () => {
     setMsg("Sending…");
     try {
@@ -246,6 +277,7 @@ function TeamSend({ rdhs, sending, onDone }: { rdhs: string; sending?: RespondDe
         <button className="btn" onClick={go}>Send to team group</button>
       </div>
       {msg && <div className="mt-1 muted">{msg}</div>}
+      <DryRunBox rdhs={rdhs} onDone={onDone} />
     </div>
   );
 }

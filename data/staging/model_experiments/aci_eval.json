@@ -1,0 +1,111 @@
+{
+ "run_at": "2026-12-09T06:56:46",
+ "target": 0.8,
+ "feedback_delay_weeks": 13,
+ "window_weeks": 156,
+ "pooled_gamma": 0.01,
+ "scope": "pre-2025 out-of-fold forecasts only; 2025+ locked test not read; live ranges unchanged",
+ "n": 12055,
+ "results": {
+  "static (shown today)": {
+   "2013-2024": {
+    "coverage": 0.786,
+    "mean_width": 20.4,
+    "districts_70_90": 25,
+    "district_min": 0.651,
+    "district_max": 0.869,
+    "worst_52wk": 0.642,
+    "best_52wk": 0.96
+   },
+   "2019-2024": {
+    "coverage": 0.781,
+    "mean_width": 25.66,
+    "districts_70_90": 24,
+    "district_min": 0.629,
+    "district_max": 0.855,
+    "worst_52wk": 0.642,
+    "best_52wk": 0.96
+   }
+  },
+  "pooled ACI": {
+   "2013-2024": {
+    "coverage": 0.804,
+    "mean_width": 24.87,
+    "districts_70_90": 24,
+    "district_min": 0.672,
+    "district_max": 0.903,
+    "worst_52wk": 0.729,
+    "best_52wk": 0.904
+   },
+   "2019-2024": {
+    "coverage": 0.804,
+    "mean_width": 32.02,
+    "districts_70_90": 25,
+    "district_min": 0.662,
+    "district_max": 0.884,
+    "worst_52wk": 0.729,
+    "best_52wk": 0.904
+   }
+  },
+  "district ACI (gamma 0.005)": {
+   "2013-2024": {
+    "coverage": 0.804,
+    "mean_width": 22.23,
+    "districts_70_90": 26,
+    "district_min": 0.763,
+    "district_max": 0.862,
+    "worst_52wk": 0.689,
+    "best_52wk": 0.931
+   },
+   "2019-2024": {
+    "coverage": 0.793,
+    "mean_width": 28.31,
+    "districts_70_90": 25,
+    "district_min": 0.684,
+    "district_max": 0.873,
+    "worst_52wk": 0.689,
+    "best_52wk": 0.931
+   }
+  },
+  "district ACI (gamma 0.01)": {
+   "2013-2024": {
+    "coverage": 0.805,
+    "mean_width": 22.63,
+    "districts_70_90": 26,
+    "district_min": 0.758,
+    "district_max": 0.862,
+    "worst_52wk": 0.688,
+    "best_52wk": 0.927
+   },
+   "2019-2024": {
+    "coverage": 0.793,
+    "mean_width": 28.85,
+    "districts_70_90": 25,
+    "district_min": 0.687,
+    "district_max": 0.876,
+    "worst_52wk": 0.688,
+    "best_52wk": 0.927
+   }
+  },
+  "district ACI (gamma 0.02)": {
+   "2013-2024": {
+    "coverage": 0.809,
+    "mean_width": 23.32,
+    "districts_70_90": 26,
+    "district_min": 0.756,
+    "district_max": 0.873,
+    "worst_52wk": 0.691,
+    "best_52wk": 0.926
+   },
+   "2019-2024": {
+    "coverage": 0.798,
+    "mean_width": 29.78,
+    "districts_70_90": 26,
+    "district_min": 0.738,
+    "district_max": 0.865,
+    "worst_52wk": 0.691,
+    "best_52wk": 0.926
+   }
+  }
+ }
+}

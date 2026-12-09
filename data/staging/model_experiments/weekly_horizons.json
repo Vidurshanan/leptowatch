@@ -1,0 +1,110 @@
+{
+ "status": "done",
+ "run_at": "2026-12-09T07:09:05",
+ "design": "    python scripts/weekly_horizons.py [--features PATH] [--first-year 2013] [--fit-final]",
+ "results": {
+  "+1": {
+   "2013-2024": {
+    "n": 12625,
+    "mae": 2.811,
+    "mae_B0_last_year": 3.585,
+    "mae_B1_seasonal": 3.215
+   },
+   "2019-2024": {
+    "n": 7306,
+    "mae": 3.636,
+    "mae_B0_last_year": 4.681,
+    "mae_B1_seasonal": 4.007
+   },
+   "coverage80_2019_2024": 0.781,
+   "coverage80_fixed_2013_2018_margin": 0.746,
+   "coverage80_raw_quantiles_2019_2024": 0.746,
+   "mean_width_2019_2024": 8.38
+  },
+  "+2": {
+   "2013-2024": {
+    "n": 12599,
+    "mae": 2.851,
+    "mae_B0_last_year": 3.59,
+    "mae_B1_seasonal": 3.219
+   },
+   "2019-2024": {
+    "n": 7280,
+    "mae": 3.682,
+    "mae_B0_last_year": 4.688,
+    "mae_B1_seasonal": 4.011
+   },
+   "coverage80_2019_2024": 0.782,
+   "coverage80_fixed_2013_2018_margin": 0.753,
+   "coverage80_raw_quantiles_2019_2024": 0.752,
+   "mean_width_2019_2024": 8.43
+  },
+  "+3": {
+   "2013-2024": {
+    "n": 12573,
+    "mae": 2.846,
+    "mae_B0_last_year": 3.594,
+    "mae_B1_seasonal": 3.222
+   },
+   "2019-2024": {
+    "n": 7254,
+    "mae": 3.67,
+    "mae_B0_last_year": 4.693,
+    "mae_B1_seasonal": 4.019
+   },
+   "coverage80_2019_2024": 0.784,
+   "coverage80_fixed_2013_2018_margin": 0.757,
+   "coverage80_raw_quantiles_2019_2024": 0.747,
+   "mean_width_2019_2024": 8.57
+  },
+  "+4": {
+   "2013-2024": {
+    "n": 12547,
+    "mae": 2.877,
+    "mae_B0_last_year": 3.596,
+    "mae_B1_seasonal": 3.224
+   },
+   "2019-2024": {
+    "n": 7228,
+    "mae": 3.692,
+    "mae_B0_last_year": 4.702,
+    "mae_B1_seasonal": 4.024
+   },
+   "coverage80_2019_2024": 0.78,
+   "coverage80_fixed_2013_2018_margin": 0.761,
+   "coverage80_raw_quantiles_2019_2024": 0.752,
+   "mean_width_2019_2024": 8.57
+  },
+  "+5": {
+   "2013-2024": {
+    "n": 12521,
+    "mae": 2.894,
+    "mae_B0_last_year": 3.601,
+    "mae_B1_seasonal": 3.228
+   },
+   "2019-2024": {
+    "n": 7202,
+    "mae": 3.714,
+    "mae_B0_last_year": 4.711,
+    "mae_B1_seasonal": 4.031
+   },
+   "coverage80_2019_2024": 0.785,
+   "coverage80_fixed_2013_2018_margin": 0.748,
+   "coverage80_raw_quantiles_2019_2024": 0.741,
+   "mean_width_2019_2024": 8.48
+  }
+ },
+ "scope": "pre-2025 out-of-fold only; 2025+ locked test not read",
+ "bundle": {
+  "path": "data/staging/model_readiness/bundle_weekly.pkl",
+  "training_rows": {
+   "1": 21363,
+   "2": 21337,
+   "3": 21311,
+   "4": 21311,
+   "5": 21311
+  }
+ },
+ "ranges": "80% ranges: 10-90% quantiles widened by a conformal margin re-estimated each year from the previous 3 years' published errors (no look-ahead); the live fan uses the margin from 2022-2024.",
+ "rescored_at": "2026-12-09T07:11:52"
+}

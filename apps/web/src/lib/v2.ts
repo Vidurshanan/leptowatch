@@ -272,6 +272,36 @@ export type LockedResponse = {
     horizon12?: { mae: number; mae_B0: number; mae_B1: number; coverage_80: number; brier: number; brier_climatology: number; watch: AlertStat };
   };
 };
+// ---- v16: Forecast Simulator, notification dry run, backtests of weekly horizons and adaptive ranges
+export type SimWeek = { h: number; week: string; mu: number | null; lo: number | null; hi: number | null; actual?: number | null };
+export type SimCase = { week: string; cases: number | null };
+export type SimHistory = {
+  mode: "history"; rdhs: string; issue_week: string; weeks_available: { first: string; last: string }; target_window: { start: string; end: string };
+  outlook: { tier: Tier; pE: number | null; mu: number | null; lo: number | null; hi: number | null; lo_aci: number | null; hi_aci: number | null; thrE35: number | null; actual: number | null; surge: boolean | null; inside_range: boolean | null };
+  weekly: SimWeek[]; cases: SimCase[]; note: string;
+};
+export type SimLatest = {
+  mode: "latest"; rdhs: string; issue_week: string; target_window: { start: string; end: string }; data_ok: boolean; problems: string[];
+  outlook: { tier: Tier; model_tier: Tier; rule: string; pE: number | null; pH: number | null; mu: number | null; lo: number | null; hi: number | null; plan_hi: number | null; thrE35: number | null; reasons: string[] };
+  next2: { pE: number | null; mu: number | null; lo: number | null; hi: number | null; weeks: string[] } | null;
+  weekly: SimWeek[]; cases: SimCase[]; weekly_note: string | null; model: { version?: string; trained_through: string; status: string };
+};
+export type SimWhatIf = {
+  mode: "whatif"; label: string; rdhs: string; issue_week: string; rain_pct: number; outlook: WhatIfArea; weekly: SimWeek[]; weekly_as_observed: SimWeek[];
+  island: { changed: number; tier_counts: Record<string, number>; base_tier_counts: Record<string, number> }; note: string;
+};
+export type DryRun = {
+  sent: false; network_calls: number; issue_week: string; rdhs: string; audience: string;
+  channels: { channel: string; configured: boolean; to: string; text: string; subject?: string; button?: string; callback?: string }[];
+  escalation_after_hours: number; escalation_text: string; note: string;
+};
+type PeriodMae = { n: number; mae: number; mae_B0_last_year: number; mae_B1_seasonal: number };
+export type AciScore = { coverage: number; mean_width: number; districts_70_90: number; district_min: number; district_max: number; worst_52wk: number; best_52wk: number };
+export type Experiments = {
+  weekly: { results: Record<string, { "2013-2024": PeriodMae; "2019-2024": PeriodMae; coverage80_2019_2024: number; conformal_margin: number }>; scope: string } | null;
+  aci: { results: Record<string, Record<"2013-2024" | "2019-2024", AciScore>>; n: number; feedback_delay_weeks: number; scope: string } | null;
+};
+
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE_URL}/api/v2${path}`, { cache: "no-store" });
   if (!res.ok) {
@@ -318,6 +348,15 @@ export const v2 = {
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     return res.json() as Promise<{ ok: boolean; sent: { channel: string }[]; errors: string[] }>;
   },
+  dryRun: async (rdhs: string) => {
+    const res = await fetch(`${API_BASE_URL}/api/v2/respond/dryrun`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rdhs }) });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return res.json() as Promise<DryRun>;
+  },
+  simHistory: (rdhs: string, issue?: string) => get<SimHistory>(`/sim/history/${encodeURIComponent(rdhs)}${issue ? `?issue=${issue}` : ""}`),
+  simLatest: (rdhs: string) => get<SimLatest>(`/sim/latest/${encodeURIComponent(rdhs)}`),
+  simWhatIf: (rdhs: string, rainPct: number) => get<SimWhatIf>(`/sim/whatif/${encodeURIComponent(rdhs)}?rain_pct=${rainPct}`),
+  experiments: () => get<Experiments>("/experiments"),
   commitLedger: async () => {
     const res = await fetch(`${API_BASE_URL}/api/v2/respond/ledger/commit`, { method: "POST" });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);

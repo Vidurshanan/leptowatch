@@ -30,7 +30,7 @@ LIVE = settings.leptowatch_root / "data" / "live"
 CONTACTS = settings.leptowatch_root / "data" / "contacts" / "rdhs_contacts.json"
 ACK_HOURS = 48          # proposal: alerts must be acknowledged, escalating to the Epidemiology Unit if not
 _lock = threading.Lock()
-ACTIONS = {"acknowledge", "escalate", "close", "message_drafted", "message_shared", "checklist", "outcome", "note", "team_sent"}
+ACTIONS = {"acknowledge", "escalate", "close", "message_drafted", "message_shared", "checklist", "outcome", "note", "team_sent", "team_dry_run"}
 RANK = {"Warning": 3, "Advisory": 2, "Watch": 1, "Unverified": 1, "None": 0}
 
 # the three weekly decisions the proposal names for the Regional Epidemiologist
@@ -75,7 +75,7 @@ def _message(a: dict, now: dict, contact_name: str) -> dict:
     reasons = "; ".join(a.get("reasons", [])[:3]) or "seasonal pattern"
     ages = ", ".join(f"{k} {v['age_days']} days" for k, v in now["inputs"].items()
                      if v.get("used_by_model") and v.get("age_days") is not None)
-    subject = f"LeptoWatch {a['model_tier']}: {a['rdhs']}, leptospirosis outlook {win}"
+    subject = f"LeptoWatch {a['tier']}: {a['rdhs']}, leptospirosis outlook {win}"
     body = (f"To: {contact_name}\n"
             f"LeptoWatch weekly outlook, issued Monday {now['issue_week']}\n\n"
             f"District: {a['rdhs']}\nTier: {tier}\nRule: {a.get('model_rule') or a.get('rule') or '-'}\n"
