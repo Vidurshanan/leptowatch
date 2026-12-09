@@ -169,3 +169,6 @@ data/interim/
 
 # demo response-desk actions (local only)
 data/live/response_log.jsonl
+
+# private contact list, never published
+data/contacts/
