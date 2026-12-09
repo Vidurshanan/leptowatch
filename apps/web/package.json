@@ -15,7 +15,7 @@
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.67.0",
-    "next": "^16.5.0",
+    "next": "^16.5.1",
     "radix-ui": "^1.8.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -29,7 +29,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.5.0",
+    "eslint-config-next": "^16.5.1",
     "postcss": "^8.5.32",
     "tailwindcss": "^4",
     "typescript": "^5"

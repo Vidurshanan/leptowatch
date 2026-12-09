@@ -332,32 +332,55 @@ function Mini({ l, v }: { l: string; v: string }) {
 
 function ContactCard({ c, fallback, compact }: { c?: Contact; fallback: string; compact?: boolean }) {
   if (!c) return <p className="text-[12.5px] muted">{fallback}: no contact on file.</p>;
+
+  const phones = Array.isArray(c.phones) ? c.phones : [];
+  const sources = Array.isArray(c.sources) ? c.sources : [];
+  const office = c.office || fallback;
+
   return (
     <div className={compact ? "text-[12.5px]" : "text-[13px]"}>
       <div className="flex flex-wrap items-center gap-2">
-        <b>{c.office}</b>
-        <span className="chip" style={{ background: "#fbf3df", color: "#8a5a12", fontSize: 10.5, height: 18 }}>{c.verified ? "verified" : "verify before use"}</span>
+        <b>{office}</b>
+        <span className="chip" style={{ background: "#fbf3df", color: "#8a5a12", fontSize: 10.5, height: 18 }}>
+          {c.verified ? "verified" : "verify before use"}
+        </span>
       </div>
-      {c.phones.length ? (
+
+      {phones.length ? (
         <ul className="mt-1 space-y-0.5">
-          {c.phones.map((p) => (
+          {phones.map((p) => (
             <li key={p.label + p.number} className="flex justify-between gap-2">
               <span className="muted">{p.label}</span>
-              {p.number.startsWith("+") ? <a className="tnum underline" style={{ color: "var(--accent)" }} href={`tel:${p.number.replace(/\s/g, "")}`}>{p.number}</a> : <span>{p.number}</span>}
+              {p.number.startsWith("+") ? (
+                <a className="tnum underline" style={{ color: "var(--accent)" }} href={`tel:${p.number.replace(/\s/g, "")}`}>
+                  {p.number}
+                </a>
+              ) : (
+                <span>{p.number}</span>
+              )}
             </li>
           ))}
           {c.fax && <li className="flex justify-between gap-2"><span className="muted">Fax</span><span className="tnum">{c.fax}</span></li>}
           {c.email && <li className="flex justify-between gap-2"><span className="muted">Email</span><a className="underline" href={`mailto:${c.email}`}>{c.email}</a></li>}
         </ul>
-      ) : <p className="mt-1 text-[12px] muted">{c.note ?? "No official number found online yet."}</p>}
-      {c.note && c.phones.length > 0 && <p className="mt-1 text-[11.5px]" style={{ color: "#8a5a12" }}>{c.note}</p>}
-      {!compact && c.sources.length > 0 && (
-        <div className="mt-1 text-[11px] faint">Source: {c.sources.map((s, i) => <a key={s} href={s} target="_blank" rel="noreferrer" className="underline">{i ? ", " : ""}{new URL(s).hostname}</a>)}</div>
+      ) : (
+        <p className="mt-1 text-[12px] muted">{c.note ?? "No official number found online yet."}</p>
+      )}
+
+      {c.note && phones.length > 0 && <p className="mt-1 text-[11.5px]" style={{ color: "#8a5a12" }}>{c.note}</p>}
+
+      {!compact && sources.length > 0 && (
+        <div className="mt-1 text-[11px] faint">
+          Source: {sources.map((s, i) => (
+            <a key={s} href={s} target="_blank" rel="noreferrer" className="underline">
+              {i ? ", " : ""}{new URL(s).hostname}
+            </a>
+          ))}
+        </div>
       )}
     </div>
   );
 }
-
 // ------------------------------------------------------------------ national view
 function NationalView({ d, counts, onOpen, act }: { d: RespondDesk; counts: Record<string, number>; onOpen: (r: string) => void; act: (a: string, rdhs: string | null, detail?: Record<string, string>) => Promise<void> }) {
   return (
