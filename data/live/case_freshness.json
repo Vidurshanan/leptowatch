@@ -1,0 +1,7 @@
+{
+ "median_upload_lag_weeks_last_2_years": 9.3,
+ "latest_accepted_week": "2026-09-21",
+ "written_at": "2026-12-10T15:20:45",
+ "source": "data/pipeline/interim/audit_summary.json (WER audit on the team laptop)",
+ "accepted": 923
+}
