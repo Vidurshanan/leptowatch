@@ -199,3 +199,34 @@ def test_v16_1_ping_is_light():
     from app.main import app
     r = TestClient(app).get("/api/v2/ping")
     assert r.status_code == 200 and r.json()["ok"] is True
+
+
+# ---------------------------------------------------------------- v16.2 same rules online and on the laptop
+def test_v16_2_case_limit_uses_committed_snapshot(tmp_path, monkeypatch):
+    import json
+    from app.config import settings
+    from app.services import finals_service as F
+    monkeypatch.setenv("LW_DATA_ROOT", str(tmp_path / "no_pipeline"))          # like Render: no WER audit
+    live = tmp_path / "data" / "live"
+    live.mkdir(parents=True)
+    monkeypatch.setattr(settings, "leptowatch_root", tmp_path)
+    assert F.case_age_limit()[0] == 63                                         # nothing at all: old default
+    (live / "case_freshness.json").write_text(json.dumps({"median_upload_lag_weeks_last_2_years": 9.3,
+                                                          "written_at": "2026-12-10T08:00:00"}))
+    lim, basis = F.case_age_limit()
+    assert lim == 80 and "snapshot" in basis
+
+
+def test_v16_2_contacts_from_private_setting(tmp_path, monkeypatch):
+    import json
+    from app.services import respond_service as rs
+    f = tmp_path / "rdhs_contacts.json"
+    f.write_text(json.dumps({"checked_on": "2026-12-08", "national": [], "areas": [{"rdhs": "Kandy", "office": "RDHS Kandy"}]}))
+    monkeypatch.setattr(rs, "CONTACTS", tmp_path / "absent.json")
+    monkeypatch.setenv("LW_CONTACTS_PATH", str(f))
+    b = rs.contacts()
+    assert b["areas"][0]["phones"] == [] and b["areas"][0]["sources"] == []
+    assert b["source"] == "private setting on the server"
+    monkeypatch.setenv("LW_CONTACTS_PATH", str(tmp_path / "nope.json"))
+    if not __import__("pathlib").Path("/etc/secrets/rdhs_contacts.json").exists():
+        assert rs.contacts()["status"] == "contacts file missing"

@@ -59,10 +59,29 @@ def _append_jsonl(name: str, row: dict) -> None:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def _contacts_path():
+    """The contact list is private and never in git. Looked for, in order: LW_CONTACTS_PATH, the local
+    data/contacts/ file (laptop), then a Render Secret File named rdhs_contacts.json."""
+    import os
+    from pathlib import Path
+    cands = [os.environ.get("LW_CONTACTS_PATH"), CONTACTS, "/etc/secrets/rdhs_contacts.json",
+             settings.leptowatch_root / "rdhs_contacts.json"]
+    for c in cands:
+        if c and Path(c).is_file():
+            return Path(c)
+    return None
+
+
 def contacts() -> dict:
-    if not CONTACTS.exists():
+    p = _contacts_path()
+    if p is None:
         return {"national": [], "areas": [], "status": "contacts file missing"}
-    return json.loads(CONTACTS.read_text(encoding="utf-8"))
+    book = json.loads(p.read_text(encoding="utf-8"))
+    for a in book.get("areas", []):                     # the page expects lists, even where a field is absent
+        a.setdefault("phones", [])
+        a.setdefault("sources", [])
+    book["source"] = "local private file" if p == CONTACTS else "private setting on the server"
+    return book
 
 
 def _n(x) -> str:

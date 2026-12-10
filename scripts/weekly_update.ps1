@@ -15,7 +15,7 @@ $env:PYTHONUTF8 = "1"
 $env:GIT_PAGER = "cat"
 $log = Join-Path $root "data\live\weekly_update.log"
 $dataPaths = @(
-  "data/live/env_daily.csv.gz", "data/live/env_meta.json", "data/live/river_daily.csv.gz", "data/live/river_meta.json", "data/processed/river_weekly.csv", "data/live/refresh_log.json", "data/live/forecast_ledger.jsonl",
+  "data/live/env_daily.csv.gz", "data/live/env_meta.json", "data/live/river_daily.csv.gz", "data/live/river_meta.json", "data/processed/river_weekly.csv", "data/live/refresh_log.json", "data/live/forecast_ledger.jsonl", "data/live/case_freshness.json",
   "data/processed/features.parquet", "data/processed/cases_weekly.csv", "data/diseases"
 )
 

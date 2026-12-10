@@ -45,14 +45,24 @@ def case_age_limit() -> tuple[int, str]:
     import math
     import os
     p = Path(os.environ.get("LW_DATA_ROOT", settings.leptowatch_root / "data" / "pipeline")) / "interim" / "audit_summary.json"
+    basis = ""
     try:
         lag_w = float(json.loads(p.read_text())["median_upload_lag_weeks_last_2_years"])
         if math.isnan(lag_w):
             raise ValueError
     except Exception:  # noqa: BLE001
-        return MAX_AGE["cases"], "default 63 days (no WER audit on disk)"
+        # hosts without the PDF pipeline (Render) use the committed snapshot of the same audit figure
+        snap = settings.leptowatch_root / "data" / "live" / "case_freshness.json"
+        try:
+            js = json.loads(snap.read_text())
+            lag_w = float(js["median_upload_lag_weeks_last_2_years"])
+            if math.isnan(lag_w):
+                raise ValueError
+            basis = f" (WER audit snapshot of {str(js.get('written_at', ''))[:10]})"
+        except Exception:  # noqa: BLE001
+            return MAX_AGE["cases"], "default 63 days (no WER audit on disk)"
     lim = max(MAX_AGE["cases"], math.ceil(lag_w * 7) + CASE_SLACK_DAYS)
-    return lim, f"median WER publication lag {lag_w:g} weeks + {CASE_SLACK_DAYS} days slack"
+    return lim, f"median WER publication lag {lag_w:g} weeks + {CASE_SLACK_DAYS} days slack{basis}"
 
 
 def _limit(src: str) -> int:
@@ -144,7 +154,10 @@ class FinalsService:
             age = (issue - (lc + pd.Timedelta(days=6))).days
             out["cases"] = {"last": _date(lc + pd.Timedelta(days=6)), "age_days": int(age),
                             "limit_days": _limit("cases"), "ok": age <= _limit("cases"), "used_by_model": True,
-                            "limit_basis": case_age_limit()[1]}
+                            "limit_basis": case_age_limit()[1],
+                            "note": (f"Newest accepted week in the published WER reports: {_date(lc)} to "
+                                     f"{_date(lc + pd.Timedelta(days=6))}. The WER appears about 9 weeks after the "
+                                     "week it covers, so this is the latest available, not a missed update.")}
         else:
             out["cases"] = {"last": None, "age_days": None, "limit_days": _limit("cases"), "ok": False,
                             "used_by_model": True}

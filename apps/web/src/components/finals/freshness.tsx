@@ -33,6 +33,9 @@ export function Freshness({ inputs, compact = false }: { inputs: Record<string, 
           </div>
         );
       })}
+      {!compact && (inputs.cases as InputAge & { note?: string })?.note && (
+        <div className="text-[11px] muted">{(inputs.cases as InputAge & { note?: string }).note}</div>
+      )}
       {!compact && <div className="text-[11px] faint">Tick = age limit. Inputs marked context are shown but not used by the model.</div>}
     </div>
   );

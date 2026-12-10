@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "leptowatch-bot"
           git config user.email "leptowatch-bot@users.noreply.github.com"
-          paths="data/live/env_daily.csv.gz data/live/env_meta.json data/live/refresh_log.json data/live/forecast_ledger.jsonl data/live/river_daily.csv.gz data/live/river_meta.json data/processed/features.parquet data/processed/cases_weekly.csv data/processed/river_weekly.csv data/diseases"
+          paths="data/live/env_daily.csv.gz data/live/env_meta.json data/live/refresh_log.json data/live/forecast_ledger.jsonl data/live/case_freshness.json data/live/river_daily.csv.gz data/live/river_meta.json data/processed/features.parquet data/processed/cases_weekly.csv data/processed/river_weekly.csv data/diseases"
           for p in $paths; do [ -e "$p" ] && git add -f -- "$p"; done
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
           git commit -m "Weekly data update $(date -u +%F) [actions]"

@@ -140,7 +140,33 @@ def step_wer(pdf_dir: str | None) -> None:
     else:
         print(f"cases_weekly.csv unchanged ({cur_ok:,} accepted area-weeks; nothing new parsed).")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_disease_panel.py")], check=True)
+    export_case_freshness()
     _log_step("wer", True, {"accepted_rows": int(max(cur_ok, new_ok)), "newest_accepted_week": latest_new})
+
+
+def export_case_freshness() -> dict | None:
+    """Copy the WER audit's publication-lag figure into data/live/case_freshness.json (small, committed),
+    so a host without the PDF pipeline applies the same case age limit as this machine."""
+    data_root = Path(os.environ.get("LW_DATA_ROOT", ROOT / "data" / "pipeline"))
+    src = data_root / "interim" / "audit_summary.json"
+    if not src.exists():
+        return None
+    a = json.loads(src.read_text())
+    lag = a.get("median_upload_lag_weeks_last_2_years")
+    if lag is None:
+        return None
+    c = pd.read_csv(settings.cases_processed_path)
+    ok = c[c.status.astype(str) == "ok"]
+    out = {"median_upload_lag_weeks_last_2_years": lag,
+           "latest_accepted_week": str(ok.week_start.max()) if len(ok) else None,
+           "written_at": dt.datetime.now().isoformat(timespec="seconds"),
+           "source": "data/pipeline/interim/audit_summary.json (WER audit on the team laptop)"}
+    for k in ("pdfs", "accepted", "held_for_review"):
+        if k in a:
+            out[k] = a[k]
+    (ROOT / "data" / "live").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "live" / "case_freshness.json").write_text(json.dumps(out, indent=1))
+    return out
 
 
 # ----------------------------------------------------------------------------- features
@@ -203,6 +229,10 @@ def step_features() -> dict:
     if out.exists():
         shutil.copy2(out, out.with_suffix(".previous.parquet"))
     df.to_parquet(out, index=False)
+    try:
+        export_case_freshness()                  # keeps the committed snapshot in step with the case table
+    except Exception as e:  # noqa: BLE001
+        print("case_freshness.json not updated:", e)
     info = {"rows": len(df), "latest_issue_week": str(pd.to_datetime(df.issue_start).max().date()),
             "env_used": env_used,
             "rain_feature_coverage": round(float(df.rain_4w.notna().mean()), 3) if "rain_4w" in df else 0,
@@ -214,7 +244,7 @@ def step_features() -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["env", "env-backfill", "river", "river-backfill", "wer", "features", "all"])
+    ap.add_argument("step", choices=["env", "env-backfill", "river", "river-backfill", "wer", "features", "freshness", "all"])
     ap.add_argument("--since", default="2016-01-01", help="env-backfill start date")
     ap.add_argument("--pdf-dir", default=None, help="folder that already holds the WER PDFs")
     a = ap.parse_args()
@@ -234,6 +264,11 @@ def main() -> None:
         step_wer(a.pdf_dir)
     elif a.step == "features":
         step_features()
+    elif a.step == "freshness":
+        r = export_case_freshness()
+        print(json.dumps(r, indent=1) if r else "No WER audit on this machine (data/pipeline/interim/audit_summary.json): nothing written.")
+        if not r:
+            sys.exit(2)
     else:
         for name, fn in (("env", step_env), ("river", step_river), ("wer", lambda: step_wer(a.pdf_dir)), ("features", step_features)):
             try:
