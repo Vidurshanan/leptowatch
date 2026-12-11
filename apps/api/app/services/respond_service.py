@@ -73,6 +73,8 @@ def _contacts_path():
 
 
 def contacts() -> dict:
+    import os
+    from pathlib import Path
     p = _contacts_path()
     if p is None:
         return {"national": [], "areas": [], "status": "contacts file missing"}
@@ -80,7 +82,18 @@ def contacts() -> dict:
     for a in book.get("areas", []):                     # the page expects lists, even where a field is absent
         a.setdefault("phones", [])
         a.setdefault("sources", [])
-    book["source"] = "local private file" if p == CONTACTS else "private setting on the server"
+    resolved = p.resolve()
+    configured = os.environ.get("LW_CONTACTS_PATH")
+    if configured and resolved == Path(configured).resolve():
+        book["source"] = "LW_CONTACTS_PATH"
+    elif resolved == CONTACTS.resolve():
+        book["source"] = "local private file"
+    elif resolved == Path("/etc/secrets/rdhs_contacts.json").resolve():
+        book["source"] = "Render Secret File"
+    elif resolved == (settings.leptowatch_root / "rdhs_contacts.json").resolve():
+        book["source"] = "server root fallback"
+    else:
+        book["source"] = "other configured path"
     return book
 
 
@@ -141,7 +154,7 @@ def desk() -> dict:
             "problems": now["problems"], "inputs": now["inputs"], "tier_counts": now["tier_counts"],
             "ack_due": due.isoformat(timespec="minutes"), "ack_hours": ACK_HOURS,
             "overdue": dt.datetime.now() > due, "rows": rows, "decisions": DECISIONS,
-            "national": book.get("national", []), "contacts_status": book.get("status"),
+            "national": book.get("national", []), "contacts_source": book.get("source"), "contacts_national_count": len(book.get("national", [])), "contacts_rdhs_count": len(book.get("areas", [])), "contacts_status": book.get("status"),
             "contacts_checked_on": book.get("checked_on"), "log": log[-40:][::-1],
             "ledger": ledger_summary(), "sending": _sending(), "scope": "Population-level outlook only. Never assesses an individual or recommends treatment."}
 
